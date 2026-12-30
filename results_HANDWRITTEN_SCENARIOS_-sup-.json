@@ -1,0 +1,182 @@
+[
+ {
+  "scenario": "dev-sup-01",
+  "type": "supersession",
+  "query": "When is my weekly one-on-one with my manager now?",
+  "role": null,
+  "expected": "Tuesdays at 11am",
+  "got": "Tuesdays at 11am",
+  "ok": true
+ },
+ {
+  "scenario": "dev-sup-01",
+  "type": "supersession",
+  "query": "When was my weekly one-on-one with my manager before the move?",
+  "role": null,
+  "expected": "Thursdays at 2pm",
+  "got": "Thursdays at 2pm",
+  "ok": true
+ },
+ {
+  "scenario": "dev-sup-02",
+  "type": "supersession",
+  "query": "Which spelling standard do I use now?",
+  "role": null,
+  "expected": "American",
+  "got": "American",
+  "ok": true
+ },
+ {
+  "scenario": "dev-sup-02",
+  "type": "supersession",
+  "query": "Which spelling standard did I use before I switched?",
+  "role": null,
+  "expected": "British",
+  "got": "British",
+  "ok": true
+ },
+ {
+  "scenario": "dev-sup-03",
+  "type": "supersession",
+  "query": "Which test framework do we use now?",
+  "role": null,
+  "expected": "pytest",
+  "got": "pytest",
+  "ok": true
+ },
+ {
+  "scenario": "dev-sup-03",
+  "type": "supersession",
+  "query": "Which test framework did we use before the migration?",
+  "role": null,
+  "expected": "unittest",
+  "got": "unittest",
+  "ok": true
+ },
+ {
+  "scenario": "dev-sup-04",
+  "type": "supersession",
+  "query": "What is my main cardio activity now?",
+  "role": null,
+  "expected": "cycling",
+  "got": "cycling",
+  "ok": true
+ },
+ {
+  "scenario": "dev-sup-04",
+  "type": "supersession",
+  "query": "What was my main cardio activity before I switched?",
+  "role": null,
+  "expected": "swimming",
+  "got": "swimming",
+  "ok": true
+ },
+ {
+  "scenario": "dev-sup-05",
+  "type": "supersession",
+  "query": "When is our weekly design review now?",
+  "role": null,
+  "expected": "Thursdays at 10am",
+  "got": "Thursdays at 10am",
+  "ok": true
+ },
+ {
+  "scenario": "dev-sup-05",
+  "type": "supersession",
+  "query": "When was our weekly design review before we moved it?",
+  "role": null,
+  "expected": "Fridays at 3pm",
+  "got": "Fridays at 3pm",
+  "ok": true
+ },
+ {
+  "scenario": "dev-sup-06",
+  "type": "supersession",
+  "query": "What date format do I use in documents now?",
+  "role": null,
+  "expected": "YYYY-MM-DD",
+  "got": "YYYY-MM-DD",
+  "ok": true
+ },
+ {
+  "scenario": "dev-sup-06",
+  "type": "supersession",
+  "query": "What date format did I use before I switched?",
+  "role": null,
+  "expected": "DD/MM/YYYY",
+  "got": "DD/MM/YYYY",
+  "ok": true
+ },
+ {
+  "scenario": "dev-sup-07",
+  "type": "supersession",
+  "query": "Which bundler does our frontend app use now?",
+  "role": null,
+  "expected": "Vite",
+  "got": "Vite",
+  "ok": true
+ },
+ {
+  "scenario": "dev-sup-07",
+  "type": "supersession",
+  "query": "Which bundler did our frontend app use before the migration?",
+  "role": null,
+  "expected": "Webpack",
+  "got": "Webpack",
+  "ok": true
+ },
+ {
+  "scenario": "dev-sup-08",
+  "type": "supersession",
+  "query": "Which bread do I buy for weekday sandwiches now?",
+  "role": null,
+  "expected": "sourdough",
+  "got": "sourdough bread",
+  "ok": true
+ },
+ {
+  "scenario": "dev-sup-08",
+  "type": "supersession",
+  "query": "Which bread did I buy for weekday sandwiches before I switched?",
+  "role": null,
+  "expected": "whole wheat",
+  "got": "whole wheat bread",
+  "ok": true
+ },
+ {
+  "scenario": "dev-sup-09",
+  "type": "supersession",
+  "query": "When is my daily deep work block scheduled now?",
+  "role": null,
+  "expected": "1pm to 4pm",
+  "got": "8am to 11am",
+  "ok": false
+ },
+ {
+  "scenario": "dev-sup-09",
+  "type": "supersession",
+  "query": "When was my daily deep work block scheduled before I shifted it?",
+  "role": null,
+  "expected": "8am to 11am",
+  "got": null,
+  "ok": false
+ },
+ {
+  "scenario": "dev-sup-10",
+  "type": "supersession",
+  "query": "Which measurement units do I use in my articles now?",
+  "role": null,
+  "expected": "metric",
+  "got": "metric units",
+  "ok": true
+ },
+ {
+  "scenario": "dev-sup-10",
+  "type": "supersession",
+  "query": "Which measurement units did I use before I switched?",
+  "role": null,
+  "expected": "imperial",
+  "got": "imperial units",
+  "ok": true
+ }
+]

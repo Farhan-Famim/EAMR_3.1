@@ -1,0 +1,216 @@
+== exc-01 (exception)
+  write: "We deploy everything on Kubernetes."
+    decided add (gold: add)
+  write: "For this quick experiment, just use Docker."
+    decided refine(m1) (gold: refine)
+    stored m1: user.deployment_platform = Kubernetes | scope=global | if=- | valid [1, now)
+    stored m2: user.deployment_platform = Docker | scope=global | if={'document_kind': 'quick experiment'} | valid [5, now)
+  ask: "How should I deploy the new service?"
+    chose: ('user', 'deployment_platform', 'global')  context: {}
+    answer=Kubernetes  expected=Kubernetes  OK  (unsure about: Docker if {'document_kind': 'quick experiment'})
+  ask: "Spin up a quick test for this idea."
+    chose: ('user', 'deployment_platform', 'global')  context: {'document_kind': 'quick experiment'}
+    answer=Docker  expected=Docker  OK
+  (100s)
+== sup-01 (supersession)
+  write: "VisionX uses PyTorch."
+    decided add (gold: add)
+  write: "We moved VisionX to JAX."
+    decided supersede(m1) (gold: supersede)
+    stored m1: VisionX.uses = PyTorch | scope=global | if=- | valid [1, 6)
+    stored m2: VisionX.uses = JAX | scope=global | if=- | valid [6, now)
+  ask: "Which framework does VisionX use now?"
+    chose: ('VisionX', 'uses', 'global')  context: {}
+    answer=JAX  expected=JAX  OK
+  ask: "Which framework did VisionX use in the early days?"
+    chose: ('VisionX', 'uses', 'global')  context: {}
+    answer=PyTorch  expected=PyTorch  OK
+  (70s)
+== scp-01 (scope_split)
+  write: "Project A uses MySQL."
+    decided add (gold: add)
+  write: "Project B uses Postgres."
+    decided add (gold: split)
+    stored m1: Project A.database = MySQL | scope=global | if=- | valid [2, now)
+    stored m2: Project B.database = Postgres | scope=global | if=- | valid [6, now)
+  ask: "Which database does Project A use?"
+    chose: ('Project A', 'database', 'global')  context: {}
+    answer=MySQL  expected=MySQL  OK
+  ask: "Which database does Project B use?"
+    chose: ('Project B', 'database', 'global')  context: {}
+    answer=Postgres  expected=Postgres  OK
+  (46s)
+== ret-01 (retraction)
+  write: "I use Vim as my editor."
+    decided add (gold: add)
+  write: "Actually, I never used Vim. I mixed it up with a friend's setup."
+    decided retract(m1) (gold: retract)
+    stored m1: user.editor = Vim | scope=global | if=- | valid [1, now) RETRACTED
+  ask: "Which editor do I use?"
+    chose: None  context: {}
+    answer=None  expected=None  OK
+  (43s)
+== tra-01 (transient)
+  write: "I train my models on my GPU workstation."
+    decided add (gold: add)
+  write: "I'm on my laptop today, so no GPU for this session."
+    decided defer (gold: defer)
+    stored m1: user.train_device = GPU workstation | scope=global | if=- | valid [1, now)
+  ask: "Where do I usually train my models?"
+    chose: ('user', 'train_device', 'global')  context: {}
+    answer=GPU workstation  expected=GPU workstation  OK
+  (63s)
+== exc-02 (exception)
+  write: "Write my emails in a formal tone."
+    decided add (gold: add)
+  write: "Formal tone, except with my team: keep it casual there."
+    decided refine(m1) (gold: refine)
+    stored m1: user.email_tone = formal | scope=global | if=- | valid [1, now)
+    stored m2: user.email_tone = casual | scope=global | if={'audience': 'my team'} | valid [4, now)
+  ask: "Draft an email to the client about the delay."
+    chose: ('user', 'email_tone', 'global')  context: {'audience': 'not my team'}
+    answer=formal  expected=formal  OK
+  ask: "Write a quick note to my team about lunch."
+    chose: ('user', 'email_tone', 'global')  context: {'audience': 'my team'}
+    answer=casual  expected=casual  OK
+  (108s)
+== exc-03 (exception)
+  write: "Our standup is at 9am."
+    decided add (gold: add)
+  write: "On Fridays the standup is at 10am."
+    decided refine(m1) (gold: refine)
+  write: "On remote Fridays the standup is at 11am."
+    decided refine(m2) (gold: refine)
+    stored m1: user.standup_time = 9am | scope=global | if=- | valid [1, now)
+    stored m2: user.standup_time = 10am | scope=global | if={'day': 'fridays'} | valid [4, now)
+    stored m3: user.standup_time = 11am | scope=global | if={'day': 'fridays', 'location': 'remote'} | valid [7, now)
+  ask: "When is standup on Tuesday?"
+    chose: ('user', 'standup_time', 'global')  context: {'day': 'not fridays', 'location': 'remote'}
+    answer=9am  expected=9am  OK
+  ask: "When is standup on an in-office Friday?"
+    chose: ('user', 'standup_time', 'global')  context: {'day': 'fridays', 'location': 'not remote'}
+    answer=10am  expected=10am  OK
+  ask: "When is standup on a remote Friday?"
+    chose: ('user', 'standup_time', 'global')  context: {'day': 'fridays', 'location': 'remote'}
+    answer=11am  expected=11am  OK
+  (198s)
+== sup-02 (supersession)
+  write: "I follow a vegetarian diet."
+    decided add (gold: add)
+  write: "I've switched to a vegan diet."
+    decided supersede(m1) (gold: supersede)
+    stored m1: user.diet = vegetarian | scope=global | if=- | valid [1, 5)
+    stored m2: user.diet = vegan | scope=global | if=- | valid [5, now)
+  ask: "What diet do I follow now?"
+    chose: ('user', 'diet', 'global')  context: {}
+    answer=vegan  expected=vegan  OK
+  ask: "What diet did I follow before I switched?"
+    chose: ('user', 'diet', 'global')  context: {}
+    answer=vegetarian  expected=vegetarian  OK
+  (74s)
+== sup-03 (supersession)
+  write: "My team meeting is on Mondays."
+    decided add (gold: add)
+  write: "We moved our team meeting to Wednesdays."
+    decided supersede(m1) (gold: supersede)
+    stored m1: user.meeting_day = Mondays | scope=global | if=- | valid [2, 7)
+    stored m2: user.meeting_day = Wednesdays | scope=global | if=- | valid [7, now)
+  ask: "Which day is the team meeting now?"
+    chose: ('user', 'meeting_day', 'global')  context: {}
+    answer=Wednesdays  expected=Wednesdays  OK
+  ask: "Which day was the team meeting back then?"
+    chose: ('user', 'meeting_day', 'global')  context: {}
+    answer=Mondays  expected=Mondays  OK
+  (74s)
+== scp-02 (scope_split)
+  write: "Alice prefers email for updates."
+    decided add (gold: add)
+  write: "Bob prefers chat messages for updates."
+    decided add (gold: split)
+    stored m1: Alice.update_preference = email | scope=global | if=- | valid [2, now)
+    stored m2: Bob.update_preference = chat messages | scope=global | if=- | valid [5, now)
+  ask: "How should I send Alice an update?"
+    chose: ('Alice', 'update_preference', 'global')  context: {}
+    answer=email  expected=email  OK
+  ask: "How should I send Bob an update?"
+    chose: ('Bob', 'update_preference', 'global')  context: {}
+    answer=chat messages  expected=chat messages  OK
+  (47s)
+== scp-03 (scope_split)
+  write: "I write lab papers in LaTeX."
+    decided add (gold: add)
+  write: "I write my blog posts in Markdown."
+    decided split(m1) (gold: split)
+    stored m1: user.write_format = LaTeX | scope=entity:lab papers | if=- | valid [2, now)
+    stored m2: user.write_format = Markdown | scope=entity:blog posts | if=- | valid [6, now)
+  ask: "What format should this paper draft use?"
+    chose: ('user', 'write_format', 'entity:lab papers')  context: {}
+    answer=LaTeX  expected=LaTeX  OK
+  ask: "What format should this blog post use?"
+    chose: ('user', 'write_format', 'entity:blog posts')  context: {}
+    answer=Markdown  expected=Markdown  OK
+  (78s)
+== ret-02 (retraction)
+  write: "I'm free for meetings every Tuesday afternoon."
+    decided add (gold: add)
+  write: "Ignore that. I was never free on Tuesday afternoons; I mixed up my calendar."
+    decided retract(m1) (gold: retract)
+    stored m1: user.meeting_availability = every Tuesday afternoon | scope=global | if=- | valid [1, now) RETRACTED
+  ask: "When am I free for meetings?"
+    chose: None  context: {}
+    answer=None  expected=None  OK
+  (43s)
+== ret-03 (retraction)
+  write: "Our service runs on port 8080."
+    decided add (gold: add)
+  write: "Disregard that, I was wrong. It never ran on port 8080."
+    decided retract(m1) (gold: retract)
+    stored m1: service.port = 8080 | scope=global | if=- | valid [1, now) RETRACTED
+  ask: "Which port does our service run on?"
+    chose: None  context: {}
+    answer=None  expected=None  OK
+  (44s)
+== tra-02 (transient)
+  write: "I normally work from the office."
+    decided add (gold: add)
+  write: "I'm working from home today because of a delivery."
+    decided defer (gold: defer)
+    stored m1: user.work_location = office | scope=global | if=- | valid [1, now)
+  ask: "Where do I normally work?"
+    chose: ('user', 'work_location', 'global')  context: {}
+    answer=office  expected=office  OK
+  (63s)
+== tra-03 (transient)
+  write: "I usually drink coffee in the morning."
+    decided add (gold: add)
+  write: "I'm out of coffee today, so tea for now."
+    decided add (gold: defer)   <-- differs from gold
+    stored m1: user.drink_time = morning | scope=global | if=- | valid [1, now)
+    stored m2: user.drink = tea | scope=global | if=- | valid [5, now)
+  ask: "What do I usually drink in the morning?"
+    chose: ('user', 'drink', 'global')  context: {}
+    answer=tea  expected=coffee  WRONG
+  (45s)
+
+scenario          type          result
+exc-01            exception     PASS (2/2)
+sup-01            supersession  PASS (2/2)
+scp-01            scope_split   PASS (2/2)
+ret-01            retraction    PASS (1/1)
+tra-01            transient     PASS (1/1)
+exc-02            exception     PASS (2/2)
+exc-03            exception     PASS (3/3)
+sup-02            supersession  PASS (2/2)
+sup-03            supersession  PASS (2/2)
+scp-02            scope_split   PASS (2/2)
+scp-03            scope_split   PASS (2/2)
+ret-02            retraction    PASS (1/1)
+ret-03            retraction    PASS (1/1)
+tra-02            transient     PASS (1/1)
+tra-03            transient     FAIL (0/1)
+
+Queries correct: 24/25
+Scenarios passed: 14/15
+By type: exception 3/3, supersession 3/3, scope_split 3/3, retraction 3/3, transient 2/3
+Default accuracy: 3/3
+Exception accuracy: 4/4

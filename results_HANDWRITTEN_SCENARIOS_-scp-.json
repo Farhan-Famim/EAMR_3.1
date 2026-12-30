@@ -1,0 +1,182 @@
+[
+ {
+  "scenario": "dev-scp-01",
+  "type": "scope_split",
+  "query": "Which API protocol does the billing API use?",
+  "role": null,
+  "expected": "REST",
+  "got": "REST",
+  "ok": true
+ },
+ {
+  "scenario": "dev-scp-01",
+  "type": "scope_split",
+  "query": "Which API protocol does the analytics API use?",
+  "role": null,
+  "expected": "GraphQL",
+  "got": "GraphQL",
+  "ok": true
+ },
+ {
+  "scenario": "dev-scp-02",
+  "type": "scope_split",
+  "query": "What kind of milk should I buy for Maya?",
+  "role": null,
+  "expected": "oat milk",
+  "got": "oat milk",
+  "ok": true
+ },
+ {
+  "scenario": "dev-scp-02",
+  "type": "scope_split",
+  "query": "What kind of milk should I buy for Devon?",
+  "role": null,
+  "expected": "whole dairy milk",
+  "got": "whole dairy milk",
+  "ok": true
+ },
+ {
+  "scenario": "dev-scp-03",
+  "type": "scope_split",
+  "query": "Which day is the weekly check-in with Northwind?",
+  "role": null,
+  "expected": "Mondays",
+  "got": "Mondays",
+  "ok": true
+ },
+ {
+  "scenario": "dev-scp-03",
+  "type": "scope_split",
+  "query": "Which day is the weekly check-in with Contoso?",
+  "role": null,
+  "expected": "Thursdays",
+  "got": "Thursdays",
+  "ok": true
+ },
+ {
+  "scenario": "dev-scp-04",
+  "type": "scope_split",
+  "query": "Which citation style should I use for an engineering paper?",
+  "role": null,
+  "expected": "IEEE",
+  "got": "IEEE",
+  "ok": true
+ },
+ {
+  "scenario": "dev-scp-04",
+  "type": "scope_split",
+  "query": "Which citation style should I use for a policy brief?",
+  "role": null,
+  "expected": "Chicago",
+  "got": "Chicago",
+  "ok": true
+ },
+ {
+  "scenario": "dev-scp-05",
+  "type": "scope_split",
+  "query": "Which cache store does the checkout service use?",
+  "role": null,
+  "expected": "Redis",
+  "got": "Redis",
+  "ok": true
+ },
+ {
+  "scenario": "dev-scp-05",
+  "type": "scope_split",
+  "query": "Which cache store does the recommendations service use?",
+  "role": null,
+  "expected": "Valkey",
+  "got": "Valkey",
+  "ok": true
+ },
+ {
+  "scenario": "dev-scp-06",
+  "type": "scope_split",
+  "query": "What coffee order should I get for Sam?",
+  "role": null,
+  "expected": "black coffee, no sugar",
+  "got": "black coffee with no sugar",
+  "ok": true
+ },
+ {
+  "scenario": "dev-scp-06",
+  "type": "scope_split",
+  "query": "What coffee order should I get for Nadia?",
+  "role": null,
+  "expected": "iced oat latte with cinnamon",
+  "got": "iced oat latte with cinnamon",
+  "ok": true
+ },
+ {
+  "scenario": "dev-scp-07",
+  "type": "scope_split",
+  "query": "When is scheduled maintenance for the Europe region?",
+  "role": null,
+  "expected": "Sundays at 2am UTC",
+  "got": "Sundays at 2am UTC",
+  "ok": true
+ },
+ {
+  "scenario": "dev-scp-07",
+  "type": "scope_split",
+  "query": "When is scheduled maintenance for the US region?",
+  "role": null,
+  "expected": "Saturdays at 4am UTC",
+  "got": "Saturdays at 4am UTC",
+  "ok": true
+ },
+ {
+  "scenario": "dev-scp-08",
+  "type": "scope_split",
+  "query": "Which quotation mark style should I use in a technical manual?",
+  "role": null,
+  "expected": "double quotation marks",
+  "got": "double quotation marks",
+  "ok": true
+ },
+ {
+  "scenario": "dev-scp-08",
+  "type": "scope_split",
+  "query": "Which quotation mark style should I use in a literary essay?",
+  "role": null,
+  "expected": "single quotation marks",
+  "got": "single quotation marks",
+  "ok": true
+ },
+ {
+  "scenario": "dev-scp-09",
+  "type": "scope_split",
+  "query": "Which primary database does Project Atlas use?",
+  "role": null,
+  "expected": "PostgreSQL",
+  "got": "PostgreSQL",
+  "ok": true
+ },
+ {
+  "scenario": "dev-scp-09",
+  "type": "scope_split",
+  "query": "Which primary database does Project Catalog use?",
+  "role": null,
+  "expected": "MongoDB",
+  "got": "MongoDB",
+  "ok": true
+ },
+ {
+  "scenario": "dev-scp-10",
+  "type": "scope_split",
+  "query": "What should I order for Tariq's breakfast?",
+  "role": null,
+  "expected": "scrambled eggs and sourdough toast",
+  "got": "Greek yogurt parfait",
+  "ok": false
+ },
+ {
+  "scenario": "dev-scp-10",
+  "type": "scope_split",
+  "query": "What should I order for Elena's breakfast?",
+  "role": null,
+  "expected": "Greek yogurt parfait",
+  "got": "Greek yogurt parfait",
+  "ok": true
+ }
+]

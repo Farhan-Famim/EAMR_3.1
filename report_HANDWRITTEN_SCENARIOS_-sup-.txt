@@ -1,0 +1,276 @@
+== dev-sup-01 (supersession)
+  write: "My weekly one-on-one with my manager is on Thursdays at 2pm."
+    decided add (gold: add)
+  write: "I take the subway to the office on workdays."
+    decided add (gold: add)
+  write: "I reserve mornings for uninterrupted deep work."
+    decided add (gold: add)
+  write: "We moved my weekly one-on-one with my manager to Tuesdays at 11am."
+    decided supersede(m1) (gold: supersede)
+  write: "I go to the gym on Tuesdays and Thursdays after work."
+    decided add (gold: add)
+  write: "I take my lunch break at 12:30pm."
+    decided add (gold: add)
+    stored m1: user.one_on_one_schedule = Thursdays at 2pm | scope=global | if=- | valid [1, 6)
+    stored m2: user.commute_mode = subway | scope=global | if={'day': 'workdays'} | valid [2, now)
+    stored m3: user.work_schedule = mornings | scope=global | if=- | valid [4, now)
+    stored m4: user.one_on_one_schedule = Tuesdays at 11am | scope=global | if=- | valid [6, now)
+    stored m5: user.gym_schedule = Tuesdays and Thursdays after work | scope=global | if=- | valid [7, now)
+    stored m6: user.lunch_time = 12:30pm | scope=global | if=- | valid [9, now)
+  ask: "When is my weekly one-on-one with my manager now?"
+    chose: ('user', 'one_on_one_schedule', 'global')  context: {}
+    answer=Tuesdays at 11am  expected=Tuesdays at 11am  OK
+  ask: "When was my weekly one-on-one with my manager before the move?"
+    chose: ('user', 'one_on_one_schedule', 'global')  context: {}
+    answer=Thursdays at 2pm  expected=Thursdays at 2pm  OK
+  (12s)
+== dev-sup-02 (supersession)
+  write: "I use British spelling in all my writing."
+    decided add (gold: add)
+  write: "I like using the Inter font for presentation slides."
+    decided add (gold: add)
+  write: "I keep paragraphs short, usually three to four sentences."
+    decided add (gold: add)
+  write: "I switched to American spelling because my new editor requires it."
+    decided supersede(m1) (gold: supersede)
+  write: "I format academic references in APA style."
+    decided add (gold: add)
+  write: "I prefer active voice over passive voice in reports."
+    decided add (gold: add)
+    stored m1: user.spelling_style = British | scope=global | if=- | valid [1, 5)
+    stored m2: user.presentation_font = Inter | scope=global | if=- | valid [2, now)
+    stored m3: user.paragraph_length = three to four sentences | scope=global | if=- | valid [3, now)
+    stored m4: user.spelling_style = American | scope=global | if=- | valid [5, now)
+    stored m5: user.reference_style = APA style | scope=global | if=- | valid [6, now)
+    stored m6: user.voice_preference = active voice | scope=global | if=- | valid [8, now)
+  ask: "Which spelling standard do I use now?"
+    chose: ('user', 'spelling_style', 'global')  context: {}
+    answer=American  expected=American  OK
+  ask: "Which spelling standard did I use before I switched?"
+    chose: ('user', 'spelling_style', 'global')  context: {}
+    answer=British  expected=British  OK
+  (11s)
+== dev-sup-03 (supersession)
+  write: "We use unittest as our test framework."
+    decided add (gold: add)
+  write: "We enforce Python formatting and linting with Ruff."
+    decided add (gold: add)
+  write: "Our source repositories are hosted on GitLab."
+    decided add (gold: add)
+  write: "We migrated our test suite from unittest to pytest."
+    decided supersede(m1) (gold: supersede)
+  write: "We manage Python dependencies with uv."
+    decided add (gold: add)
+  write: "We build local containers with Podman."
+    decided add (gold: add)
+    stored m1: user.test_framework = unittest | scope=global | if=- | valid [1, 6)
+    stored m2: user.code_linting_tool = Ruff | scope=global | if=- | valid [2, now)
+    stored m3: user.repo_host = GitLab | scope=global | if=- | valid [4, now)
+    stored m4: user.test_framework = pytest | scope=global | if=- | valid [6, now)
+    stored m5: user.dependency_manager = uv | scope=global | if=- | valid [7, now)
+    stored m6: user.container_tool = Podman | scope=global | if=- | valid [9, now)
+  ask: "Which test framework do we use now?"
+    chose: ('user', 'test_framework', 'global')  context: {}
+    answer=pytest  expected=pytest  OK
+  ask: "Which test framework did we use before the migration?"
+    chose: ('user', 'test_framework', 'global')  context: {}
+    answer=unittest  expected=unittest  OK
+  (11s)
+== dev-sup-04 (supersession)
+  write: "My main cardio activity is swimming."
+    decided add (gold: add)
+  write: "I aim for a high-protein diet right now."
+    decided add (gold: add)
+  write: "My usual afternoon snack is roasted almonds."
+    decided add (gold: add)
+  write: "I've switched my main cardio activity to cycling."
+    decided supersede(m1) (gold: supersede)
+  write: "I try to get eight hours of sleep every night."
+    decided add (gold: add)
+  write: "I take vitamin D3 with breakfast."
+    decided add (gold: add)
+    stored m1: user.main_cardio_activity = swimming | scope=global | if=- | valid [1, 5)
+    stored m2: user.diet_goal = high-protein | scope=global | if=- | valid [2, now)
+    stored m3: user.snack = roasted almonds | scope=global | if=- | valid [3, now)
+    stored m4: user.main_cardio_activity = cycling | scope=global | if=- | valid [5, now)
+    stored m5: user.sleep_duration = eight hours | scope=global | if=- | valid [7, now)
+    stored m6: user.vitamin_intake = D3 | scope=global | if={'meal_time': 'breakfast'} | valid [8, now)
+  ask: "What is my main cardio activity now?"
+    chose: ('user', 'main_cardio_activity', 'global')  context: {}
+    answer=cycling  expected=cycling  OK
+  ask: "What was my main cardio activity before I switched?"
+    chose: ('user', 'main_cardio_activity', 'global')  context: {}
+    answer=swimming  expected=swimming  OK
+  (12s)
+== dev-sup-05 (supersession)
+  write: "Our weekly design review is on Fridays at 3pm."
+    decided add (gold: add)
+  write: "I color-code personal calendar events in sage green."
+    decided add (gold: add)
+  write: "I keep 2pm to 4pm blocked for focused coding on Tuesdays."
+    decided add (gold: add)
+  write: "We moved our weekly design review to Thursdays at 10am."
+    decided supersede(m1) (gold: supersede)
+  write: "I do my monthly budget review on the first Sunday of each month."
+    decided add (gold: add)
+  write: "My usual weekend wake-up time is 8:30am."
+    decided add (gold: add)
+    stored m1: user.design_review_day = Fridays at 3pm | scope=global | if=- | valid [2, 6)
+    stored m2: user.calendar_color = sage green | scope=global | if=- | valid [3, now)
+    stored m3: user.focus_time = 2pm to 4pm | scope=global | if={'day': 'tuesdays'} | valid [4, now)
+    stored m4: user.design_review_day = Thursdays at 10am | scope=global | if=- | valid [6, now)
+    stored m5: user.budget_review_day = first Sunday of each month | scope=global | if=- | valid [7, now)
+    stored m6: user.weekend_wake_up_time = 8:30am | scope=global | if=- | valid [9, now)
+  ask: "When is our weekly design review now?"
+    chose: ('user', 'design_review_day', 'global')  context: {}
+    answer=Thursdays at 10am  expected=Thursdays at 10am  OK
+  ask: "When was our weekly design review before we moved it?"
+    chose: ('user', 'design_review_day', 'global')  context: {}
+    answer=Fridays at 3pm  expected=Fridays at 3pm  OK
+  (12s)
+== dev-sup-06 (supersession)
+  write: "I format dates in documents as DD/MM/YYYY."
+    decided add (gold: add)
+  write: "I build all presentation decks in a 16:9 aspect ratio."
+    decided add (gold: add)
+  write: "I write notes using GitHub Flavored Markdown."
+    decided add (gold: add)
+  write: "I've switched to formatting dates as YYYY-MM-DD in all documents."
+    decided supersede(m1) (gold: supersede)
+  write: "I sign off external emails with Best regards."
+    decided add (gold: add)
+  write: "I use hyphens rather than asterisks for Markdown bullet lists."
+    decided add (gold: add)
+    stored m1: user.date_format = DD/MM/YYYY | scope=global | if=- | valid [1, 5)
+    stored m2: user.presentation_aspect_ratio = 16:9 | scope=global | if=- | valid [2, now)
+    stored m3: user.note_format = GitHub Flavored Markdown | scope=global | if=- | valid [4, now)
+    stored m4: user.date_format = YYYY-MM-DD | scope=global | if=- | valid [5, now)
+    stored m5: user.email_signature = Best regards | scope=global | if=- | valid [7, now)
+    stored m6: user.bullet_list_format = hyphens | scope=global | if=- | valid [8, now)
+  ask: "What date format do I use in documents now?"
+    chose: ('user', 'date_format', 'global')  context: {}
+    answer=YYYY-MM-DD  expected=YYYY-MM-DD  OK
+  ask: "What date format did I use before I switched?"
+    chose: ('user', 'date_format', 'global')  context: {}
+    answer=DD/MM/YYYY  expected=DD/MM/YYYY  OK
+  (11s)
+== dev-sup-07 (supersession)
+  write: "Our frontend app bundles assets with Webpack."
+    decided add (gold: add)
+  write: "TypeScript strict mode is enabled across all packages."
+    decided add (gold: add)
+  write: "We style UI components using Tailwind CSS."
+    decided add (gold: add)
+  write: "We migrated our frontend app bundler from Webpack to Vite."
+    decided supersede(m1) (gold: supersede)
+  write: "End-to-end browser tests are written in Playwright."
+    decided add (gold: add)
+  write: "We use pnpm workspaces for our monorepo packages."
+    decided add (gold: add)
+    stored m1: frontend app.bundle_tool = Webpack | scope=global | if=- | valid [1, 6)
+    stored m2: user.typescript_strict_mode = enabled | scope=global | if=- | valid [2, now)
+    stored m3: user.ui_styling_tool = Tailwind CSS | scope=global | if=- | valid [4, now)
+    stored m4: frontend app.bundle_tool = Vite | scope=global | if=- | valid [6, now)
+    stored m5: user.test_framework = Playwright | scope=global | if=- | valid [7, now)
+    stored m6: user.package_manager = pnpm | scope=global | if=- | valid [9, now)
+  ask: "Which bundler does our frontend app use now?"
+    chose: ('frontend app', 'bundle_tool', 'global')  context: {}
+    answer=Vite  expected=Vite  OK
+  ask: "Which bundler did our frontend app use before the migration?"
+    chose: ('frontend app', 'bundle_tool', 'global')  context: {}
+    answer=Webpack  expected=Webpack  OK
+  (11s)
+== dev-sup-08 (supersession)
+  write: "I buy whole wheat bread for my weekday sandwiches."
+    decided add (gold: add)
+  write: "Spinach is my preferred leafy green for wraps and salads."
+    decided add (gold: add)
+  write: "I do posture-check stretch breaks every two hours."
+    decided add (gold: add)
+  write: "I've switched to sourdough bread for my weekday sandwiches."
+    decided supersede(m1) (gold: supersede)
+  write: "I do most stovetop cooking in stainless steel pans."
+    decided add (gold: add)
+  write: "I pack electrolyte tablets in my bag for long hikes."
+    decided add (gold: add)
+    stored m1: user.sandwich_bread_type = whole wheat bread | scope=global | if={'day': 'weekdays'} | valid [1, 5)
+    stored m2: user.preferred_leafy_green = spinach | scope=global | if=- | valid [2, now)
+    stored m3: user.stretch_break_frequency = every two hours | scope=global | if=- | valid [3, now)
+    stored m4: user.sandwich_bread_type = sourdough bread | scope=global | if={'day': 'weekdays'} | valid [5, now)
+    stored m5: user.cooking_pot_material = stainless steel pans | scope=global | if=- | valid [7, now)
+    stored m6: user.electrolyte_tablets_packing = bag | scope=global | if={'activity': 'long hikes'} | valid [8, now)
+  ask: "Which bread do I buy for weekday sandwiches now?"
+    chose: ('user', 'sandwich_bread_type', 'global')  context: {'day': 'weekdays'}
+    answer=sourdough bread  expected=sourdough  OK
+  ask: "Which bread did I buy for weekday sandwiches before I switched?"
+    chose: ('user', 'sandwich_bread_type', 'global')  context: {'day': 'weekdays'}
+    answer=whole wheat bread  expected=whole wheat  OK
+  (14s)
+== dev-sup-09 (supersession)
+  write: "I block 8am to 11am every workday for deep work."
+    decided add (gold: add)
+  write: "My calendar week view starts on Monday."
+    decided add (gold: add)
+  write: "I listen to lo-fi piano music during focused sessions."
+    decided add (gold: add)
+  write: "I shifted my daily deep work block to 1pm to 4pm."
+    decided add (gold: supersede)   <-- differs from gold
+  write: "I handle grocery shopping and errands on Saturday mornings."
+    decided add (gold: add)
+  write: "I keep a backup alarm set for five minutes after my main alarm."
+    decided add (gold: add)
+    stored m1: user.deep_work_hours = 8am to 11am | scope=global | if={'day': 'workday'} | valid [1, now)
+    stored m2: user.calendar_week_view_start = Monday | scope=global | if=- | valid [2, now)
+    stored m3: user.music_during_focused_sessions = lo-fi piano music | scope=global | if=- | valid [3, now)
+    stored m4: user.deep_work_hours = 1pm to 4pm | scope=global | if=- | valid [6, now)
+    stored m5: user.errands_schedule = Saturday mornings | scope=global | if=- | valid [7, now)
+    stored m6: user.backup_alarm_offset = five minutes after main alarm | scope=global | if=- | valid [9, now)
+  ask: "When is my daily deep work block scheduled now?"
+    chose: ('user', 'deep_work_hours', 'global')  context: {'day': 'workday'}
+    answer=8am to 11am  expected=1pm to 4pm  WRONG
+  ask: "When was my daily deep work block scheduled before I shifted it?"
+    chose: ('user', 'deep_work_hours', 'global')  context: {}
+    answer=None  expected=8am to 11am  WRONG  (unsure about: 8am to 11am if {'day': 'workday'})
+  (12s)
+== dev-sup-10 (supersession)
+  write: "I use imperial units in all my articles."
+    decided add (gold: add)
+  write: "I spell out every acronym the first time it appears in a piece."
+    decided add (gold: add)
+  write: "I mark footnotes with superscript numbers rather than symbols."
+    decided add (gold: add)
+  write: "I've switched to metric units in all my articles for international readers."
+    decided supersede(m1) (gold: supersede)
+  write: "I export diagrams and charts as SVG files for blog posts."
+    decided add (gold: add)
+  write: "I write long-form drafts inside Obsidian before moving them out."
+    decided add (gold: add)
+    stored m1: user.unit_preference = imperial units | scope=global | if=- | valid [1, 5)
+    stored m2: user.acronym_spelling = spell out every acronym the first time it appears in a piece | scope=global | if=- | valid [2, now)
+    stored m3: user.footnote_marking = superscript numbers | scope=global | if=- | valid [4, now)
+    stored m4: user.unit_preference = metric units | scope=global | if=- | valid [5, now)
+    stored m5: user.export_format = SVG files | scope=global | if={'purpose': 'blog posts'} | valid [7, now)
+    stored m6: user.draft_tool = Obsidian | scope=global | if=- | valid [8, now)
+  ask: "Which measurement units do I use in my articles now?"
+    chose: ('user', 'unit_preference', 'global')  context: {}
+    answer=metric units  expected=metric  OK
+  ask: "Which measurement units did I use before I switched?"
+    chose: ('user', 'unit_preference', 'global')  context: {}
+    answer=imperial units  expected=imperial  OK
+  (12s)
+
+scenario          type          result
+dev-sup-01        supersession  PASS (2/2)
+dev-sup-02        supersession  PASS (2/2)
+dev-sup-03        supersession  PASS (2/2)
+dev-sup-04        supersession  PASS (2/2)
+dev-sup-05        supersession  PASS (2/2)
+dev-sup-06        supersession  PASS (2/2)
+dev-sup-07        supersession  PASS (2/2)
+dev-sup-08        supersession  PASS (2/2)
+dev-sup-09        supersession  FAIL (0/2)
+dev-sup-10        supersession  PASS (2/2)
+
+Queries correct: 18/20
+Scenarios passed: 9/10
+By type: supersession 9/10

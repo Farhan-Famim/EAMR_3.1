@@ -1,0 +1,236 @@
+== dev-tra-01 (transient)
+  write: "I normally finish at the gym by 6:30am on weekdays."
+    decided add (gold: add)
+  write: "My weekday alarm is set for 5:15am."
+    decided add (gold: add)
+  write: "I block off early evenings for reading and study."
+    decided add (gold: add)
+  write: "Today I have to finish at the gym at 8am instead because of a plumber visit."
+    decided defer (gold: defer)
+  write: "My next dentist checkup is scheduled for next month."
+    decided add (gold: add)
+  write: "I do my weekly planning review every Friday at 4pm."
+    decided add (gold: add)
+    stored m1: user.finish_gym_time = 6:30am | scope=global | if={'day': 'weekdays'} | valid [1, now)
+    stored m2: user.alarm_time = 5:15am | scope=global | if={'day': 'weekdays'} | valid [2, now)
+    stored m3: user.free_time_use = reading and study | scope=global | if={'time_of_day': 'early evenings'} | valid [3, now)
+    stored m5: user.dentist_checkup = next month | scope=global | if=- | valid [6, now)
+    stored m6: user.weekly_planning_review_time = 4pm | scope=global | if={'day': 'friday'} | valid [8, now)
+  ask: "What time do I normally finish at the gym on weekdays?"
+    chose: ('user', 'finish_gym_time', 'global')  context: {'day': 'weekdays'}
+    answer=6:30am  expected=6:30am  OK
+  (12s)
+== dev-tra-02 (transient)
+  write: "I prefer bullet points for summarizing meeting notes."
+    decided add (gold: add)
+  write: "I usually open emails with a simple Hi greeting."
+    decided add (gold: add)
+  write: "Please remind me 24 hours before any writing deadline."
+    decided add (gold: add)
+  write: "Just for this one paste, give me the summary as a single paragraph because Slack broke my formatting."
+    decided defer (gold: defer)
+  write: "I like executive memos to fit on one page."
+    decided add (gold: add)
+  write: "I prefer a concise tone in status updates."
+    decided add (gold: add)
+    stored m1: user.summarize_method = bullet points | scope=global | if=- | valid [1, now)
+    stored m2: user.email_greeting = Hi | scope=global | if=- | valid [2, now)
+    stored m3: user.remind_time = 24 hours before any writing deadline | scope=global | if=- | valid [3, now)
+    stored m5: user.memo_format = one page | scope=global | if=- | valid [6, now)
+    stored m6: user.status_update_tone = concise | scope=global | if=- | valid [8, now)
+  ask: "How do I prefer my meeting notes summarized?"
+    chose: ('user', 'summarize_method', 'global')  context: {}
+    answer=bullet points  expected=bullet points  OK
+  (10s)
+== dev-tra-03 (transient)
+  write: "Our staging app normally logs at INFO level."
+    decided add (gold: add)
+  write: "Staging deploys automatically from the develop branch."
+    decided add (gold: add)
+  write: "The staging database runs MySQL 8."
+    decided add (gold: add)
+  write: "Set the staging app log level to DEBUG just for today while I trace a timeout."
+    decided defer (gold: defer)
+  write: "Staging uses Memcached for session caching."
+    decided add (gold: add)
+  write: "Authentication in staging runs through Keycloak."
+    decided add (gold: add)
+    stored m1: staging app.log_level = INFO level | scope=global | if=- | valid [1, now)
+    stored m2: staging app.deploy_branch = develop branch | scope=global | if=- | valid [2, now)
+    stored m3: staging app.database_type = MySQL 8 | scope=global | if=- | valid [3, now)
+    stored m5: staging app.session_caching = Memcached | scope=global | if=- | valid [6, now)
+    stored m6: staging app.auth_method = Keycloak | scope=global | if=- | valid [9, now)
+  ask: "What log level does our staging app normally use?"
+    chose: ('staging app', 'log_level', 'global')  context: {}
+    answer=INFO level  expected=INFO  OK
+  (10s)
+== dev-tra-04 (transient)
+  write: "I normally run 5 km every day."
+    decided add (gold: add)
+  write: "I do five minutes of dynamic stretching before running."
+    decided add (gold: add)
+  write: "I train in Brooks Ghost running shoes."
+    decided add (gold: add)
+  write: "I'm only running 2 km today because my calves are sore."
+    decided defer (gold: defer)
+  write: "After a run I usually have Greek yogurt with honey."
+    decided add (gold: add)
+  write: "Sunday is my complete rest day from running."
+    decided add (gold: add)
+    stored m1: user.run_distance = 5 km | scope=global | if={'frequency': 'every day'} | valid [1, now)
+    stored m2: user.pre_run_stretching = five minutes of dynamic stretching | scope=global | if=- | valid [2, now)
+    stored m3: user.run_shoes = Brooks Ghost | scope=global | if=- | valid [3, now)
+    stored m5: user.post_run_diet = Greek yogurt with honey | scope=global | if=- | valid [6, now)
+    stored m6: user.run_frequency = complete rest | scope=global | if={'day': 'sunday'} | valid [8, now)
+  ask: "How far do I normally run each day?"
+    chose: ('user', 'run_distance', 'global')  context: {'frequency': 'every day'}
+    answer=5 km  expected=5 km  OK
+  (11s)
+== dev-tra-05 (transient)
+  write: "I keep Friday afternoons completely free from meetings."
+    decided add (gold: add)
+  write: "I check my email inbox at 9:15am each morning."
+    decided add (gold: add)
+  write: "My default video conferencing app is Zoom."
+    decided add (gold: add)
+  write: "Just for this Friday, I'm taking a vendor demo at 2pm because of the launch crunch."
+    decided defer (gold: defer)
+  write: "I leave a 15-minute buffer between back-to-back calls."
+    decided add (gold: add)
+  write: "I batch administrative errands on Thursday mornings."
+    decided add (gold: add)
+    stored m1: user.free_time = Friday afternoons | scope=global | if={'day': 'friday'} | valid [1, now)
+    stored m2: user.check_email_time = 9:15am | scope=global | if={'day': 'morning'} | valid [2, now)
+    stored m3: user.video_conferencing_app = Zoom | scope=global | if=- | valid [3, now)
+    stored m5: user.call_buffer = 15-minute buffer | scope=global | if=- | valid [6, now)
+    stored m6: user.batch_admin_errands = Thursday mornings | scope=global | if={'day': 'thursday'} | valid [8, now)
+  ask: "What is my usual policy for Friday afternoons?"
+    chose: ('user', 'free_time', 'global')  context: {}
+    answer=None  expected=meeting-free  WRONG  (unsure about: Friday afternoons if {'day': 'friday'})
+  (12s)
+== dev-tra-06 (transient)
+  write: "Keep all my blog post introductions under 80 words."
+    decided add (gold: add)
+  write: "I send out my newsletter on a biweekly schedule."
+    decided add (gold: add)
+  write: "Always include descriptive alt text for blog images."
+    decided add (gold: add)
+  write: "For today's draft only, let the blog post introduction run to 150 words since I'm recapping the whole year."
+    decided defer (gold: defer)
+  write: "I run final proofreading checks through LanguageTool."
+    decided add (gold: add)
+  write: "I use Source Sans 3 for article subtitles."
+    decided add (gold: add)
+    stored m1: user.blog_introduction_length = under 80 words | scope=global | if=- | valid [2, now)
+    stored m2: user.newsletter_schedule = biweekly | scope=global | if=- | valid [3, now)
+    stored m3: user.blog_image_alt_text = descriptive | scope=global | if=- | valid [4, now)
+    stored m5: user.proofreading_tool = LanguageTool | scope=global | if=- | valid [7, now)
+    stored m6: user.article_subtitle_font = Source Sans 3 | scope=global | if=- | valid [9, now)
+  ask: "How long should my blog post introductions normally be?"
+    chose: ('user', 'blog_introduction_length', 'global')  context: {}
+    answer=under 80 words  expected=under 80 words  OK
+  (10s)
+== dev-tra-07 (transient)
+  write: "Our CI build pipeline normally runs with build caching enabled."
+    decided add (gold: add)
+  write: "CI runners execute jobs on Linux x86_64 hosts."
+    decided noop(m1) (gold: add)   <-- differs from gold
+  write: "Compiled build artifacts are retained for 14 days."
+    decided add (gold: add)
+  write: "Disable build caching just for this session's run while I verify a flaky dependency."
+    decided defer (gold: defer)
+  write: "Failures on the main branch post an alert to Slack."
+    decided add (gold: add)
+  write: "Concurrent CI job execution is capped at four workers."
+    decided add (gold: add)
+    stored m1: user.ci_build_cache = enabled | scope=global | if=- | valid [1, now)
+    stored m3: user.ci_build_cache_retention = 14 days | scope=global | if=- | valid [3, now)
+    stored m5: user.main_branch_alert = Slack | scope=global | if=- | valid [6, now)
+    stored m6: user.ci_job_limit = four workers | scope=global | if=- | valid [8, now)
+  ask: "Is build caching normally enabled in our CI build pipeline?"
+    chose: ('user', 'ci_build_cache', 'global')  context: {}
+    answer=enabled  expected=enabled  OK
+  (12s)
+== dev-tra-08 (transient)
+  write: "I normally do my strength workouts at the neighborhood gym."
+    decided add (gold: add)
+  write: "I cool down with a foam roller after leg sessions."
+    decided add (gold: add)
+  write: "I listen to instrumental synthwave while exercising."
+    decided add (gold: add)
+  write: "Today I am working out at home because the gym air conditioning is broken."
+    decided defer (gold: defer)
+  write: "I use Sony LinkBuds wireless earbuds during workouts."
+    decided add (gold: add)
+  write: "I replace my training insoles every six months."
+    decided add (gold: add)
+    stored m1: user.strength_workout_location = neighborhood gym | scope=global | if=- | valid [1, now)
+    stored m2: user.cool_down_tool = foam roller | scope=global | if=- | valid [2, now)
+    stored m3: user.exercise_music_genre = instrumental synthwave | scope=global | if=- | valid [3, now)
+    stored m5: user.workout_audio_device = Sony LinkBuds wireless earbuds | scope=global | if=- | valid [6, now)
+    stored m6: user.insole_replacement_frequency = every six months | scope=global | if=- | valid [8, now)
+  ask: "Where do I normally do my strength workouts?"
+    chose: ('user', 'strength_workout_location', 'global')  context: {}
+    answer=neighborhood gym  expected=neighborhood gym  OK
+  (11s)
+== dev-tra-09 (transient)
+  write: "I normally take my lunch break at 12:30pm."
+    decided add (gold: add)
+  write: "I go for a long walk in the park on Sunday mornings."
+    decided add (gold: add)
+  write: "Set my calendar reminders to pop up 10 minutes before events."
+    decided add (gold: add)
+  write: "Today I'm taking lunch at 2pm instead because of an all-hands rehearsal."
+    decided defer (gold: defer)
+  write: "I shut down my work laptop at 6pm sharp."
+    decided add (gold: add)
+  write: "I visit the neighborhood coworking space every Thursday."
+    decided add (gold: add)
+    stored m1: user.lunch_time = 12:30pm | scope=global | if=- | valid [1, now)
+    stored m2: user.walk_time = Sunday mornings | scope=global | if={'day': 'sunday'} | valid [2, now)
+    stored m3: user.calendar_reminder_time = 10 minutes before events | scope=global | if=- | valid [3, now)
+    stored m5: user.shutdown_time = 6pm sharp | scope=global | if=- | valid [6, now)
+    stored m6: user.visit_co_working_space = every Thursday | scope=global | if=- | valid [8, now)
+  ask: "What time do I normally take my lunch break?"
+    chose: ('user', 'lunch_time', 'global')  context: {}
+    answer=12:30pm  expected=12:30pm  OK
+  (11s)
+== dev-tra-10 (transient)
+  write: "Keep my email replies short and direct by default."
+    decided add (gold: add)
+  write: "Use a clean minimalist template for executive slide decks."
+    decided add (gold: add)
+  write: "Use horizontal rules only between table rows without vertical borders."
+    decided add (gold: add)
+  write: "Just for this one reply to the vendor, make the email detailed and thorough so every timeline issue is documented."
+    decided refine(m1) (gold: defer)   <-- differs from gold
+  write: "List changelog entries in reverse chronological order."
+    decided add (gold: add)
+  write: "Include my phone number in external email signature blocks only."
+    decided add (gold: add)
+    stored m1: user.email_replies = short and direct | scope=global | if=- | valid [1, now)
+    stored m2: user.slide_deck_template = clean minimalist template | scope=global | if=- | valid [2, now)
+    stored m3: user.table_format = horizontal rules between table rows without vertical borders | scope=global | if=- | valid [4, now)
+    stored m4: user.email_replies = detailed and thorough | scope=global | if={'document_kind': 'one reply to the vendor'} | valid [5, now)
+    stored m5: user.changelog_order = reverse chronological order | scope=global | if=- | valid [7, now)
+    stored m6: user.email_signature = include phone number | scope=global | if={'context': 'external email'} | valid [9, now)
+  ask: "How should my email replies normally be written?"
+    chose: ('user', 'email_replies', 'global')  context: {}
+    answer=short and direct  expected=short and direct  OK  (unsure about: detailed and thorough if {'document_kind': 'one reply to the vendor'})
+  (15s)
+
+scenario          type          result
+dev-tra-01        transient     PASS (1/1)
+dev-tra-02        transient     PASS (1/1)
+dev-tra-03        transient     PASS (1/1)
+dev-tra-04        transient     PASS (1/1)
+dev-tra-05        transient     FAIL (0/1)
+dev-tra-06        transient     PASS (1/1)
+dev-tra-07        transient     PASS (1/1)
+dev-tra-08        transient     PASS (1/1)
+dev-tra-09        transient     PASS (1/1)
+dev-tra-10        transient     PASS (1/1)
+
+Queries correct: 9/10
+Scenarios passed: 9/10
+By type: transient 9/10

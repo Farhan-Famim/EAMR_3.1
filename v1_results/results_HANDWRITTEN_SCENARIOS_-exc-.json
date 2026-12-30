@@ -1,0 +1,209 @@
+[
+ {
+  "scenario": "dev-exc-01",
+  "type": "exception",
+  "query": "How many reviewer approvals are needed for a regular feature pull request?",
+  "role": "default",
+  "expected": "two",
+  "got": "two reviewer approvals",
+  "ok": true
+ },
+ {
+  "scenario": "dev-exc-01",
+  "type": "exception",
+  "query": "How many reviewer approvals are needed for a logic-change hotfix pull request?",
+  "role": "exception",
+  "expected": "one",
+  "got": "one reviewer approval",
+  "ok": true
+ },
+ {
+  "scenario": "dev-exc-01",
+  "type": "exception",
+  "query": "How many reviewer approvals are needed for a typo-only hotfix pull request?",
+  "role": "exception",
+  "expected": "zero",
+  "got": "two reviewer approvals",
+  "ok": false
+ },
+ {
+  "scenario": "dev-exc-02",
+  "type": "exception",
+  "query": "What caffeine do I have on a normal workday?",
+  "role": "default",
+  "expected": "none",
+  "got": "completely",
+  "ok": false
+ },
+ {
+  "scenario": "dev-exc-02",
+  "type": "exception",
+  "query": "What caffeine do I have before a long road trip?",
+  "role": "exception",
+  "expected": "green tea",
+  "got": "green tea",
+  "ok": true
+ },
+ {
+  "scenario": "dev-exc-03",
+  "type": "exception",
+  "query": "How long should I book a regular sync meeting?",
+  "role": "default",
+  "expected": "30 minutes",
+  "got": "30 minutes",
+  "ok": true
+ },
+ {
+  "scenario": "dev-exc-03",
+  "type": "exception",
+  "query": "How long should I book a candidate interview?",
+  "role": "exception",
+  "expected": "60 minutes",
+  "got": "60 minutes",
+  "ok": true
+ },
+ {
+  "scenario": "dev-exc-04",
+  "type": "exception",
+  "query": "What heading style should I use for a technical spec?",
+  "role": "default",
+  "expected": "title case",
+  "got": null,
+  "ok": false
+ },
+ {
+  "scenario": "dev-exc-04",
+  "type": "exception",
+  "query": "What heading style should I use for the release notes?",
+  "role": "exception",
+  "expected": "sentence case",
+  "got": null,
+  "ok": false
+ },
+ {
+  "scenario": "dev-exc-05",
+  "type": "exception",
+  "query": "What tests should run before merging a feature code pull request?",
+  "role": "default",
+  "expected": "full integration suite",
+  "got": "full integration test suite",
+  "ok": false
+ },
+ {
+  "scenario": "dev-exc-05",
+  "type": "exception",
+  "query": "What tests should run before merging a documentation-only pull request?",
+  "role": "exception",
+  "expected": "skip",
+  "got": "skip",
+  "ok": true
+ },
+ {
+  "scenario": "dev-exc-06",
+  "type": "exception",
+  "query": "What should I pour myself with dinner on Tuesday?",
+  "role": "default",
+  "expected": "sparkling water",
+  "got": "sparkling water",
+  "ok": true
+ },
+ {
+  "scenario": "dev-exc-06",
+  "type": "exception",
+  "query": "What should I pour myself with dinner on a weekend night at home?",
+  "role": "exception",
+  "expected": "red wine",
+  "got": "red wine",
+  "ok": true
+ },
+ {
+  "scenario": "dev-exc-06",
+  "type": "exception",
+  "query": "What should I drink with dinner on a weekend when I am driving?",
+  "role": "exception",
+  "expected": "plain water",
+  "got": "plain water",
+  "ok": true
+ },
+ {
+  "scenario": "dev-exc-07",
+  "type": "exception",
+  "query": "What is the earliest time I schedule a meeting with local teammates?",
+  "role": "default",
+  "expected": "10am",
+  "got": "10am",
+  "ok": true
+ },
+ {
+  "scenario": "dev-exc-07",
+  "type": "exception",
+  "query": "What is the earliest time I schedule a call with an overseas client?",
+  "role": "exception",
+  "expected": "8am",
+  "got": "8am",
+  "ok": true
+ },
+ {
+  "scenario": "dev-exc-08",
+  "type": "exception",
+  "query": "Should I use contractions in a quarterly whitepaper?",
+  "role": "default",
+  "expected": "avoid",
+  "got": "no contractions",
+  "ok": false
+ },
+ {
+  "scenario": "dev-exc-08",
+  "type": "exception",
+  "query": "Should I use contractions in a customer FAQ entry?",
+  "role": "exception",
+  "expected": "allow",
+  "got": "contractions",
+  "ok": false
+ },
+ {
+  "scenario": "dev-exc-09",
+  "type": "exception",
+  "query": "Which merge strategy should I use for a feature pull request into main?",
+  "role": "default",
+  "expected": "squash merge",
+  "got": "squash merges",
+  "ok": true
+ },
+ {
+  "scenario": "dev-exc-09",
+  "type": "exception",
+  "query": "Which merge strategy should I use for a regular pull request into a release branch?",
+  "role": "exception",
+  "expected": "rebase",
+  "got": "merge commit",
+  "ok": false
+ },
+ {
+  "scenario": "dev-exc-09",
+  "type": "exception",
+  "query": "Which merge strategy should I use for a security hotfix targeting a release branch?",
+  "role": "exception",
+  "expected": "merge commit",
+  "got": "merge commit",
+  "ok": true
+ },
+ {
+  "scenario": "dev-exc-10",
+  "type": "exception",
+  "query": "What snack do I have after 8pm on a regular rest evening?",
+  "role": "default",
+  "expected": "none",
+  "got": "after 8pm",
+  "ok": false
+ },
+ {
+  "scenario": "dev-exc-10",
+  "type": "exception",
+  "query": "What snack do I have after 8pm following a late-night gym session?",
+  "role": "exception",
+  "expected": "banana with peanut butter",
+  "got": "after 8pm",
+  "ok": false
+ }
+]

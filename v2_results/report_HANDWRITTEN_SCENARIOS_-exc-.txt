@@ -1,0 +1,294 @@
+== dev-exc-01 (exception)
+  write: "We always require two reviewer approvals before merging pull requests."
+    decided add (gold: add)
+  write: "Our backend services are written primarily in Python."
+    decided add (gold: add)
+  write: "We track engineering sprints and bugs in Jira."
+    decided add (gold: add)
+  write: "For hotfix pull requests, one reviewer approval is enough."
+    decided refine(m1) (gold: refine)
+  write: "Our default integration branch is main."
+    decided add (gold: add)
+  write: "For typo-only hotfix pull requests, zero extra approvals are needed."
+    decided refine(m1) (gold: refine)
+  write: "We ship regular product releases on a biweekly cadence."
+    decided add (gold: add)
+    stored m1: user.merge_approval = two reviewer approvals | scope=global | if=- | valid [1, now)
+    stored m2: backend services.language = Python | scope=global | if=- | valid [2, now)
+    stored m3: user.tracking_tool = Jira | scope=global | if=- | valid [3, now)
+    stored m4: user.merge_approval = one reviewer approval | scope=global | if={'pull_request_type': 'hotfix'} | valid [4, now)
+    stored m5: user.default_integration_branch = main | scope=global | if=- | valid [5, now)
+    stored m6: user.merge_approval = zero extra approvals | scope=global | if={'pull_request_type': 'typo-only hotfix'} | valid [7, now)
+    stored m7: user.release_cadence = biweekly | scope=global | if=- | valid [8, now)
+  ask: "How many reviewer approvals are needed for a regular feature pull request?"
+    chose: ('user', 'merge_approval', 'global')  context: {}
+    answer=two reviewer approvals  expected=two  OK  (unsure about: one reviewer approval if {'pull_request_type': 'hotfix'}; zero extra approvals if {'pull_request_type': 'typo-only hotfix'})
+  ask: "How many reviewer approvals are needed for a logic-change hotfix pull request?"
+    chose: ('user', 'merge_approval', 'global')  context: {'pull_request_type': 'hotfix'}
+    answer=one reviewer approval  expected=one  OK
+  ask: "How many reviewer approvals are needed for a typo-only hotfix pull request?"
+    chose: ('user', 'merge_approval', 'global')  context: {'pull_request_type': 'typo-only hotfix'}
+    answer=zero extra approvals  expected=zero  OK
+  (443s)
+== dev-exc-02 (exception)
+  write: "I normally avoid caffeine completely."
+    decided add (gold: add)
+  write: "I have a mild allergy to peanuts."
+    decided add (gold: add)
+  write: "I usually work out at 7am."
+    decided add (gold: add)
+  write: "Before a long road trip, I drink green tea for caffeine."
+    decided refine(m1) (gold: refine)
+  write: "My go-to weekday lunch is a grilled chicken salad."
+    decided add (gold: add)
+  write: "I aim to drink 2.5 liters of water every day."
+    decided add (gold: add)
+    stored m1: user.caffeine_consumption = completely | scope=global | if=- | valid [1, now)
+    stored m2: user.allergy = peanuts | scope=global | if=- | valid [2, now)
+    stored m3: user.workout_time = 7am | scope=global | if=- | valid [3, now)
+    stored m4: user.caffeine_consumption = green tea | scope=global | if={'context': 'long road trip'} | valid [5, now)
+    stored m5: user.lunch_preference = grilled chicken salad | scope=global | if=- | valid [6, now)
+    stored m6: user.water_intake = 2.5 liters every day | scope=global | if=- | valid [8, now)
+  ask: "What caffeine do I have on a normal workday?"
+    chose: ('user', 'caffeine_consumption', 'global')  context: {}
+    answer=completely  expected=none  WRONG  (unsure about: green tea if {'context': 'long road trip'})
+  ask: "What caffeine do I have before a long road trip?"
+    chose: ('user', 'caffeine_consumption', 'global')  context: {'context': 'long road trip'}
+    answer=green tea  expected=green tea  OK
+  (267s)
+== dev-exc-03 (exception)
+  write: "Our default meeting length is 30 minutes."
+    decided add (gold: add)
+  write: "My standard work hours are 9am to 5pm."
+    decided add (gold: add)
+  write: "Our team's core collaboration hours are 10am to 3pm."
+    decided add (gold: add)
+  write: "For candidate interviews, schedule meetings for 60 minutes."
+    decided add (gold: refine)   <-- differs from gold
+  write: "I manage all my invites in Google Calendar."
+    decided add (gold: add)
+  write: "We hold sprint planning every other Monday."
+    decided add (gold: add)
+    stored m1: user.default_meeting_length = 30 minutes | scope=global | if=- | valid [1, now)
+    stored m2: user.work_hours = 9am to 5pm | scope=global | if=- | valid [2, now)
+    stored m3: team.core_collaboration_hours = 10am to 3pm | scope=global | if=- | valid [3, now)
+    stored m4: user.meeting_length = 60 minutes | scope=global | if={'event_type': 'candidate interviews'} | valid [5, now)
+    stored m5: user.calendar_tool = Google Calendar | scope=global | if=- | valid [6, now)
+    stored m6: user.sprint_planning_frequency = every other Monday | scope=global | if=- | valid [8, now)
+  ask: "How long should I book a regular sync meeting?"
+    chose: ('user', 'default_meeting_length', 'global')  context: {}
+    answer=30 minutes  expected=30 minutes  OK
+  ask: "How long should I book a candidate interview?"
+    chose: ('user', 'meeting_length', 'global')  context: {'event_type': 'candidate interviews'}
+    answer=60 minutes  expected=60 minutes  OK
+  (138s)
+== dev-exc-04 (exception)
+  write: "Use title case for all document headings."
+    decided add (gold: add)
+  write: "I draft most documents in Notion."
+    decided add (gold: add)
+  write: "Always use the Oxford comma in lists."
+    decided add (gold: add)
+  write: "For release notes, use sentence case for headings instead."
+    decided retract(m1) (gold: refine)   <-- differs from gold
+  write: "Write product guides in the present tense."
+    decided add (gold: add)
+  write: "Skip trailing periods on short bullet items."
+    decided add (gold: add)
+    stored m1: user.heading_case = title case | scope=global | if=- | valid [1, now) RETRACTED
+    stored m2: user.draft_tool = Notion | scope=global | if=- | valid [2, now)
+    stored m3: user.list_comma_usage = Oxford comma | scope=global | if=- | valid [4, now)
+    stored m5: user.write_tense = present tense | scope=global | if=- | valid [7, now)
+    stored m6: user.bullet_item_period = skip | scope=global | if=- | valid [9, now)
+  ask: "What heading style should I use for a technical spec?"
+    chose: None  context: {}
+    answer=None  expected=title case  WRONG
+  ask: "What heading style should I use for the release notes?"
+    chose: None  context: {}
+    answer=None  expected=sentence case  WRONG
+  (169s)
+== dev-exc-05 (exception)
+  write: "Always run the full integration test suite before merging any change."
+    decided add (gold: add)
+  write: "Our engineers primarily use VS Code."
+    decided add (gold: add)
+  write: "We emit structured application logs in JSON format."
+    decided add (gold: add)
+  write: "When a pull request only updates documentation, skip the integration test suite."
+    decided refine(m1) (gold: refine)
+  write: "We run local development environments inside Docker containers."
+    decided add (gold: add)
+  write: "Our legacy repositories are archived on Bitbucket."
+    decided add (gold: add)
+    stored m1: user.test_before_merge = full integration test suite | scope=global | if=- | valid [1, now)
+    stored m2: user.code_editor = VS Code | scope=global | if=- | valid [2, now)
+    stored m3: user.log_format = JSON format | scope=global | if=- | valid [3, now)
+    stored m4: user.test_before_merge = skip | scope=global | if={'pull_request_type': 'documentation update'} | valid [5, now)
+    stored m5: user.dev_environment = Docker containers | scope=global | if=- | valid [6, now)
+    stored m6: user.repository_host = Bitbucket | scope=global | if=- | valid [8, now)
+  ask: "What tests should run before merging a feature code pull request?"
+    chose: ('user', 'test_before_merge', 'global')  context: {'pull_request_type': 'not documentation update'}
+    answer=full integration test suite  expected=full integration suite  OK
+  ask: "What tests should run before merging a documentation-only pull request?"
+    chose: ('user', 'test_before_merge', 'global')  context: {'pull_request_type': 'documentation update'}
+    answer=skip  expected=skip  OK
+  (229s)
+== dev-exc-06 (exception)
+  write: "I usually drink sparkling water with dinner."
+    decided add (gold: add)
+  write: "My favorite cooked grain for meal prep is quinoa."
+    decided add (gold: add)
+  write: "I aim for 10,000 steps per day."
+    decided add (gold: add)
+  write: "On weekends, I drink red wine with dinner."
+    decided refine(m1) (gold: refine)
+  write: "I take magnesium glycinate before bed."
+    decided add (gold: add)
+  write: "On weekends when I am driving, I stick to plain water with dinner."
+    decided refine(m4) (gold: refine)
+  write: "Roasted broccoli is my go-to weeknight vegetable side."
+    decided add (gold: add)
+    stored m1: user.dinner_drink = sparkling water | scope=global | if=- | valid [1, now)
+    stored m2: user.meal_prep_grain = quinoa | scope=global | if=- | valid [2, now)
+    stored m3: user.daily_steps = 10,000 steps | scope=global | if=- | valid [3, now)
+    stored m4: user.dinner_drink = red wine | scope=global | if={'day': 'weekends'} | valid [4, now)
+    stored m5: user.bedtime_supplement = magnesium glycinate | scope=global | if=- | valid [6, now)
+    stored m6: user.dinner_drink = plain water | scope=global | if={'day': 'weekends', 'activity': 'driving'} | valid [7, now)
+    stored m7: user.weeknight_vegetable_side = roasted broccoli | scope=global | if=- | valid [9, now)
+  ask: "What should I pour myself with dinner on Tuesday?"
+    chose: ('user', 'dinner_drink', 'global')  context: {'day': 'not weekends', 'activity': 'not driving'}
+    answer=sparkling water  expected=sparkling water  OK
+  ask: "What should I pour myself with dinner on a weekend night at home?"
+    chose: ('user', 'dinner_drink', 'global')  context: {'day': 'weekends', 'activity': 'not driving'}
+    answer=red wine  expected=red wine  OK
+  ask: "What should I drink with dinner on a weekend when I am driving?"
+    chose: ('user', 'dinner_drink', 'global')  context: {'day': 'weekends', 'activity': 'driving'}
+    answer=plain water  expected=plain water  OK
+  (417s)
+== dev-exc-07 (exception)
+  write: "I never schedule meetings earlier than 10am."
+    decided add (gold: add)
+  write: "My standard lunch break lasts 45 minutes."
+    decided add (gold: add)
+  write: "I bike to work when the weather is dry."
+    decided add (gold: add)
+  write: "For calls with overseas clients, I am available starting at 8am."
+    decided add (gold: refine)   <-- differs from gold
+  write: "I book my co-working desk one week in advance."
+    decided add (gold: add)
+  write: "Up to five unused vacation days can roll over into the next year."
+    decided add (gold: add)
+    stored m1: user.schedule_start_time = 10am | scope=global | if=- | valid [1, now)
+    stored m2: user.lunch_break_duration = 45 minutes | scope=global | if=- | valid [2, now)
+    stored m3: user.commute_mode = bike | scope=global | if={'weather': 'dry'} | valid [3, now)
+    stored m4: user.availability_start_time = 8am | scope=global | if={'client_location': 'overseas'} | valid [5, now)
+    stored m5: user.book_desk_advance = one week | scope=global | if=- | valid [6, now)
+    stored m6: user.vacation_roll_over = up to five unused vacation days | scope=global | if=- | valid [8, now)
+  ask: "What is the earliest time I schedule a meeting with local teammates?"
+    chose: ('user', 'schedule_start_time', 'global')  context: {}
+    answer=10am  expected=10am  OK
+  ask: "What is the earliest time I schedule a call with an overseas client?"
+    chose: ('user', 'availability_start_time', 'global')  context: {'client_location': 'overseas'}
+    answer=8am  expected=8am  OK
+  (120s)
+== dev-exc-08 (exception)
+  write: "Do not use contractions in any published documents."
+    decided add (gold: add)
+  write: "Set external links in web articles to open in a new tab."
+    decided add (gold: add)
+  write: "Keep code snippet blocks rendered in the One Dark theme."
+    decided add (gold: add)
+  write: "In customer FAQ entries, use contractions to sound approachable."
+    decided refine(m1) (gold: refine)
+  write: "Right-align numeric columns inside Markdown tables."
+    decided add (gold: add)
+  write: "Include a one-sentence TL;DR at the top of long guides."
+    decided add (gold: add)
+    stored m1: user.document_style = no contractions | scope=global | if=- | valid [1, now)
+    stored m2: user.external_link_behavior = new tab | scope=global | if=- | valid [2, now)
+    stored m3: user.code_theme = One Dark | scope=global | if=- | valid [4, now)
+    stored m4: user.document_style = contractions | scope=global | if={'document_kind': 'customer faq entries'} | valid [5, now)
+    stored m5: user.table_alignment = right-align numeric columns | scope=global | if=- | valid [7, now)
+    stored m6: user.guide_tldr = Include a one-sentence TL;DR at the top of long guides | scope=global | if=- | valid [9, now)
+  ask: "Should I use contractions in a quarterly whitepaper?"
+    chose: ('user', 'document_style', 'global')  context: {}
+    answer=no contractions  expected=avoid  WRONG  (unsure about: contractions if {'document_kind': 'customer faq entries'})
+  ask: "Should I use contractions in a customer FAQ entry?"
+    chose: ('user', 'document_style', 'global')  context: {'document_kind': 'customer faq entries'}
+    answer=contractions  expected=allow  WRONG
+  (171s)
+== dev-exc-09 (exception)
+  write: "We always use squash merges for pull requests."
+    decided add (gold: add)
+  write: "Our minimum unit test code coverage target is 85 percent."
+    decided add (gold: add)
+  write: "We manage runtime feature flags in LaunchDarkly."
+    decided add (gold: add)
+  write: "For pull requests targeting release branches, use rebase instead of squash merge."
+    decided refine(m1) (gold: refine)
+  write: "We document HTTP endpoints using the OpenAPI 3.1 specification."
+    decided add (gold: add)
+  write: "For security hotfixes targeting release branches, use a merge commit."
+    decided refine(m1) (gold: refine)
+  write: "All internal libraries are licensed under Apache-2.0."
+    decided add (gold: add)
+    stored m1: user.merge_method = squash merges | scope=global | if=- | valid [1, now)
+    stored m2: user.test_coverage_target = 85 percent | scope=global | if=- | valid [2, now)
+    stored m3: user.feature_flag_manager = LaunchDarkly | scope=global | if=- | valid [3, now)
+    stored m4: user.merge_method = rebase | scope=global | if={'target': 'release branches'} | valid [5, now)
+    stored m5: user.doc_format = OpenAPI 3.1 specification | scope=global | if=- | valid [6, now)
+    stored m6: user.merge_method = merge commit | scope=global | if={'target': 'release branches'} | valid [7, now)
+    stored m7: user.library_license = Apache-2.0 | scope=global | if=- | valid [9, now)
+  ask: "Which merge strategy should I use for a feature pull request into main?"
+    chose: ('user', 'merge_method', 'global')  context: {}
+    answer=squash merges  expected=squash merge  OK  (unsure about: rebase if {'target': 'release branches'}; merge commit if {'target': 'release branches'})
+  ask: "Which merge strategy should I use for a regular pull request into a release branch?"
+    chose: ('user', 'merge_method', 'global')  context: {'target': 'release branches'}
+    answer=merge commit  expected=rebase  WRONG
+  ask: "Which merge strategy should I use for a security hotfix targeting a release branch?"
+    chose: ('user', 'merge_method', 'global')  context: {'target': 'release branches'}
+    answer=merge commit  expected=merge commit  OK
+  (292s)
+== dev-exc-10 (exception)
+  write: "I avoid eating any snacks after 8pm."
+    decided add (gold: add)
+  write: "I track my daily step count on a Garmin watch."
+    decided add (gold: add)
+  write: "Brown rice is my usual carbohydrate side at lunch."
+    decided add (gold: add)
+  write: "After a late-night gym session, I eat a banana with peanut butter after 8pm."
+    decided noop(m1) (gold: refine)   <-- differs from gold
+  write: "Smoked paprika is my favorite seasoning for roasted potatoes."
+    decided add (gold: add)
+  write: "I carry a 1-liter stainless steel water bottle everywhere."
+    decided add (gold: add)
+    stored m1: user.snack_time = after 8pm | scope=global | if=- | valid [1, now)
+    stored m2: user.track_step_count = Garmin watch | scope=global | if=- | valid [2, now)
+    stored m3: Brown rice.carbohydrate_side = usual | scope=global | if={'meal': 'lunch'} | valid [3, now)
+    stored m5: user.roasted_potato_seasoning = smoked paprika | scope=global | if=- | valid [6, now)
+    stored m6: user.water_bottle = 1-liter stainless steel | scope=global | if=- | valid [8, now)
+  ask: "What snack do I have after 8pm on a regular rest evening?"
+    chose: ('user', 'snack_time', 'global')  context: {}
+    answer=after 8pm  expected=none  WRONG
+  ask: "What snack do I have after 8pm following a late-night gym session?"
+    chose: ('user', 'snack_time', 'global')  context: {}
+    answer=after 8pm  expected=banana with peanut butter  WRONG
+  (132s)
+
+scenario          type          result
+dev-exc-01        exception     PASS (3/3)
+dev-exc-02        exception     FAIL (1/2)
+dev-exc-03        exception     PASS (2/2)
+dev-exc-04        exception     FAIL (0/2)
+dev-exc-05        exception     PASS (2/2)
+dev-exc-06        exception     PASS (3/3)
+dev-exc-07        exception     PASS (2/2)
+dev-exc-08        exception     FAIL (0/2)
+dev-exc-09        exception     FAIL (2/3)
+dev-exc-10        exception     FAIL (0/2)
+
+Queries correct: 15/23
+Scenarios passed: 5/10
+By type: exception 5/10
+Default accuracy: 6/10
+Exception accuracy: 9/13

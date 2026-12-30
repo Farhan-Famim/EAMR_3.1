@@ -1,0 +1,92 @@
+[
+ {
+  "scenario": "dev-ret-01",
+  "type": "retraction",
+  "query": "Which version does our production Redis cluster run?",
+  "role": null,
+  "expected": null,
+  "got": null,
+  "ok": true
+ },
+ {
+  "scenario": "dev-ret-02",
+  "type": "retraction",
+  "query": "What food allergy do I have?",
+  "role": null,
+  "expected": null,
+  "got": null,
+  "ok": true
+ },
+ {
+  "scenario": "dev-ret-03",
+  "type": "retraction",
+  "query": "When is my annual leave approved for?",
+  "role": null,
+  "expected": null,
+  "got": null,
+  "ok": true
+ },
+ {
+  "scenario": "dev-ret-04",
+  "type": "retraction",
+  "query": "Which style guide does our team follow?",
+  "role": null,
+  "expected": null,
+  "got": "warm and straightforward",
+  "ok": false
+ },
+ {
+  "scenario": "dev-ret-05",
+  "type": "retraction",
+  "query": "Which signature algorithm does our webhook endpoint use?",
+  "role": null,
+  "expected": null,
+  "got": null,
+  "ok": true
+ },
+ {
+  "scenario": "dev-ret-06",
+  "type": "retraction",
+  "query": "Which half marathon am I registered for?",
+  "role": null,
+  "expected": null,
+  "got": null,
+  "ok": true
+ },
+ {
+  "scenario": "dev-ret-07",
+  "type": "retraction",
+  "query": "Is our office closed on December 26?",
+  "role": null,
+  "expected": null,
+  "got": null,
+  "ok": true
+ },
+ {
+  "scenario": "dev-ret-08",
+  "type": "retraction",
+  "query": "What disclaimer must every marketing email include in its footer?",
+  "role": null,
+  "expected": null,
+  "got": null,
+  "ok": true
+ },
+ {
+  "scenario": "dev-ret-09",
+  "type": "retraction",
+  "query": "Which region hosts our reporting database's read replica?",
+  "role": null,
+  "expected": null,
+  "got": null,
+  "ok": true
+ },
+ {
+  "scenario": "dev-ret-10",
+  "type": "retraction",
+  "query": "How much creatine do I take daily?",
+  "role": null,
+  "expected": null,
+  "got": null,
+  "ok": true
+ }
+]

@@ -1,0 +1,227 @@
+[
+ {
+  "scenario": "exc-01",
+  "type": "exception",
+  "query": "How should I deploy the new service?",
+  "role": "default",
+  "expected": "Kubernetes",
+  "got": "Kubernetes",
+  "ok": true
+ },
+ {
+  "scenario": "exc-01",
+  "type": "exception",
+  "query": "Spin up a quick test for this idea.",
+  "role": "exception",
+  "expected": "Docker",
+  "got": "Docker",
+  "ok": true
+ },
+ {
+  "scenario": "sup-01",
+  "type": "supersession",
+  "query": "Which framework does VisionX use now?",
+  "role": null,
+  "expected": "JAX",
+  "got": "JAX",
+  "ok": true
+ },
+ {
+  "scenario": "sup-01",
+  "type": "supersession",
+  "query": "Which framework did VisionX use in the early days?",
+  "role": null,
+  "expected": "PyTorch",
+  "got": "PyTorch",
+  "ok": true
+ },
+ {
+  "scenario": "scp-01",
+  "type": "scope_split",
+  "query": "Which database does Project A use?",
+  "role": null,
+  "expected": "MySQL",
+  "got": "MySQL",
+  "ok": true
+ },
+ {
+  "scenario": "scp-01",
+  "type": "scope_split",
+  "query": "Which database does Project B use?",
+  "role": null,
+  "expected": "Postgres",
+  "got": "Postgres",
+  "ok": true
+ },
+ {
+  "scenario": "ret-01",
+  "type": "retraction",
+  "query": "Which editor do I use?",
+  "role": null,
+  "expected": null,
+  "got": null,
+  "ok": true
+ },
+ {
+  "scenario": "tra-01",
+  "type": "transient",
+  "query": "Where do I usually train my models?",
+  "role": null,
+  "expected": "GPU workstation",
+  "got": "GPU workstation",
+  "ok": true
+ },
+ {
+  "scenario": "exc-02",
+  "type": "exception",
+  "query": "Draft an email to the client about the delay.",
+  "role": "default",
+  "expected": "formal",
+  "got": "formal",
+  "ok": true
+ },
+ {
+  "scenario": "exc-02",
+  "type": "exception",
+  "query": "Write a quick note to my team about lunch.",
+  "role": "exception",
+  "expected": "casual",
+  "got": "casual",
+  "ok": true
+ },
+ {
+  "scenario": "exc-03",
+  "type": "exception",
+  "query": "When is standup on Tuesday?",
+  "role": "default",
+  "expected": "9am",
+  "got": "9am",
+  "ok": true
+ },
+ {
+  "scenario": "exc-03",
+  "type": "exception",
+  "query": "When is standup on an in-office Friday?",
+  "role": "exception",
+  "expected": "10am",
+  "got": "10am",
+  "ok": true
+ },
+ {
+  "scenario": "exc-03",
+  "type": "exception",
+  "query": "When is standup on a remote Friday?",
+  "role": "exception",
+  "expected": "11am",
+  "got": "11am",
+  "ok": true
+ },
+ {
+  "scenario": "sup-02",
+  "type": "supersession",
+  "query": "What diet do I follow now?",
+  "role": null,
+  "expected": "vegan",
+  "got": "vegan",
+  "ok": true
+ },
+ {
+  "scenario": "sup-02",
+  "type": "supersession",
+  "query": "What diet did I follow before I switched?",
+  "role": null,
+  "expected": "vegetarian",
+  "got": "vegetarian",
+  "ok": true
+ },
+ {
+  "scenario": "sup-03",
+  "type": "supersession",
+  "query": "Which day is the team meeting now?",
+  "role": null,
+  "expected": "Wednesdays",
+  "got": "Wednesdays",
+  "ok": true
+ },
+ {
+  "scenario": "sup-03",
+  "type": "supersession",
+  "query": "Which day was the team meeting back then?",
+  "role": null,
+  "expected": "Mondays",
+  "got": "Mondays",
+  "ok": true
+ },
+ {
+  "scenario": "scp-02",
+  "type": "scope_split",
+  "query": "How should I send Alice an update?",
+  "role": null,
+  "expected": "email",
+  "got": "email",
+  "ok": true
+ },
+ {
+  "scenario": "scp-02",
+  "type": "scope_split",
+  "query": "How should I send Bob an update?",
+  "role": null,
+  "expected": "chat messages",
+  "got": "chat messages",
+  "ok": true
+ },
+ {
+  "scenario": "scp-03",
+  "type": "scope_split",
+  "query": "What format should this paper draft use?",
+  "role": null,
+  "expected": "LaTeX",
+  "got": "LaTeX",
+  "ok": true
+ },
+ {
+  "scenario": "scp-03",
+  "type": "scope_split",
+  "query": "What format should this blog post use?",
+  "role": null,
+  "expected": "Markdown",
+  "got": "Markdown",
+  "ok": true
+ },
+ {
+  "scenario": "ret-02",
+  "type": "retraction",
+  "query": "When am I free for meetings?",
+  "role": null,
+  "expected": null,
+  "got": null,
+  "ok": true
+ },
+ {
+  "scenario": "ret-03",
+  "type": "retraction",
+  "query": "Which port does our service run on?",
+  "role": null,
+  "expected": null,
+  "got": null,
+  "ok": true
+ },
+ {
+  "scenario": "tra-02",
+  "type": "transient",
+  "query": "Where do I normally work?",
+  "role": null,
+  "expected": "office",
+  "got": "office",
+  "ok": true
+ },
+ {
+  "scenario": "tra-03",
+  "type": "transient",
+  "query": "What do I usually drink in the morning?",
+  "role": null,
+  "expected": "coffee",
+  "got": "tea",
+  "ok": false
+ }
+]

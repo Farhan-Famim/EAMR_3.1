@@ -1,0 +1,92 @@
+[
+ {
+  "scenario": "dev-tra-01",
+  "type": "transient",
+  "query": "What time do I normally finish at the gym on weekdays?",
+  "role": null,
+  "expected": "6:30am",
+  "got": "6:30am",
+  "ok": true
+ },
+ {
+  "scenario": "dev-tra-02",
+  "type": "transient",
+  "query": "How do I prefer my meeting notes summarized?",
+  "role": null,
+  "expected": "bullet points",
+  "got": "bullet points",
+  "ok": true
+ },
+ {
+  "scenario": "dev-tra-03",
+  "type": "transient",
+  "query": "What log level does our staging app normally use?",
+  "role": null,
+  "expected": "INFO",
+  "got": "INFO",
+  "ok": true
+ },
+ {
+  "scenario": "dev-tra-04",
+  "type": "transient",
+  "query": "How far do I normally run each day?",
+  "role": null,
+  "expected": "5 km",
+  "got": "5 km",
+  "ok": true
+ },
+ {
+  "scenario": "dev-tra-05",
+  "type": "transient",
+  "query": "What is my usual policy for Friday afternoons?",
+  "role": null,
+  "expected": "meeting-free",
+  "got": null,
+  "ok": false
+ },
+ {
+  "scenario": "dev-tra-06",
+  "type": "transient",
+  "query": "How long should my blog post introductions normally be?",
+  "role": null,
+  "expected": "under 80 words",
+  "got": "under 80 words",
+  "ok": true
+ },
+ {
+  "scenario": "dev-tra-07",
+  "type": "transient",
+  "query": "Is build caching normally enabled in our CI build pipeline?",
+  "role": null,
+  "expected": "enabled",
+  "got": "enabled",
+  "ok": true
+ },
+ {
+  "scenario": "dev-tra-08",
+  "type": "transient",
+  "query": "Where do I normally do my strength workouts?",
+  "role": null,
+  "expected": "neighborhood gym",
+  "got": "neighborhood gym",
+  "ok": true
+ },
+ {
+  "scenario": "dev-tra-09",
+  "type": "transient",
+  "query": "What time do I normally take my lunch break?",
+  "role": null,
+  "expected": "12:30pm",
+  "got": "12:30pm",
+  "ok": true
+ },
+ {
+  "scenario": "dev-tra-10",
+  "type": "transient",
+  "query": "How should my email replies normally be written?",
+  "role": null,
+  "expected": "short and direct",
+  "got": "short and direct",
+  "ok": true
+ }
+]

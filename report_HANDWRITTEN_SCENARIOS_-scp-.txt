@@ -1,0 +1,276 @@
+== dev-scp-01 (scope_split)
+  write: "The billing API uses REST."
+    decided add (gold: add)
+  write: "Our production workloads are hosted on AWS."
+    decided add (gold: add)
+  write: "We monitor service dashboards in Grafana."
+    decided add (gold: add)
+  write: "The analytics API uses GraphQL."
+    decided add (gold: split)
+  write: "Our CI pipelines run on GitHub Actions."
+    decided add (gold: add)
+  write: "We store container images in ECR."
+    decided add (gold: add)
+    stored m1: billing API.protocol = REST | scope=global | if=- | valid [1, now)
+    stored m2: user.hosting_platform = AWS | scope=global | if=- | valid [2, now)
+    stored m3: user.monitoring_tool = Grafana | scope=global | if=- | valid [3, now)
+    stored m4: analytics API.protocol = GraphQL | scope=global | if=- | valid [5, now)
+    stored m5: user.ci_platform = GitHub Actions | scope=global | if=- | valid [6, now)
+    stored m6: user.container_registry = ECR | scope=global | if=- | valid [8, now)
+  ask: "Which API protocol does the billing API use?"
+    chose: ('billing API', 'protocol', 'global')  context: {}
+    answer=REST  expected=REST  OK
+  ask: "Which API protocol does the analytics API use?"
+    chose: ('analytics API', 'protocol', 'global')  context: {}
+    answer=GraphQL  expected=GraphQL  OK
+  (8s)
+== dev-scp-02 (scope_split)
+  write: "Maya drinks oat milk because she is lactose intolerant."
+    decided add (gold: add)
+  write: "We usually eat dinner at 7pm."
+    decided add (gold: add)
+  write: "We do most of our grocery shopping at Trader Joe's."
+    decided add (gold: add)
+  write: "Devon prefers whole dairy milk."
+    decided add (gold: split)
+  write: "We cook mostly with extra-virgin olive oil."
+    decided add (gold: add)
+  write: "Our household generally likes medium-spicy food."
+    decided add (gold: add)
+    stored m1: Maya.milk_preference = oat milk | scope=global | if=- | valid [1, now)
+    stored m2: user.dinner_time = 7pm | scope=global | if=- | valid [2, now)
+    stored m3: user.grocery_store = Trader Joe's | scope=global | if=- | valid [3, now)
+    stored m4: Devon.milk_preference = whole dairy milk | scope=global | if=- | valid [4, now)
+    stored m5: user.cooking_oil = extra-virgin olive oil | scope=global | if=- | valid [6, now)
+    stored m6: user.spice_preference = medium-spicy | scope=global | if=- | valid [9, now)
+  ask: "What kind of milk should I buy for Maya?"
+    chose: ('Maya', 'milk_preference', 'global')  context: {}
+    answer=oat milk  expected=oat milk  OK
+  ask: "What kind of milk should I buy for Devon?"
+    chose: ('Devon', 'milk_preference', 'global')  context: {}
+    answer=whole dairy milk  expected=whole dairy milk  OK
+  (9s)
+== dev-scp-03 (scope_split)
+  write: "Weekly check-ins with Northwind are on Mondays."
+    decided add (gold: add)
+  write: "I schedule all meetings in UTC+6."
+    decided add (gold: add)
+  write: "Please keep 1pm to 2pm clear for lunch."
+    decided add (gold: add)
+  write: "Weekly check-ins with Contoso are on Thursdays."
+    decided add (gold: split)
+  write: "I prefer morning flights for business travel."
+    decided add (gold: add)
+  write: "I send my weekly status report every Friday at 5pm."
+    decided add (gold: add)
+    stored m1: user.check_in_day = Mondays | scope=global | if={'client': 'northwind'} | valid [1, now)
+    stored m2: user.time_zone = UTC+6 | scope=global | if=- | valid [2, now)
+    stored m3: user.lunch_time = 1pm to 2pm | scope=global | if=- | valid [3, now)
+    stored m4: user.check_in_day = Thursdays | scope=global | if={'client': 'contoso'} | valid [5, now)
+    stored m5: user.flight_preference = morning flights | scope=global | if=- | valid [7, now)
+    stored m6: user.status_report_schedule = every Friday at 5pm | scope=global | if=- | valid [8, now)
+  ask: "Which day is the weekly check-in with Northwind?"
+    chose: ('user', 'check_in_day', 'global')  context: {'client': 'northwind'}
+    answer=Mondays  expected=Mondays  OK
+  ask: "Which day is the weekly check-in with Contoso?"
+    chose: ('user', 'check_in_day', 'global')  context: {'client': 'contoso'}
+    answer=Thursdays  expected=Thursdays  OK
+  (13s)
+== dev-scp-04 (scope_split)
+  write: "I use IEEE citation style for engineering papers."
+    decided add (gold: add)
+  write: "I format drafts with 1.5 line spacing."
+    decided add (gold: add)
+  write: "My preferred body font for print reports is Georgia."
+    decided add (gold: add)
+  write: "I use Chicago citation style for policy briefs."
+    decided refine(m1) (gold: split)   <-- differs from gold
+  write: "I set page margins to 1 inch on all sides."
+    decided add (gold: add)
+  write: "I default to Canadian spelling for public essays."
+    decided add (gold: add)
+    stored m1: user.citation_style = IEEE | scope=global | if=- | valid [1, now)
+    stored m2: user.draft_spacing = 1.5 line spacing | scope=global | if=- | valid [3, now)
+    stored m3: user.print_report_font = Georgia | scope=global | if=- | valid [4, now)
+    stored m4: user.citation_style = Chicago | scope=global | if={'document_kind': 'policy briefs'} | valid [6, now)
+    stored m5: user.page_margins = 1 inch on all sides | scope=global | if=- | valid [7, now)
+    stored m6: user.spelling_style = Canadian spelling | scope=global | if={'document_kind': 'public essays'} | valid [9, now)
+  ask: "Which citation style should I use for an engineering paper?"
+    chose: ('user', 'citation_style', 'global')  context: {'document_kind': 'not policy briefs'}
+    answer=IEEE  expected=IEEE  OK
+  ask: "Which citation style should I use for a policy brief?"
+    chose: ('user', 'citation_style', 'global')  context: {'document_kind': 'policy briefs'}
+    answer=Chicago  expected=Chicago  OK
+  (15s)
+== dev-scp-05 (scope_split)
+  write: "The checkout service uses Redis for caching."
+    decided add (gold: add)
+  write: "We track runtime exceptions in Sentry."
+    decided add (gold: add)
+  write: "We manage infrastructure as code with Terraform."
+    decided add (gold: add)
+  write: "The recommendations service uses Valkey for caching."
+    decided add (gold: split)
+  write: "We store production secrets in HashiCorp Vault."
+    decided add (gold: add)
+  write: "Prometheus scrapes our service metrics every 15 seconds."
+    decided add (gold: add)
+    stored m1: checkout service.caching_tool = Redis | scope=global | if=- | valid [1, now)
+    stored m2: user.track_runtime_exceptions = Sentry | scope=global | if=- | valid [2, now)
+    stored m3: user.infrastructure_as_code_tool = Terraform | scope=global | if=- | valid [3, now)
+    stored m4: recommendations service.caching_tool = Valkey | scope=global | if=- | valid [5, now)
+    stored m5: user.secret_storage = HashiCorp Vault | scope=global | if=- | valid [6, now)
+    stored m6: user.metric_scrape_interval = 15 seconds | scope=global | if=- | valid [8, now)
+  ask: "Which cache store does the checkout service use?"
+    chose: ('checkout service', 'caching_tool', 'global')  context: {}
+    answer=Redis  expected=Redis  OK
+  ask: "Which cache store does the recommendations service use?"
+    chose: ('recommendations service', 'caching_tool', 'global')  context: {}
+    answer=Valkey  expected=Valkey  OK
+  (8s)
+== dev-scp-06 (scope_split)
+  write: "Sam takes black coffee with no sugar."
+    decided add (gold: add)
+  write: "We always keep bananas stocked in the fruit bowl."
+    decided add (gold: add)
+  write: "We do weekly meal prep on Sunday afternoons."
+    decided add (gold: add)
+  write: "Nadia takes an iced oat latte with cinnamon."
+    decided add (gold: split)
+  write: "We sear meats in a cast-iron skillet."
+    decided add (gold: add)
+  write: "Our favorite takeout cuisine is Thai."
+    decided add (gold: add)
+    stored m1: Sam.coffee_preference = black coffee with no sugar | scope=global | if=- | valid [2, now)
+    stored m2: user.stock_fruit = bananas | scope=global | if=- | valid [3, now)
+    stored m3: user.meal_prep_schedule = weekly on Sunday afternoons | scope=global | if=- | valid [4, now)
+    stored m4: Nadia.coffee_preference = iced oat latte with cinnamon | scope=global | if=- | valid [6, now)
+    stored m5: user.sear_method = cast-iron skillet | scope=global | if=- | valid [7, now)
+    stored m6: user.favorite_takeout_cuisine = Thai | scope=global | if=- | valid [9, now)
+  ask: "What coffee order should I get for Sam?"
+    chose: ('Sam', 'coffee_preference', 'global')  context: {}
+    answer=black coffee with no sugar  expected=black coffee, no sugar  OK
+  ask: "What coffee order should I get for Nadia?"
+    chose: ('Nadia', 'coffee_preference', 'global')  context: {}
+    answer=iced oat latte with cinnamon  expected=iced oat latte with cinnamon  OK
+  (9s)
+== dev-scp-07 (scope_split)
+  write: "Scheduled maintenance for the Europe region runs on Sundays at 2am UTC."
+    decided add (gold: add)
+  write: "On-call incidents page engineers through PagerDuty."
+    decided add (gold: add)
+  write: "Our on-call shift handoff call lasts 20 minutes."
+    decided split(m2) (gold: add)   <-- differs from gold
+  write: "Scheduled maintenance for the US region runs on Saturdays at 4am UTC."
+    decided add (gold: split)
+  write: "Annual capacity planning takes place every October."
+    decided add (gold: add)
+  write: "Engineers log time-off requests in BambooHR."
+    decided add (gold: add)
+    stored m1: Europe region.scheduled_maintenance = Sundays at 2am UTC | scope=global | if=- | valid [1, now)
+    stored m2: user.on_call_incidents_page = PagerDuty | scope=entity:on-call incidents | if=- | valid [2, now)
+    stored m3: user.on_call_incidents_page = 20 minutes | scope=entity:on-call shift handoff | if=- | valid [3, now)
+    stored m4: US region.scheduled_maintenance = Saturdays at 4am UTC | scope=global | if=- | valid [5, now)
+    stored m5: user.capacity_planning_time = every October | scope=global | if=- | valid [7, now)
+    stored m6: user.time_off_request_tool = BambooHR | scope=global | if=- | valid [9, now)
+  ask: "When is scheduled maintenance for the Europe region?"
+    chose: ('Europe region', 'scheduled_maintenance', 'global')  context: {}
+    answer=Sundays at 2am UTC  expected=Sundays at 2am UTC  OK
+  ask: "When is scheduled maintenance for the US region?"
+    chose: ('US region', 'scheduled_maintenance', 'global')  context: {}
+    answer=Saturdays at 4am UTC  expected=Saturdays at 4am UTC  OK
+  (12s)
+== dev-scp-08 (scope_split)
+  write: "I use double quotation marks in my technical manuals."
+    decided add (gold: add)
+  write: "I place table captions above the table in reports."
+    decided add (gold: add)
+  write: "My preferred monospace font for code samples is JetBrains Mono."
+    decided add (gold: add)
+  write: "I use single quotation marks in my literary essays."
+    decided split(m1) (gold: split)
+  write: "I avoid exclamation marks in formal letters."
+    decided add (gold: add)
+  write: "I draft initial outlines as nested bullet trees."
+    decided add (gold: add)
+    stored m1: user.use_quotes = double quotation marks | scope=entity:technical manuals | if=- | valid [2, now)
+    stored m2: user.table_caption_placement = above the table | scope=global | if=- | valid [3, now)
+    stored m3: user.code_font = JetBrains Mono | scope=global | if=- | valid [4, now)
+    stored m4: user.use_quotes = single quotation marks | scope=entity:literary essays | if=- | valid [6, now)
+    stored m5: user.formal_letter_format = avoid exclamation marks | scope=global | if=- | valid [7, now)
+    stored m6: user.outline_method = nested bullet trees | scope=global | if=- | valid [9, now)
+  ask: "Which quotation mark style should I use in a technical manual?"
+    chose: ('user', 'use_quotes', 'entity:technical manuals')  context: {}
+    answer=double quotation marks  expected=double quotation marks  OK
+  ask: "Which quotation mark style should I use in a literary essay?"
+    chose: ('user', 'use_quotes', 'entity:literary essays')  context: {}
+    answer=single quotation marks  expected=single quotation marks  OK
+  (11s)
+== dev-scp-09 (scope_split)
+  write: "Project Atlas uses PostgreSQL as its primary database."
+    decided add (gold: add)
+  write: "Distributed request tracing is collected with OpenTelemetry."
+    decided add (gold: add)
+  write: "External traffic enters through our Kong API gateway."
+    decided add (gold: add)
+  write: "Project Catalog uses MongoDB as its primary database."
+    decided add (gold: split)
+  write: "We run automated load tests with k6 before major launches."
+    decided add (gold: add)
+  write: "Internal packages are published to our private Artifactory server."
+    decided add (gold: add)
+    stored m1: Project Atlas.database = PostgreSQL | scope=global | if=- | valid [1, now)
+    stored m2: user.request_tracing = OpenTelemetry | scope=global | if=- | valid [2, now)
+    stored m3: user.external_traffic_entry_point = Kong API gateway | scope=global | if=- | valid [3, now)
+    stored m4: Project Catalog.database = MongoDB | scope=global | if=- | valid [5, now)
+    stored m5: user.load_test_tool = k6 | scope=global | if=- | valid [6, now)
+    stored m6: user.package_publishing = Artifactory server | scope=global | if=- | valid [8, now)
+  ask: "Which primary database does Project Atlas use?"
+    chose: ('Project Atlas', 'database', 'global')  context: {}
+    answer=PostgreSQL  expected=PostgreSQL  OK
+  ask: "Which primary database does Project Catalog use?"
+    chose: ('Project Catalog', 'database', 'global')  context: {}
+    answer=MongoDB  expected=MongoDB  OK
+  (8s)
+== dev-scp-10 (scope_split)
+  write: "Tariq orders scrambled eggs and sourdough toast for breakfast."
+    decided add (gold: add)
+  write: "We use a two-slice Breville toaster in the kitchen."
+    decided add (gold: add)
+  write: "Our favorite weekend brunch spot is Corner Bakery."
+    decided add (gold: add)
+  write: "Elena orders a Greek yogurt parfait for breakfast."
+    decided add (gold: split)
+  write: "We prefer freshly squeezed orange juice without pulp."
+    decided add (gold: add)
+  write: "We brew weekend coffee with a French press."
+    decided add (gold: add)
+    stored m1: user.breakfast_choice = scrambled eggs and sourdough toast | scope=global | if=- | valid [1, now)
+    stored m2: user.toaster_model = two-slice Breville toaster | scope=global | if=- | valid [2, now)
+    stored m3: user.weekend_brunch_spot = Corner Bakery | scope=global | if=- | valid [4, now)
+    stored m4: Elena.breakfast_choice = Greek yogurt parfait | scope=global | if=- | valid [6, now)
+    stored m5: user.juice_preference = freshly squeezed orange juice without pulp | scope=global | if=- | valid [7, now)
+    stored m6: user.weekend_coffee_method = French press | scope=global | if=- | valid [9, now)
+  ask: "What should I order for Tariq's breakfast?"
+    chose: ('Elena', 'breakfast_choice', 'global')  context: {}
+    answer=Greek yogurt parfait  expected=scrambled eggs and sourdough toast  WRONG
+  ask: "What should I order for Elena's breakfast?"
+    chose: ('Elena', 'breakfast_choice', 'global')  context: {}
+    answer=Greek yogurt parfait  expected=Greek yogurt parfait  OK
+  (9s)
+
+scenario          type          result
+dev-scp-01        scope_split   PASS (2/2)
+dev-scp-02        scope_split   PASS (2/2)
+dev-scp-03        scope_split   PASS (2/2)
+dev-scp-04        scope_split   PASS (2/2)
+dev-scp-05        scope_split   PASS (2/2)
+dev-scp-06        scope_split   PASS (2/2)
+dev-scp-07        scope_split   PASS (2/2)
+dev-scp-08        scope_split   PASS (2/2)
+dev-scp-09        scope_split   PASS (2/2)
+dev-scp-10        scope_split   FAIL (1/2)
+
+Queries correct: 19/20
+Scenarios passed: 9/10
+By type: scope_split 9/10

@@ -1,0 +1,236 @@
+== dev-ret-01 (retraction)
+  write: "Our production Redis cluster runs version 7.2."
+    decided add (gold: add)
+  write: "Our primary relational database is PostgreSQL."
+    decided add (gold: add)
+  write: "We use RabbitMQ for asynchronous background jobs."
+    decided add (gold: add)
+  write: "Scratch that—I misread the dashboard. Our production Redis cluster never ran version 7.2."
+    decided retract(m1) (gold: retract)
+  write: "Nginx sits in front of our web services as the reverse proxy."
+    decided add (gold: add)
+  write: "Our production servers run Ubuntu 24.04."
+    decided add (gold: add)
+    stored m1: production Redis cluster.version = 7.2 | scope=global | if=- | valid [1, now) RETRACTED
+    stored m2: user.primary_database = PostgreSQL | scope=global | if=- | valid [2, now)
+    stored m3: user.background_job_queue = RabbitMQ | scope=global | if=- | valid [3, now)
+    stored m5: Nginx.role = reverse proxy | scope=global | if=- | valid [6, now)
+    stored m6: user.os_version = Ubuntu 24.04 | scope=global | if=- | valid [8, now)
+  ask: "Which version does our production Redis cluster run?"
+    chose: None  context: {}
+    answer=None  expected=None  OK
+  (9s)
+== dev-ret-02 (retraction)
+  write: "I am allergic to shellfish."
+    decided add (gold: add)
+  write: "My preferred lean protein is chicken."
+    decided add (gold: add)
+  write: "I try to be in bed by 11pm on weeknights."
+    decided add (gold: add)
+  write: "Please disregard that—I was never allergic to shellfish; I mixed up my chart with someone else's."
+    decided retract(m1) (gold: retract)
+  write: "I take a 30-minute walk every morning."
+    decided add (gold: add)
+  write: "My usual breakfast is oatmeal with berries."
+    decided add (gold: add)
+    stored m1: user.allergy = shellfish | scope=global | if=- | valid [1, now) RETRACTED
+    stored m2: user.preferred_lean_protein = chicken | scope=global | if=- | valid [2, now)
+    stored m3: user.bedtime = 11pm | scope=global | if={'day_type': 'weeknights'} | valid [3, now)
+    stored m5: user.morning_routine = 30-minute walk | scope=global | if=- | valid [6, now)
+    stored m6: user.breakfast = oatmeal with berries | scope=global | if=- | valid [9, now)
+  ask: "What food allergy do I have?"
+    chose: None  context: {}
+    answer=None  expected=None  OK
+  (9s)
+== dev-ret-03 (retraction)
+  write: "My annual leave is approved for June 10 to June 14."
+    decided add (gold: add)
+  write: "I commute into the office on Mondays and Wednesdays."
+    decided add (gold: add)
+  write: "I usually book desk 4B on the third floor."
+    decided add (gold: add)
+  write: "Ignore that—my leave was never approved for June 10 to June 14; I was looking at an old draft."
+    decided retract(m1) (gold: retract)
+  write: "My calendar follows the national public holiday schedule."
+    decided add (gold: add)
+  write: "I only accept external meetings booked at least two days ahead."
+    decided add (gold: add)
+    stored m1: user.annual_leave = June 10 to June 14 | scope=global | if=- | valid [1, now) RETRACTED
+    stored m2: user.commute_days = Mondays and Wednesdays | scope=global | if=- | valid [2, now)
+    stored m3: user.booked_desk = 4B | scope=global | if={'floor': 'third'} | valid [3, now)
+    stored m5: user.calendar_schedule = national public holiday schedule | scope=global | if=- | valid [6, now)
+    stored m6: user.meeting_booking_policy = at least two days ahead | scope=global | if=- | valid [8, now)
+  ask: "When is my annual leave approved for?"
+    chose: None  context: {}
+    answer=None  expected=None  OK
+  (10s)
+== dev-ret-04 (retraction)
+  write: "Our team follows the AP Stylebook."
+    decided add (gold: add)
+  write: "Our brand voice is warm and straightforward."
+    decided add (gold: add)
+  write: "We keep finalized documentation templates in Confluence."
+    decided add (gold: add)
+  write: "Disregard that—I mixed up our editorial handbook. Our team never used the AP Stylebook."
+    decided retract(m1) (gold: retract)
+  write: "Priya maintains the product terminology glossary."
+    decided add (gold: add)
+  write: "Our editorial review turnaround is two business days."
+    decided add (gold: add)
+    stored m1: our team.stylebook = AP Stylebook | scope=global | if=- | valid [1, now) RETRACTED
+    stored m2: our team.brand_voice = warm and straightforward | scope=global | if=- | valid [2, now)
+    stored m3: our team.documentation_storage = Confluence | scope=global | if=- | valid [4, now)
+    stored m5: Priya.maintains = product terminology glossary | scope=global | if=- | valid [7, now)
+    stored m6: user.turnaround_time = two business days | scope=global | if=- | valid [9, now)
+  ask: "Which style guide does our team follow?"
+    chose: ('our team', 'brand_voice', 'global')  context: {}
+    answer=warm and straightforward  expected=None  WRONG
+  (9s)
+== dev-ret-05 (retraction)
+  write: "Our webhook endpoint verifies requests with HMAC-SHA512 signatures."
+    decided add (gold: add)
+  write: "Outbound webhook requests time out after 10 seconds."
+    decided add (gold: add)
+  write: "All webhook traffic enforces TLS 1.3 as the minimum version."
+    decided add (gold: add)
+  write: "Correction—I misread an old RFC draft. Our webhook endpoint never verified requests with HMAC-SHA512 signatures."
+    decided retract(m1) (gold: retract)
+  write: "Webhook delivery is rate-limited to 120 requests per minute."
+    decided add (gold: add)
+  write: "Every webhook event payload is serialized as JSON."
+    decided add (gold: add)
+    stored m1: webhook endpoint.signature_method = HMAC-SHA512 | scope=global | if=- | valid [1, now) RETRACTED
+    stored m2: webhook endpoint.timeout_duration = 10 seconds | scope=global | if=- | valid [2, now)
+    stored m3: webhook endpoint.minimum_tls_version = TLS 1.3 | scope=global | if=- | valid [3, now)
+    stored m5: webhook endpoint.rate_limit = 120 requests per minute | scope=global | if=- | valid [6, now)
+    stored m6: webhook endpoint.payload_format = JSON | scope=global | if=- | valid [8, now)
+  ask: "Which signature algorithm does our webhook endpoint use?"
+    chose: None  context: {}
+    answer=None  expected=None  OK
+  (9s)
+== dev-ret-06 (retraction)
+  write: "I registered for the autumn half marathon."
+    decided add (gold: add)
+  write: "I drink chamomile tea before going to sleep."
+    decided add (gold: add)
+  write: "I do strength training three times a week."
+    decided add (gold: add)
+  write: "Ignore that—I never actually registered for the autumn half marathon; I confused a promotional email with a confirmation."
+    decided retract(m1) (gold: retract)
+  write: "I practice stretching on a Manduka yoga mat."
+    decided add (gold: add)
+  write: "My go-to fruit with lunch is a crisp apple."
+    decided add (gold: add)
+    stored m1: user.registered_event = autumn half marathon | scope=global | if=- | valid [2, now) RETRACTED
+    stored m2: user.sleep_preparation = chamomile tea | scope=global | if=- | valid [3, now)
+    stored m3: user.training_frequency = three times a week | scope=global | if=- | valid [4, now)
+    stored m5: user.stretching_surface = Manduka yoga mat | scope=global | if=- | valid [7, now)
+    stored m6: user.lunch_fruit = crisp apple | scope=global | if=- | valid [9, now)
+  ask: "Which half marathon am I registered for?"
+    chose: None  context: {}
+    answer=None  expected=None  OK
+  (9s)
+== dev-ret-07 (retraction)
+  write: "Our office is closed on December 26 for a company holiday."
+    decided add (gold: add)
+  write: "Employee keycard access operates from 6am to 10pm."
+    decided add (gold: add)
+  write: "We hold catered team lunches every Thursday."
+    decided add (gold: add)
+  write: "Ignore that—our office was never closed on December 26; I read an outdated holiday memo."
+    decided retract(m1) (gold: retract)
+  write: "Quarterly town halls happen on the first Wednesday of the quarter."
+    decided add (gold: add)
+  write: "Visitor parking is located on garage level 2."
+    decided add (gold: add)
+    stored m1: user.office_closure = December 26 | scope=global | if={'reason': 'company holiday'} | valid [1, now) RETRACTED
+    stored m2: user.access_hours = 6am to 10pm | scope=global | if=- | valid [2, now)
+    stored m3: user.lunch_schedule = catered team lunches | scope=global | if={'day': 'thursday'} | valid [3, now)
+    stored m5: user.town_hall_schedule = first Wednesday of the quarter | scope=global | if=- | valid [6, now)
+    stored m6: user.parking_location = garage level 2 | scope=global | if=- | valid [8, now)
+  ask: "Is our office closed on December 26?"
+    chose: None  context: {}
+    answer=None  expected=None  OK
+  (10s)
+== dev-ret-08 (retraction)
+  write: "Every marketing email must include a regional tax disclaimer in the footer."
+    decided add (gold: add)
+  write: "Keep marketing email preview text under 60 characters."
+    decided add (gold: add)
+  write: "Append UTM campaign parameters to every outbound newsletter link."
+    decided add (gold: add)
+  write: "Scratch that—marketing emails never required a regional tax disclaimer; I copied that line from an invoice template."
+    decided retract(m1) (gold: retract)
+  write: "Check that body copy meets at least a 4.5:1 color contrast ratio."
+    decided add (gold: add)
+  write: "Send promotional campaigns under the Product Team display name."
+    decided add (gold: add)
+    stored m1: user.email_footer = regional tax disclaimer | scope=global | if={'email_type': 'marketing'} | valid [1, now) RETRACTED
+    stored m2: user.email_preview_length = under 60 characters | scope=global | if={'email_type': 'marketing'} | valid [2, now)
+    stored m3: user.link_parameters = UTM campaign parameters | scope=global | if=- | valid [3, now)
+    stored m5: user.text_contrast_ratio = 4.5:1 | scope=global | if=- | valid [6, now)
+    stored m6: user.campaign_display_name = Product Team | scope=global | if=- | valid [8, now)
+  ask: "What disclaimer must every marketing email include in its footer?"
+    chose: None  context: {}
+    answer=None  expected=None  OK
+  (10s)
+== dev-ret-09 (retraction)
+  write: "Our reporting database has a read replica in us-west-2."
+    decided add (gold: add)
+  write: "Full database snapshots run nightly at 3am UTC."
+    decided add (gold: add)
+  write: "Analytics clients connect through PgBouncer for pooling."
+    decided add (gold: add)
+  write: "Disregard that—I misread the Terraform workspace. Our reporting database never had a read replica in us-west-2."
+    decided retract(m1) (gold: retract)
+  write: "Maximum concurrent connections are capped at 200."
+    decided add (gold: add)
+  write: "Ad-hoc read queries time out after 30 seconds."
+    decided add (gold: add)
+    stored m1: reporting database.has_read_replica = us-west-2 | scope=global | if=- | valid [1, now) RETRACTED
+    stored m2: reporting database.snapshot_schedule = nightly at 3am UTC | scope=global | if=- | valid [2, now)
+    stored m3: reporting database.connection_method = PgBouncer | scope=global | if=- | valid [3, now)
+    stored m5: reporting database.max_connections = 200 | scope=global | if=- | valid [6, now)
+    stored m6: reporting database.query_timeout = 30 seconds | scope=global | if=- | valid [8, now)
+  ask: "Which region hosts our reporting database's read replica?"
+    chose: None  context: {}
+    answer=None  expected=None  OK
+  (10s)
+== dev-ret-10 (retraction)
+  write: "I take 5g of creatine daily."
+    decided add (gold: add)
+  write: "I use medium-tension resistance bands for shoulder mobility."
+    decided add (gold: add)
+  write: "I try to finish dinner by 7:30pm each night."
+    decided add (gold: add)
+  write: "Ignore that—I never took 5g of creatine daily; I confused my own routine with my roommate's."
+    decided retract(m1) (gold: retract)
+  write: "I usually buy loose-leaf peppermint tea from Harney & Sons."
+    decided add (gold: add)
+  write: "Farro with roasted squash is my favorite fall grain bowl."
+    decided add (gold: add)
+    stored m1: user.daily_dose = 5g of creatine | scope=global | if=- | valid [2, now) RETRACTED
+    stored m2: user.resistance_band_type = medium-tension resistance bands | scope=global | if=- | valid [3, now)
+    stored m3: user.dinner_time = 7:30pm | scope=global | if={'day_type': 'night'} | valid [4, now)
+    stored m5: user.tea_source = Harney & Sons | scope=global | if=- | valid [7, now)
+    stored m6: user.grain_bowl_preference = Farro with roasted squash | scope=global | if=- | valid [9, now)
+  ask: "How much creatine do I take daily?"
+    chose: None  context: {}
+    answer=None  expected=None  OK
+  (10s)
+
+scenario          type          result
+dev-ret-01        retraction    PASS (1/1)
+dev-ret-02        retraction    PASS (1/1)
+dev-ret-03        retraction    PASS (1/1)
+dev-ret-04        retraction    FAIL (0/1)
+dev-ret-05        retraction    PASS (1/1)
+dev-ret-06        retraction    PASS (1/1)
+dev-ret-07        retraction    PASS (1/1)
+dev-ret-08        retraction    PASS (1/1)
+dev-ret-09        retraction    PASS (1/1)
+dev-ret-10        retraction    PASS (1/1)
+
+Queries correct: 9/10
+Scenarios passed: 9/10
+By type: retraction 9/10
