@@ -1,0 +1,323 @@
+== dev-exc-11 (exception)
+  write: "My tutoring office hours are held in room 304."
+    decided add (gold: add)
+  write: "Spring break on my calendar runs from March 18 to March 22."
+    decided add (gold: add)
+  write: "Our department faculty sync takes place monthly."
+    decided add (gold: add)
+  write: "During exam weeks, I hold tutoring office hours on Zoom."
+    decided refine(m1) (gold: refine)
+  write: "I reserve seminar rooms through the BookIt portal."
+    decided add (gold: add)
+  write: "I set aside Sunday evenings for grading assignments."
+    decided add (gold: add)
+  write: "During exam weeks when the campus network is down, I hold tutoring office hours at the north library lounge."
+    decided refine(m4) (gold: refine)
+  write: "Each student advising slot is 20 minutes long."
+    decided add (gold: add)
+    stored m1: user.tutoring_location = room 304 | scope=global | if=- | valid [1, now)
+    stored m2: user.calendar_event = Spring break | scope=global | if=- | valid [2, now)
+    stored m3: user.faculty_sync_frequency = monthly | scope=global | if=- | valid [3, now)
+    stored m4: user.tutoring_location = Zoom | scope=global | if={'period': 'exam weeks'} | valid [4, now)
+    stored m5: user.reserve_method = BookIt portal | scope=global | if=- | valid [5, now)
+    stored m6: user.grading_schedule = Sunday evenings | scope=global | if=- | valid [6, now)
+    stored m7: user.tutoring_location = north library lounge | scope=global | if={'period': 'exam weeks', 'network_status': 'down'} | valid [7, now)
+    stored m8: user.advising_slot_duration = 20 minutes | scope=global | if=- | valid [9, now)
+  ask: "Where are my tutoring office hours during a regular teaching week?"
+    chose: ('user', 'tutoring_location', 'global')  context: {}
+    answer=room 304  expected=room 304  OK  (unsure about: Zoom if {'period': 'exam weeks'}; north library lounge if {'period': 'exam weeks', 'network_status': 'down'})
+  ask: "Where are my tutoring office hours during exam week when the campus network is working?"
+    chose: ('user', 'tutoring_location', 'global')  context: {'period': 'exam weeks', 'network_status': 'not down'}
+    answer=Zoom  expected=Zoom  OK
+  ask: "Where are my tutoring office hours during exam week when the campus network is down?"
+    chose: ('user', 'tutoring_location', 'global')  context: {'period': 'exam weeks', 'network_status': 'down'}
+    answer=north library lounge  expected=north library lounge  OK
+  (23s)
+== dev-exc-12 (exception)
+  write: "Always spell out numbers under ten in body text."
+    decided add (gold: add)
+  write: "I prefer unspaced em dashes with no spaces on either side."
+    decided add (gold: add)
+  write: "Place a small info icon next to tip callout boxes."
+    decided add (gold: add)
+  write: "In chart labels, write numbers under ten as numerals instead of words."
+    decided refine(m1) (gold: refine)
+  write: "Write changelog entries in past tense, like Fixed or Added."
+    decided add (gold: add)
+  write: "Export printed handouts on A4 page size."
+    decided add (gold: add)
+    stored m1: user.number_spellout = under ten | scope=global | if=- | valid [1, now)
+    stored m2: user.dash_style = unspaced em dashes with no spaces on either side | scope=global | if=- | valid [2, now)
+    stored m3: user.info_icon_placement = next to tip callout boxes | scope=global | if=- | valid [3, now)
+    stored m4: user.number_spellout = numerals | scope=global | if={'context': 'chart labels'} | valid [5, now)
+    stored m5: user.changelog_tense = past tense | scope=global | if=- | valid [6, now)
+    stored m6: user.export_page_size = A4 | scope=global | if=- | valid [8, now)
+  ask: "How should I write the number four inside a blog paragraph?"
+    chose: ('user', 'number_spellout', 'global')  context: {}
+    answer=under ten  expected=words  WRONG  (unsure about: numerals if {'context': 'chart labels'})
+  ask: "How should I write the number four inside a chart label?"
+    chose: ('user', 'number_spellout', 'global')  context: {'context': 'chart labels'}
+    answer=numerals  expected=numerals  OK
+  (12s)
+== dev-exc-13 (exception)
+  write: "Deploy all backend releases using a rolling update."
+    decided add (gold: add)
+  write: "Our Kubernetes pods run with a default memory request of 512 MiB."
+    decided add (gold: add)
+  write: "We route internal gRPC traffic through Envoy."
+    decided add (gold: add)
+  write: "For database schema-breaking releases, use a blue-green deployment instead."
+    decided refine(m1) (gold: refine)
+  write: "Historical metrics are retained for 30 days inside Thanos."
+    decided add (gold: add)
+  write: "Our container vulnerability scans run via Trivy."
+    decided add (gold: add)
+    stored m1: user.deploy_method = rolling update | scope=global | if=- | valid [1, now)
+    stored m2: user.pod_memory_request = 512 MiB | scope=global | if=- | valid [2, now)
+    stored m3: user.grpc_traffic_route = Envoy | scope=global | if=- | valid [3, now)
+    stored m4: user.deploy_method = blue-green deployment | scope=global | if={'release_type': 'database schema-breaking'} | valid [5, now)
+    stored m5: Thanos.retention_period = 30 days | scope=global | if=- | valid [6, now)
+    stored m6: user.scan_tool = Trivy | scope=global | if=- | valid [8, now)
+  ask: "Which deployment strategy should we use for a routine API release?"
+    chose: ('user', 'deploy_method', 'global')  context: {'release_type': 'not database schema-breaking'}
+    answer=rolling update  expected=rolling update  OK
+  ask: "Which deployment strategy should we use for a database schema-breaking release?"
+    chose: ('user', 'deploy_method', 'global')  context: {'release_type': 'database schema-breaking'}
+    answer=blue-green deployment  expected=blue-green deployment  OK
+  (12s)
+== dev-exc-14 (exception)
+  write: "I drink plain water during my workouts."
+    decided add (gold: add)
+  write: "I weigh myself once a week on Monday mornings."
+    decided add (gold: add)
+  write: "My favorite recovery snack is cottage cheese with pineapple."
+    decided add (gold: add)
+  write: "For workouts lasting over 90 minutes, I drink an electrolyte mix."
+    decided refine(m1) (gold: refine)
+  write: "I wear polarized sunglasses for daytime trail loops."
+    decided add (gold: add)
+  write: "For hot-weather workouts lasting over 90 minutes, I drink a salted carb mix."
+    decided refine(m4) (gold: refine)
+  write: "I replace my bike helmet every four years."
+    decided add (gold: add)
+  write: "My resting heart rate sits around 54 beats per minute."
+    decided add (gold: add)
+    stored m1: user.drink_during_workouts = plain water | scope=global | if=- | valid [1, now)
+    stored m2: user.weighing_frequency = once a week on Monday mornings | scope=global | if=- | valid [2, now)
+    stored m3: user.recovery_snack = cottage cheese with pineapple | scope=global | if=- | valid [3, now)
+    stored m4: user.drink_during_workouts = electrolyte mix | scope=global | if={'workout_duration': 'over 90 minutes'} | valid [4, now)
+    stored m5: user.sunglasses_use = polarized sunglasses | scope=global | if={'activity': 'daytime trail loops'} | valid [6, now)
+    stored m6: user.drink_during_workouts = salted carb mix | scope=global | if={'workout_duration': 'over 90 minutes', 'weather': 'hot'} | valid [7, now)
+    stored m7: user.helmet_replacement_frequency = every four years | scope=global | if=- | valid [8, now)
+    stored m8: user.resting_heart_rate = 54 beats per minute | scope=global | if=- | valid [9, now)
+  ask: "What should I drink during a 45-minute workout?"
+    chose: ('user', 'drink_during_workouts', 'global')  context: {'workout_duration': 'not over 90 minutes', 'weather': 'hot'}
+    answer=plain water  expected=plain water  OK
+  ask: "What should I drink during a 2-hour workout in cool weather?"
+    chose: ('user', 'drink_during_workouts', 'global')  context: {'workout_duration': 'over 90 minutes', 'weather': 'not hot'}
+    answer=electrolyte mix  expected=electrolyte mix  OK
+  ask: "What should I drink during a 2-hour workout in hot weather?"
+    chose: ('user', 'drink_during_workouts', 'global')  context: {'workout_duration': 'over 90 minutes', 'weather': 'hot'}
+    answer=salted carb mix  expected=salted carb mix  OK
+  (21s)
+== dev-exc-15 (exception)
+  write: "I leave for the train station at 7:50am on workday mornings."
+    decided add (gold: add)
+  write: "My monthly transit pass auto-renews on the first day of each month."
+    decided add (gold: add)
+  write: "I schedule annual home appliance servicing every October."
+    decided add (gold: add)
+  write: "On rainy mornings, I leave for the train station at 7:30am."
+    decided add (gold: refine)   <-- differs from gold
+  write: "I hold my monthly financial advisor call on the second Tuesday."
+    decided add (gold: add)
+  write: "My car insurance policy renews every April."
+    decided add (gold: add)
+  write: "On rainy mornings when I am carrying heavy camera gear, I leave for the train station at 7:15am."
+    decided refine(m4) (gold: refine)
+  write: "I reserve Saturday evenings for visiting friends and family."
+    decided add (gold: add)
+    stored m1: user.departure_time = 7:50am | scope=global | if={'day_type': 'workday'} | valid [1, now)
+    stored m2: user.transit_pass_renewal = first day of each month | scope=global | if=- | valid [2, now)
+    stored m3: user.servicing_schedule = every October | scope=global | if=- | valid [3, now)
+    stored m4: user.departure_time = 7:30am | scope=global | if={'weather': 'rainy'} | valid [4, now)
+    stored m5: user.financial_advisor_call_day = second Tuesday | scope=global | if=- | valid [5, now)
+    stored m6: user.insurance_renewal = every April | scope=global | if=- | valid [6, now)
+    stored m7: user.departure_time = 7:15am | scope=global | if={'weather': 'rainy', 'camera_gear': 'heavy'} | valid [7, now)
+    stored m8: user.free_time = Saturday evenings | scope=global | if=- | valid [9, now)
+  ask: "When should I leave for the train station on a clear workday morning?"
+    chose: ('user', 'departure_time', 'global')  context: {'day_type': 'workday', 'weather': 'not rainy'}
+    answer=7:50am  expected=7:50am  OK
+  ask: "When should I leave for the train station on a rainy morning with my usual backpack?"
+    chose: ('user', 'departure_time', 'global')  context: {'weather': 'rainy'}
+    answer=7:30am  expected=7:30am  OK  (unsure about: 7:50am if {'day_type': 'workday'}; 7:15am if {'weather': 'rainy', 'camera_gear': 'heavy'})
+  ask: "When should I leave for the train station on a rainy morning when I am carrying heavy camera gear?"
+    chose: ('user', 'departure_time', 'global')  context: {'weather': 'rainy', 'camera_gear': 'heavy'}
+    answer=7:15am  expected=7:15am  OK  (unsure about: 7:50am if {'day_type': 'workday'})
+  (21s)
+== dev-exc-16 (exception)
+  write: "Avoid technical jargon in all published copy."
+    decided add (gold: add)
+  write: "Keep marketing headlines under nine words whenever possible."
+    decided add (gold: add)
+  write: "Use rounded callout borders with 8-pixel radius in web docs."
+    decided add (gold: add)
+  write: "In developer SDK reference pages, use standard technical jargon directly."
+    decided refine(m1) (gold: refine)
+  write: "Format API parameter names in inline monospace code spans."
+    decided add (gold: add)
+  write: "Include a last-updated ISO date beneath each documentation article title."
+    decided add (gold: add)
+    stored m1: user.use_jargon = avoid | scope=global | if=- | valid [1, now)
+    stored m2: user.headline_length = under nine words | scope=global | if=- | valid [2, now)
+    stored m3: user.callout_border_radius = 8-pixel radius | scope=global | if=- | valid [3, now)
+    stored m4: user.use_jargon = standard technical jargon | scope=global | if={'document_kind': 'developer sdk reference pages'} | valid [5, now)
+    stored m5: user.code_formatting = inline monospace code spans | scope=global | if=- | valid [6, now)
+    stored m6: user.document_title_suffix = last-updated ISO date | scope=global | if=- | valid [8, now)
+  ask: "Should I use technical jargon in a marketing landing page?"
+    chose: None  context: {}
+    answer=None  expected=avoid  WRONG
+  ask: "Should I use technical jargon in a developer SDK reference page?"
+    chose: ('user', 'use_jargon', 'global')  context: {'document_kind': 'developer sdk reference pages'}
+    answer=standard technical jargon  expected=allow  WRONG
+  (12s)
+== dev-exc-17 (exception)
+  write: "Our public API returns 25 items per page by default."
+    decided add (gold: add)
+  write: "Responses from the public API use UTF-8 JSON encoding."
+    decided add (gold: add)
+  write: "Clients authenticate against the public API with a Bearer token."
+    decided add (gold: add)
+  write: "For CSV export endpoints, return 500 items per page."
+    decided refine(m1) (gold: refine)
+  write: "Browser CORS requests are allowed only from app.example.com."
+    decided add (gold: add)
+  write: "API versions are selected via a URL path prefix like /v2."
+    decided add (gold: add)
+  write: "For admin audit CSV export endpoints, return 2000 items per page."
+    decided refine(m1) (gold: refine)
+  write: "Deprecated endpoints stay live for six months after notice."
+    decided add (gold: add)
+    stored m1: user.api_items_per_page = 25 | scope=global | if=- | valid [1, now)
+    stored m2: user.api_encoding = UTF-8 JSON encoding | scope=global | if=- | valid [2, now)
+    stored m3: user.api_authentication = Bearer token | scope=global | if=- | valid [3, now)
+    stored m4: user.api_items_per_page = 500 | scope=global | if={'endpoint_type': 'csv export'} | valid [4, now)
+    stored m5: user.api_cors_origin = app.example.com | scope=global | if=- | valid [5, now)
+    stored m6: user.api_version_selection = URL path prefix like /v2 | scope=global | if=- | valid [6, now)
+    stored m7: user.api_items_per_page = 2000 | scope=global | if={'endpoint_type': 'admin audit csv export'} | valid [7, now)
+    stored m8: user.deprecated_endpoint_retention = six months after notice | scope=global | if=- | valid [9, now)
+  ask: "How many items per page should a standard listing endpoint return?"
+    chose: ('user', 'api_items_per_page', 'global')  context: {}
+    answer=25  expected=25 items  OK  (unsure about: 500 if {'endpoint_type': 'csv export'}; 2000 if {'endpoint_type': 'admin audit csv export'})
+  ask: "How many items per page should a CSV export endpoint return for a regular user?"
+    chose: ('user', 'api_items_per_page', 'global')  context: {'endpoint_type': 'not admin audit csv export'}
+    answer=25  expected=500 items  WRONG
+  ask: "How many items per page should an admin audit CSV export endpoint return?"
+    chose: ('user', 'api_items_per_page', 'global')  context: {'endpoint_type': 'admin audit csv export'}
+    answer=2000  expected=2000 items  OK
+  (21s)
+== dev-exc-18 (exception)
+  write: "I normally avoid taking afternoon naps."
+    decided add (gold: add)
+  write: "I do 10 minutes of mobility stretching right after waking up."
+    decided add (gold: add)
+  write: "I keep a bottle of California Olive Ranch olive oil on the counter."
+    decided add (gold: add)
+  write: "When I get fewer than five hours of sleep the night before, I take a 20-minute power nap in the afternoon."
+    decided refine(m1) (gold: refine)
+  write: "I play brown noise in my bedroom to fall asleep faster."
+    decided add (gold: add)
+  write: "Red lentil soup is my favorite homemade comfort meal."
+    decided add (gold: add)
+    stored m1: user.nap_preference = avoid | scope=global | if=- | valid [1, now)
+    stored m2: user.wake_up_routine = 10 minutes of mobility stretching | scope=global | if=- | valid [2, now)
+    stored m3: user.olive_oil_brand = California Olive Ranch | scope=global | if=- | valid [3, now)
+    stored m4: user.nap_preference = 20-minute power nap in the afternoon | scope=global | if={'sleep_duration': 'fewer than five hours'} | valid [5, now)
+    stored m5: user.sleep_assistive_tool = brown noise | scope=global | if=- | valid [6, now)
+    stored m6: user.favorite_meal = red lentil soup | scope=global | if=- | valid [8, now)
+  ask: "Should I take an afternoon nap after a normal night of sleep?"
+    chose: ('user', 'nap_preference', 'global')  context: {}
+    answer=avoid  expected=none  WRONG  (unsure about: 20-minute power nap in the afternoon if {'sleep_duration': 'fewer than five hours'})
+  ask: "What kind of afternoon nap do I take after sleeping under five hours?"
+    chose: ('user', 'nap_preference', 'global')  context: {'sleep_duration': 'fewer than five hours'}
+    answer=20-minute power nap in the afternoon  expected=20-minute power nap  OK
+  (13s)
+== dev-exc-19 (exception)
+  write: "I automatically decline meeting invites that arrive without an agenda."
+    decided add (gold: add)
+  write: "My campus parking permit renews every June."
+    decided add (gold: add)
+  write: "I set a quarterly tax filing reminder for the 15th after each quarter."
+    decided add (gold: add)
+  write: "For agenda-free invites from my department director, I mark them as tentative."
+    decided refine(m1) (gold: refine)
+  write: "I track conference submission deadlines inside Airtable."
+    decided add (gold: add)
+  write: "Our annual volunteer retreat takes place in late September."
+    decided add (gold: add)
+  write: "For urgent agenda-free invites from my department director, I accept them right away."
+    decided add (gold: refine)   <-- differs from gold
+  write: "I hold recurring catch-ups with my mentor every three weeks."
+    decided add (gold: add)
+    stored m1: user.decline_meeting_invites = without agenda | scope=global | if=- | valid [1, now)
+    stored m2: user.parking_permit_renewal = every June | scope=global | if=- | valid [2, now)
+    stored m3: user.tax_filing_reminder = 15th after each quarter | scope=global | if=- | valid [3, now)
+    stored m4: user.decline_meeting_invites = tentative | scope=global | if={'source': 'department director', 'agenda': 'free'} | valid [4, now)
+    stored m5: user.track_conference_submission_deadlines = Airtable | scope=global | if=- | valid [5, now)
+    stored m6: user.volunteer_retreat_date = late September | scope=global | if=- | valid [6, now)
+    stored m7: user.accept_meeting_invites = right away | scope=global | if={'source': 'department director', 'agenda': 'free', 'urgency': 'urgent'} | valid [7, now)
+    stored m8: user.mentor_catch_up_frequency = every three weeks | scope=global | if=- | valid [9, now)
+  ask: "How should I respond to a routine meeting invite from a peer with no agenda?"
+    chose: ('user', 'decline_meeting_invites', 'global')  context: {'agenda': 'free'}
+    answer=without agenda  expected=auto-decline  WRONG  (unsure about: tentative if {'source': 'department director', 'agenda': 'free'})
+  ask: "How should I respond to a non-urgent agenda-free invite from my department director?"
+    chose: ('user', 'decline_meeting_invites', 'global')  context: {'source': 'department director', 'agenda': 'free'}
+    answer=tentative  expected=tentative  OK
+  ask: "How should I respond to an urgent agenda-free invite from my department director?"
+    chose: ('user', 'accept_meeting_invites', 'global')  context: {'source': 'department director', 'agenda': 'free', 'urgency': 'urgent'}
+    answer=right away  expected=accept  WRONG
+  (20s)
+== dev-exc-20 (exception)
+  write: "Always spell out the word percent in written copy instead of using the % sign."
+    decided add (gold: add)
+  write: "Display data-source notes beneath tables in 9-point muted gray text."
+    decided add (gold: add)
+  write: "Always capitalize the company name AeroGrid in camel case."
+    decided add (gold: add)
+  write: "Inside financial table cells, use the % symbol to keep columns narrow."
+    decided add (gold: refine)   <-- differs from gold
+  write: "Separate paragraphs with blank vertical spacing rather than first-line indents."
+    decided add (gold: add)
+  write: "Archive retired article drafts as plain Markdown files inside Git."
+    decided add (gold: add)
+    stored m1: user.spell_percent = percent | scope=global | if=- | valid [1, now)
+    stored m2: user.table_notes_style = 9-point muted gray text | scope=global | if=- | valid [2, now)
+    stored m3: user.company_name_format = camel case | scope=global | if=- | valid [3, now)
+    stored m4: user.table_cell_format = % symbol | scope=global | if=- | valid [5, now)
+    stored m5: user.paragraph_spacing = blank vertical spacing | scope=global | if=- | valid [6, now)
+    stored m6: user.archive_format = plain Markdown files | scope=global | if=- | valid [8, now)
+  ask: "How should I write twelve percent inside an editorial narrative paragraph?"
+    chose: ('user', 'spell_percent', 'global')  context: {}
+    answer=percent  expected=spell out percent  OK
+  ask: "How should I write twelve percent inside a financial table cell?"
+    chose: ('user', 'table_cell_format', 'global')  context: {}
+    answer=% symbol  expected=% symbol  OK
+  (8s)
+
+scenario          type          result
+dev-exc-11        exception     PASS (3/3)
+dev-exc-12        exception     FAIL (1/2)
+dev-exc-13        exception     PASS (2/2)
+dev-exc-14        exception     PASS (3/3)
+dev-exc-15        exception     PASS (3/3)
+dev-exc-16        exception     FAIL (0/2)
+dev-exc-17        exception     FAIL (2/3)
+dev-exc-18        exception     FAIL (1/2)
+dev-exc-19        exception     FAIL (1/3)
+dev-exc-20        exception     PASS (2/2)
+
+Queries correct: 18/25
+Scenarios passed: 5/10
+By type: exception 5/10
+Default accuracy: 6/10
+Exception accuracy: 12/15

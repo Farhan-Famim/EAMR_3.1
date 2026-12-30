@@ -48,30 +48,13 @@ def known_claims(store: MemoryStore, t: int) -> list[dict]:
     ]
 
 
-def pick_retraction_target(
-    candidates: list[Memory], new: Memory
-) -> Memory | None:
-    """
-    Find an existing memory whose value matches the statement
-    being taken back.
-
-    If no value matches, reject the retraction and allow
-    the remaining decision checks to continue.
-    """
-    new_value = norm(new.value)
-
-    if not new_value:
-        return None
-
+def pick_retraction_target(candidates: list[Memory], new: Memory) -> Memory:
+    """The memory being taken back: one with a matching value, else the latest."""
     matching = [
         m for m in candidates
-        if norm(m.value) == new_value
+        if norm(new.value) in norm(m.value) or norm(m.value) in norm(new.value)
     ]
-
-    if not matching:
-        return None
-
-    return max(matching, key=lambda m: m.recorded_at)
+    return max(matching or candidates, key=lambda m: m.recorded_at)
 
 
 def decide(store: MemoryStore, new: Memory, text: str) -> Decision:
@@ -96,13 +79,7 @@ def decide(store: MemoryStore, new: Memory, text: str) -> Decision:
     #    a correction ("ignore that, I never ...") must not be mistaken for a
     #    passing remark.
     if is_retraction(latest.claim, text):
-        target = pick_retraction_target(same_scope, new)
-
-        if target is not None:
-            return Decision("retract", target.id)
-
-        # Value mismatch: possible false-positive retraction.
-        # Continue with the remaining decision checks.
+        return Decision("retract", pick_retraction_target(same_scope, new).id)
 
     # 3. Transient check (model)
     if is_transient(text):

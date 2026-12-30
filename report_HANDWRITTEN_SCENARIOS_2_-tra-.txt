@@ -1,0 +1,237 @@
+== dev-tra-11 (transient)
+  write: "Our HTTP client SDK normally retries failed requests three times."
+    decided add (gold: add)
+  write: "Requests from the client SDK send AcmeSDK/2.4 as the User-Agent header."
+    decided add (gold: add)
+  write: "The client SDK requests gzip-compressed responses by default."
+    decided add (gold: add)
+  write: "Set the client SDK retries to zero just for this debugging session so I can catch the first error immediately."
+    decided add (gold: defer)   <-- differs from gold
+  write: "Wait intervals between client SDK retries follow exponential backoff."
+    decided add (gold: add)
+  write: "The client SDK follows up to five HTTP redirects automatically."
+    decided add (gold: add)
+    stored m1: user.retry_count = three | scope=global | if=- | valid [1, now)
+    stored m2: user.user_agent = AcmeSDK/2.4 | scope=global | if=- | valid [2, now)
+    stored m3: client SDK.response_compression = gzip | scope=global | if=- | valid [3, now)
+    stored m4: client SDK.retry_count = zero | scope=context:debugging | if={'session_type': 'debugging session'} | valid [5, now)
+    stored m5: client SDK.retry_backoff = exponential backoff | scope=global | if=- | valid [7, now)
+    stored m6: client SDK.max_redirects = five | scope=global | if=- | valid [8, now)
+  ask: "How many times does our HTTP client SDK normally retry failed requests?"
+    chose: ('user', 'retry_count', 'global')  context: {}
+    answer=three  expected=3 retries  WRONG
+  (8s)
+== dev-tra-12 (transient)
+  write: "I normally take a cold shower every morning."
+    decided add (gold: add)
+  write: "I apply SPF 50 mineral sunscreen every morning."
+    decided add (gold: add)
+  write: "I schedule my annual eye exam every November."
+    decided add (gold: add)
+  write: "I'm taking a warm shower this morning because I caught a chill."
+    decided defer (gold: defer)
+  write: "I keep my desk in the standing position for about 45 minutes of every work hour."
+    decided add (gold: add)
+  write: "My favorite throat lozenges are ginger honey."
+    decided add (gold: add)
+    stored m1: user.shower_temperature = cold | scope=global | if=- | valid [1, now)
+    stored m2: user.sunscreen_usage = SPF 50 mineral sunscreen | scope=global | if={'time_of_day': 'morning'} | valid [2, now)
+    stored m3: user.eye_exam_schedule = every November | scope=global | if=- | valid [3, now)
+    stored m5: user.desk_position = standing | scope=global | if={'duration': '45 minutes', 'frequency': 'every work hour'} | valid [6, now)
+    stored m6: user.throat_lozenges = ginger honey | scope=global | if=- | valid [8, now)
+  ask: "What temperature shower do I normally take in the morning?"
+    chose: ('user', 'shower_temperature', 'global')  context: {}
+    answer=cold  expected=cold  OK
+  (11s)
+== dev-tra-13 (transient)
+  write: "I normally start work at 8:30am."
+    decided add (gold: add)
+  write: "My team runs sprint retrospectives every second Thursday."
+    decided add (gold: add)
+  write: "I turn on Do Not Disturb on Slack between 4pm and 5pm."
+    decided add (gold: add)
+  write: "Today I'm starting work at 10:30am because I have a dentist appointment this morning."
+    decided defer (gold: defer)
+  write: "I block 30 minutes at the end of each day to triage tomorrow's tasks."
+    decided add (gold: add)
+  write: "My quarterly performance check-in falls in the middle of the quarter."
+    decided add (gold: add)
+    stored m1: user.start_time = 8:30am | scope=global | if=- | valid [1, now)
+    stored m2: user.retrospective_schedule = second Thursday | scope=global | if={'frequency': 'every'} | valid [2, now)
+    stored m3: user.slack_dnd_mode = between 4pm and 5pm | scope=global | if={'time': 'between 4pm and 5pm'} | valid [3, now)
+    stored m5: user.daily_triage_time = 30 minutes at the end of each day | scope=global | if=- | valid [7, now)
+    stored m6: user.check_in_time = middle of the quarter | scope=global | if=- | valid [9, now)
+  ask: "What time do I normally start work?"
+    chose: ('user', 'start_time', 'global')  context: {}
+    answer=8:30am  expected=8:30am  OK
+  (11s)
+== dev-tra-14 (transient)
+  write: "Always draft my project status memos in English."
+    decided add (gold: add)
+  write: "Keep status memo subject lines prefixed with [Status]."
+    decided add (gold: add)
+  write: "Put a bold Blocker label at the start of any delayed milestone item."
+    decided add (gold: add)
+  write: "Just for this single draft today, write the status memo in Spanish since a visitor from Madrid is sitting in on today's call."
+    decided defer (gold: defer)
+  write: "Group completed milestones above upcoming next steps."
+    decided add (gold: add)
+  write: "Avoid using tables with more than four columns inside memos."
+    decided add (gold: add)
+    stored m1: user.memo_language = English | scope=global | if=- | valid [1, now)
+    stored m2: user.memo_subject_prefix = [Status] | scope=global | if=- | valid [2, now)
+    stored m3: user.milestone_label = bold Blocker label | scope=global | if={'milestone_status': 'delayed'} | valid [3, now)
+    stored m5: user.milestone_label = above upcoming next steps | scope=global | if=- | valid [6, now)
+    stored m6: user.memo_table_columns = more than four columns | scope=global | if=- | valid [8, now)
+  ask: "Which language should my project status memos normally be drafted in?"
+    chose: ('user', 'memo_language', 'global')  context: {}
+    answer=English  expected=English  OK
+  (13s)
+== dev-tra-15 (transient)
+  write: "Our telemetry pipeline normally samples 10 percent of incoming events."
+    decided add (gold: add)
+  write: "Events flow from the collector service into Apache Kafka."
+    decided noop(m1) (gold: add)   <-- differs from gold
+  write: "Long-term telemetry archives are stored in Parquet format on S3."
+    decided add (gold: add)
+  write: "Temporarily bump telemetry sampling to 100 percent just for this session while we inspect the checkout funnel rollout."
+    decided defer (gold: defer)
+  write: "The telemetry collector drops payloads larger than 256 KB."
+    decided add (gold: add)
+  write: "Downstream analytics queries run inside ClickHouse."
+    decided add (gold: add)
+    stored m1: user.telemetry_sampling_rate = 10 percent | scope=global | if=- | valid [1, now)
+    stored m3: user.telemetry_storage_format = Parquet | scope=global | if=- | valid [3, now)
+    stored m5: user.telemetry_payload_size_limit = 256 KB | scope=global | if=- | valid [7, now)
+    stored m6: user.analytics_engine = ClickHouse | scope=global | if=- | valid [8, now)
+  ask: "What sampling rate does our telemetry pipeline normally use?"
+    chose: ('user', 'telemetry_sampling_rate', 'global')  context: {}
+    answer=10 percent  expected=10 percent  OK
+  (12s)
+== dev-tra-16 (transient)
+  write: "I normally take a 20-minute walk right after dinner."
+    decided add (gold: add)
+  write: "I soak dry chickpeas overnight before cooking hummus."
+    decided split(m1) (gold: add)   <-- differs from gold
+  write: "I wash my reusable water bottle with hot soapy water every evening."
+    decided add (gold: add)
+  write: "Tonight I'm staying indoors to stretch instead of walking because of the heavy thunderstorm."
+    decided split(m1) (gold: defer)   <-- differs from gold
+  write: "I try to avoid screens for 45 minutes before falling asleep."
+    decided add (gold: add)
+  write: "I keep fresh ginger root in the freezer for stir-fries and tea."
+    decided add (gold: add)
+    stored m1: user.post_dinner_activity = 20-minute walk | scope=entity:walk after dinner | if=- | valid [1, now)
+    stored m2: user.post_dinner_activity = soak dry chickpeas overnight | scope=entity:soaking chickpeas | if=- | valid [2, now)
+    stored m3: user.bottle_cleaning_method = hot soapy water | scope=global | if=- | valid [3, now)
+    stored m4: user.post_dinner_activity = stretch | scope=global | if={'weather': 'heavy thunderstorm'} | valid [4, now)
+    stored m5: user.pre_sleep_screen_avoidance = 45 minutes | scope=global | if=- | valid [6, now)
+    stored m6: user.ginger_storage = freezer | scope=global | if=- | valid [8, now)
+  ask: "What do I normally do right after dinner?"
+    chose: ('user', 'post_dinner_activity', 'entity:walk after dinner')  context: {}
+    answer=20-minute walk  expected=20-minute walk  OK  (unsure about: stretch if {'weather': 'heavy thunderstorm'})
+  (12s)
+== dev-tra-17 (transient)
+  write: "I normally take my dog for his evening walk at 6:30pm."
+    decided add (gold: add)
+  write: "My dog's annual vet checkup is scheduled every May."
+    decided add (gold: add)
+  write: "I feed my dog breakfast at 7:30am sharp."
+    decided add (gold: add)
+  write: "Tonight I'm walking my dog at 8pm instead because of a late client workshop."
+    decided defer (gold: defer)
+  write: "My dog goes to the groomer every eight weeks."
+    decided add (gold: add)
+  write: "We take him to the off-leash park on Sunday afternoons."
+    decided add (gold: add)
+    stored m1: user.walk_time = 6:30pm | scope=global | if=- | valid [1, now)
+    stored m2: user.vet_checkup_schedule = every May | scope=global | if=- | valid [2, now)
+    stored m3: user.feed_time = 7:30am sharp | scope=global | if=- | valid [3, now)
+    stored m5: user.groomer_schedule = every eight weeks | scope=global | if=- | valid [6, now)
+    stored m6: user.park_visit_schedule = Sunday afternoons | scope=global | if=- | valid [8, now)
+  ask: "What time do I normally take my dog for his evening walk?"
+    chose: ('user', 'walk_time', 'global')  context: {}
+    answer=6:30pm  expected=6:30pm  OK
+  (10s)
+== dev-tra-18 (transient)
+  write: "Always export my weekly client reports as PDF files."
+    decided add (gold: add)
+  write: "Use slate navy as the accent color on client report covers."
+    decided add (gold: add)
+  write: "Render report charts with the colorblind-safe Okabe-Ito palette."
+    decided add (gold: add)
+  write: "Just for today's draft, export the weekly client report as a DOCX file so the client can leave tracked comments."
+    decided defer (gold: defer)
+  write: "Format report appendices in a compact two-column layout."
+    decided add (gold: add)
+  write: "Include the client name and quarter in the running header of each page."
+    decided add (gold: add)
+    stored m1: user.export_format = PDF files | scope=global | if={'report_type': 'weekly client reports'} | valid [1, now)
+    stored m2: user.accent_color = slate navy | scope=global | if={'report_type': 'client reports'} | valid [2, now)
+    stored m3: user.chart_palette = Okabe-Ito | scope=global | if=- | valid [3, now)
+    stored m5: user.report_appendix_layout = compact two-column layout | scope=global | if=- | valid [7, now)
+    stored m6: user.running_header_content = client name and quarter | scope=global | if=- | valid [9, now)
+  ask: "Which file format should my weekly client reports normally be exported as?"
+    chose: ('user', 'export_format', 'global')  context: {'report_type': 'weekly client reports'}
+    answer=PDF files  expected=PDF  OK
+  (12s)
+== dev-tra-19 (transient)
+  write: "Our batch processor worker normally runs with 8 threads."
+    decided add (gold: add)
+  write: "Workers write progress checkpoints after every 500 processed records."
+    decided add (gold: add)
+  write: "Failed jobs move to an SQS FIFO dead-letter queue named jobs-dlq."
+    decided add (gold: add)
+  write: "Run the batch processor worker with 1 thread just for this session so logs stay ordered while I trace a race condition."
+    decided defer (gold: defer)
+  write: "Each worker process applies a soft memory limit of 2 GB."
+    decided add (gold: add)
+  write: "Batch input files are formatted as line-delimited JSON."
+    decided add (gold: add)
+    stored m1: user.thread_count = 8 | scope=global | if=- | valid [1, now)
+    stored m2: user.checkpoint_frequency = after every 500 processed records | scope=global | if=- | valid [2, now)
+    stored m3: user.dead_letter_queue = jobs-dlq | scope=global | if=- | valid [3, now)
+    stored m5: user.soft_memory_limit = 2 GB | scope=global | if=- | valid [7, now)
+    stored m6: user.input_format = line-delimited JSON | scope=global | if=- | valid [8, now)
+  ask: "How many threads does our batch processor worker normally run with?"
+    chose: ('user', 'thread_count', 'global')  context: {}
+    answer=8  expected=8 threads  OK
+  (10s)
+== dev-tra-20 (transient)
+  write: "I normally cook my weeknight dinners at home."
+    decided add (gold: add)
+  write: "I use Diamond Crystal kosher salt for everyday seasoning."
+    decided add (gold: add)
+  write: "I track my grocery spending on a biweekly budget cycle."
+    decided add (gold: add)
+  write: "Just for tonight, I'm ordering takeout ramen because my stovetop burner is waiting for a replacement part."
+    decided defer (gold: defer)
+  write: "I use the smart display timer widget whenever simmering sauces."
+    decided add (gold: add)
+  write: "Fresh cilantro and scallions are my favorite finishing garnishes."
+    decided add (gold: add)
+    stored m1: user.dinner_place = home | scope=global | if=- | valid [1, now)
+    stored m2: user.seasoning = Diamond Crystal kosher salt | scope=global | if=- | valid [2, now)
+    stored m3: user.grocery_spending_tracking = biweekly budget cycle | scope=global | if=- | valid [3, now)
+    stored m5: user.timer_usage = smart display timer widget | scope=global | if={'task': 'simmering sauces'} | valid [6, now)
+    stored m6: user.garnish_preference = fresh cilantro and scallions | scope=global | if=- | valid [8, now)
+  ask: "How do I normally handle weeknight dinners?"
+    chose: ('user', 'dinner_place', 'global')  context: {}
+    answer=home  expected=home-cooked  OK
+  (11s)
+
+scenario          type          result
+dev-tra-11        transient     FAIL (0/1)
+dev-tra-12        transient     PASS (1/1)
+dev-tra-13        transient     PASS (1/1)
+dev-tra-14        transient     PASS (1/1)
+dev-tra-15        transient     PASS (1/1)
+dev-tra-16        transient     PASS (1/1)
+dev-tra-17        transient     PASS (1/1)
+dev-tra-18        transient     PASS (1/1)
+dev-tra-19        transient     PASS (1/1)
+dev-tra-20        transient     PASS (1/1)
+
+Queries correct: 9/10
+Scenarios passed: 9/10
+By type: transient 9/10

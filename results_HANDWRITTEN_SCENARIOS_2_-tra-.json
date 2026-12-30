@@ -1,0 +1,92 @@
+[
+ {
+  "scenario": "dev-tra-11",
+  "type": "transient",
+  "query": "How many times does our HTTP client SDK normally retry failed requests?",
+  "role": null,
+  "expected": "3 retries",
+  "got": "three",
+  "ok": false
+ },
+ {
+  "scenario": "dev-tra-12",
+  "type": "transient",
+  "query": "What temperature shower do I normally take in the morning?",
+  "role": null,
+  "expected": "cold",
+  "got": "cold",
+  "ok": true
+ },
+ {
+  "scenario": "dev-tra-13",
+  "type": "transient",
+  "query": "What time do I normally start work?",
+  "role": null,
+  "expected": "8:30am",
+  "got": "8:30am",
+  "ok": true
+ },
+ {
+  "scenario": "dev-tra-14",
+  "type": "transient",
+  "query": "Which language should my project status memos normally be drafted in?",
+  "role": null,
+  "expected": "English",
+  "got": "English",
+  "ok": true
+ },
+ {
+  "scenario": "dev-tra-15",
+  "type": "transient",
+  "query": "What sampling rate does our telemetry pipeline normally use?",
+  "role": null,
+  "expected": "10 percent",
+  "got": "10 percent",
+  "ok": true
+ },
+ {
+  "scenario": "dev-tra-16",
+  "type": "transient",
+  "query": "What do I normally do right after dinner?",
+  "role": null,
+  "expected": "20-minute walk",
+  "got": "20-minute walk",
+  "ok": true
+ },
+ {
+  "scenario": "dev-tra-17",
+  "type": "transient",
+  "query": "What time do I normally take my dog for his evening walk?",
+  "role": null,
+  "expected": "6:30pm",
+  "got": "6:30pm",
+  "ok": true
+ },
+ {
+  "scenario": "dev-tra-18",
+  "type": "transient",
+  "query": "Which file format should my weekly client reports normally be exported as?",
+  "role": null,
+  "expected": "PDF",
+  "got": "PDF files",
+  "ok": true
+ },
+ {
+  "scenario": "dev-tra-19",
+  "type": "transient",
+  "query": "How many threads does our batch processor worker normally run with?",
+  "role": null,
+  "expected": "8 threads",
+  "got": "8",
+  "ok": true
+ },
+ {
+  "scenario": "dev-tra-20",
+  "type": "transient",
+  "query": "How do I normally handle weeknight dinners?",
+  "role": null,
+  "expected": "home-cooked",
+  "got": "home",
+  "ok": true
+ }
+]

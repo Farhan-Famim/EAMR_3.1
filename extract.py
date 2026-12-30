@@ -27,16 +27,7 @@ SYSTEM_PROMPT = """You turn ONE sentence from a user into a structured memory.
 Return JSON with these fields:
 - subject: who or what the fact is about. Use "user" when the speaker talks about themselves or their own habits. If the sentence is about a named person other than the speaker (for example Maya), or about a named product, tool, team, service, project, client or region (for example "the billing app" or "the Europe region"), use that name as the subject.
 - predicate: a short snake_case name for the property being stated (for example "commute_mode").
-- value: the actual answer to the property being stated, in short plain words. Preserve the intended meaning, including negation.
-  - For a choice or preference, extract the chosen item or action.
-  - For complete avoidance or absence of consumption, use "none".
-  - For rules about whether something is permitted or used, use "allow" or "avoid" when appropriate.
-  - Never extract an adverb, reason, quantity, time or condition as the value unless the property itself asks for it.
-  - Keep qualifiers in conditions when they describe when the rule applies.
-  - Preserve specific names, technical terms and multi-word values.
-  - Preserve explicitly stated numerical quantities, including zero, even when they indicate absence.
-  - If the property represents a count, amount, limit or measurement, retain the stated quantity and its relevant unit.
-  - Use "none" for absence only when no explicit numerical quantity is given.
+- value: the value stated, as short as possible, in plain words copied from the sentence (for example "Docker", not "use Docker for tests", and never snake_case).
 - conditions: situations in which the fact applies, as a list of key/value pairs. Use them for a kind of task, an occasion, a day, an audience or a period, as in "for this one-off report", "on weekends" or "when writing to my boss". The key is a short snake_case name for the kind of situation; the value is the specific situation. A reason given with "because" is not a condition. Use an empty list if the fact applies in general.
 - scope: almost always "global". Use "doc:<kind>" or "context:<name>" ONLY when the sentence says the fact holds for one kind of document or one particular setting (for example "doc:contract" or "context:work"). Never use scope for a person, project or service (those are subjects), and never for a kind of task, an occasion, a day or a situation: those are conditions.
 
@@ -44,10 +35,6 @@ Rules:
 - If the sentence takes back or denies an earlier statement, extract the statement that is being taken back.
 - If the sentence states a general rule AND an exception to it, extract the exception: the value that applies in the special situation, with that situation as the condition. Do not extract the general rule.
 - If known memories are listed and the sentence is about the same property, reuse the same subject and predicate exactly. Reuse their condition keys too.
-- Extract ALL independent conditions that restrict when a rule applies.
-- When a new rule is a narrower version of an existing conditional rule, preserve the existing applicable condition keys and values and add the additional restriction as a separate condition.
-- Do not combine independent restrictions into a single condition value.
-- Do not inherit conditions that are unrelated to the new statement.
 
 Examples:
 
@@ -77,21 +64,6 @@ JSON: {"subject": "user", "predicate": "invoice_filing", "value": "immediately",
 
 Sentence: Forget it, I never owned a bike.
 JSON: {"subject": "user", "predicate": "owns", "value": "bike", "conditions": [], "scope": "global"}
-
-Sentence: I completely avoid sugary drinks.
-JSON: {"subject": "user", "predicate": "sugary_drink_consumption", "value": "none", "conditions": [], "scope": "global"}
-
-Sentence: Never use abbreviations in formal letters.
-JSON: {"subject": "user", "predicate": "abbreviation_usage", "value": "avoid", "conditions": [{"key": "document_kind", "value": "formal letters"}], "scope": "global"}
-
-Sentence: For internal messages, abbreviations are acceptable.
-JSON: {"subject": "user", "predicate": "abbreviation_usage", "value": "allow", "conditions": [{"key": "document_kind", "value": "internal messages"}], "scope": "global"}
-
-Sentence: For international deliveries, use express shipping.
-JSON: {"subject": "user", "predicate": "shipping_method", "value": "express shipping", "conditions": [{"key": "delivery_type", "value": "international"}], "scope": "global"}
-
-Sentence: For fragile international deliveries, use insured shipping.
-JSON: {"subject": "user", "predicate": "shipping_method", "value": "insured shipping", "conditions": [{"key": "delivery_type", "value": "international"}, {"key": "item_type", "value": "fragile"}], "scope": "global"}
 """
 
 def build_prompt(text: str, known: list[dict]) -> str:

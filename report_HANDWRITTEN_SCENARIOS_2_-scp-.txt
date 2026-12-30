@@ -1,0 +1,282 @@
+== dev-scp-11 (scope_split)
+  write: "Our company's fiscal year begins on April 1."
+    decided add (gold: add)
+  write: "The marketing department's mandatory in-office day is Tuesdays."
+    decided add (gold: add)
+  write: "Each quarterly department offsite runs for two full days."
+    decided add (gold: add)
+  write: "Final board decks are due five business days prior to the board meeting."
+    decided add (gold: add)
+  write: "The finance department's mandatory in-office day is Thursdays."
+    decided add (gold: split)
+  write: "Monthly expense reports must be submitted by the 25th of the month."
+    decided add (gold: add)
+    stored m1: company.fiscal_year_start = April 1 | scope=global | if=- | valid [1, now)
+    stored m2: marketing department.in_office_day = Tuesdays | scope=global | if=- | valid [2, now)
+    stored m3: user.offsite_duration = two full days | scope=global | if=- | valid [3, now)
+    stored m4: user.deck_deadline = five business days prior to the board meeting | scope=global | if=- | valid [5, now)
+    stored m5: finance department.in_office_day = Thursdays | scope=global | if=- | valid [6, now)
+    stored m6: user.report_deadline = 25th of the month | scope=global | if=- | valid [8, now)
+  ask: "Which day is the marketing department's mandatory in-office day?"
+    chose: ('marketing department', 'in_office_day', 'global')  context: {}
+    answer=Tuesdays  expected=Tuesdays  OK
+  ask: "Which day is the finance department's mandatory in-office day?"
+    chose: ('finance department', 'in_office_day', 'global')  context: {}
+    answer=Thursdays  expected=Thursdays  OK
+  (9s)
+== dev-scp-12 (scope_split)
+  write: "For FinLedger social posts, never include emojis."
+    decided add (gold: add)
+  write: "Keep short-form social captions under 220 characters."
+    decided add (gold: add)
+  write: "Place hashtags on a separate line at the bottom of the caption."
+    decided add (gold: add)
+  write: "Start call-to-action buttons with an imperative verb like Explore or Download."
+    decided add (gold: add)
+  write: "For HappyPaws social posts, include one or two playful emojis per post."
+    decided add (gold: split)
+  write: "Write currency symbols directly against the amount with no space, like $25."
+    decided add (gold: add)
+  write: "Shorten campaign URLs with Bitly before publishing."
+    decided add (gold: add)
+    stored m1: user.social_post_emoji = never include emojis | scope=global | if={'platform': 'finledger social posts'} | valid [1, now)
+    stored m2: user.social_caption_length = under 220 characters | scope=global | if=- | valid [2, now)
+    stored m3: user.social_caption_format = hashtags on separate line at bottom | scope=global | if=- | valid [3, now)
+    stored m4: user.social_call_to_action = imperative verb like Explore or Download | scope=global | if=- | valid [4, now)
+    stored m5: user.social_post_emoji = one or two playful emojis | scope=global | if={'platform': 'happypaws social posts'} | valid [5, now)
+    stored m6: user.currency_symbol_format = directly against the amount with no space | scope=global | if=- | valid [7, now)
+    stored m7: user.url_shortener = Bitly | scope=global | if=- | valid [9, now)
+  ask: "What is the emoji policy for FinLedger social posts?"
+    chose: ('user', 'social_post_emoji', 'global')  context: {'platform': 'finledger social posts'}
+    answer=never include emojis  expected=none  WRONG
+  ask: "What is the emoji policy for HappyPaws social posts?"
+    chose: ('user', 'social_post_emoji', 'global')  context: {'platform': 'happypaws social posts'}
+    answer=one or two playful emojis  expected=one or two playful emojis  OK
+  (15s)
+== dev-scp-13 (scope_split)
+  write: "DNS zones are managed inside Cloudflare."
+    decided add (gold: add)
+  write: "The partner portal authenticates requests with OAuth 2.0."
+    decided add (gold: add)
+  write: "Object storage buckets enforce server-side AES-256 encryption."
+    decided add (gold: add)
+  write: "Database passwords rotate automatically every 90 days."
+    decided add (gold: add)
+  write: "The internal admin console authenticates users with SAML SSO."
+    decided add (gold: split)
+  write: "Nginx rate limits public login endpoints to 10 requests per second."
+    decided add (gold: add)
+    stored m1: DNS zones.management_location = Cloudflare | scope=global | if=- | valid [1, now)
+    stored m2: partner portal.authentication_method = OAuth 2.0 | scope=global | if=- | valid [2, now)
+    stored m3: Object storage buckets.encryption_method = server-side AES-256 encryption | scope=global | if=- | valid [3, now)
+    stored m4: user.password_rotation = every 90 days | scope=global | if=- | valid [4, now)
+    stored m5: internal admin console.authentication_method = SAML SSO | scope=global | if=- | valid [6, now)
+    stored m6: Nginx.rate_limit = 10 requests per second | scope=global | if=- | valid [8, now)
+  ask: "Which authentication mechanism does the partner portal use?"
+    chose: ('partner portal', 'authentication_method', 'global')  context: {}
+    answer=OAuth 2.0  expected=OAuth 2.0  OK
+  ask: "Which authentication mechanism does the internal admin console use?"
+    chose: ('internal admin console', 'authentication_method', 'global')  context: {}
+    answer=SAML SSO  expected=SAML SSO  OK
+  (9s)
+== dev-scp-14 (scope_split)
+  write: "Owen prefers balsamic vinaigrette on his salad."
+    decided add (gold: add)
+  write: "We store fresh herbs wrapped in damp paper towels in the crisper drawer."
+    decided add (gold: add)
+  write: "Our kitchen knives get sharpened every three months."
+    decided add (gold: add)
+  write: "Meera prefers tahini lemon dressing on her salad."
+    decided add (gold: split)
+  write: "We roast vegetables at 210°C in the convection oven."
+    decided add (gold: add)
+  write: "We compost fruit and vegetable scraps in a countertop bin."
+    decided add (gold: add)
+    stored m1: Owen.salad_dressing_preference = balsamic vinaigrette | scope=global | if=- | valid [1, now)
+    stored m2: user.herb_storage_method = damp paper towels in the crisper drawer | scope=global | if=- | valid [2, now)
+    stored m3: user.knife_sharpening_frequency = every three months | scope=global | if=- | valid [3, now)
+    stored m4: Meera.salad_dressing_preference = tahini lemon dressing | scope=global | if=- | valid [5, now)
+    stored m5: user.roast_temperature = 210°C | scope=global | if=- | valid [6, now)
+    stored m6: user.compost_materials = fruit and vegetable scraps | scope=global | if=- | valid [8, now)
+  ask: "Which salad dressing should I prepare for Owen?"
+    chose: ('Owen', 'salad_dressing_preference', 'global')  context: {}
+    answer=balsamic vinaigrette  expected=balsamic vinaigrette  OK
+  ask: "Which salad dressing should I prepare for Meera?"
+    chose: ('Meera', 'salad_dressing_preference', 'global')  context: {}
+    answer=tahini lemon dressing  expected=tahini lemon dressing  OK
+  (9s)
+== dev-scp-15 (scope_split)
+  write: "I bill tutoring invoices on the last Friday of each month."
+    decided add (gold: add)
+  write: "My tutoring session with Liam is on Wednesdays at 4pm."
+    decided add (gold: add)
+  write: "I require at least 12 hours' notice to reschedule a tutoring slot."
+    decided add (gold: add)
+  write: "I prepare weekly practice worksheets on Monday evenings."
+    decided add (gold: add)
+  write: "My tutoring session with Chloe is on Saturdays at 11am."
+    decided split(m2) (gold: split)
+  write: "I keep a 10-minute wrap-up buffer at the end of every lesson."
+    decided add (gold: add)
+    stored m1: user.invoice_date = last Friday of each month | scope=global | if=- | valid [1, now)
+    stored m2: user.tutoring_schedule = Wednesdays at 4pm | scope=entity:tutoring session with Liam | if=- | valid [2, now)
+    stored m3: user.reschedule_notice = 12 hours' notice | scope=global | if=- | valid [3, now)
+    stored m4: user.practice_worksheet_schedule = Monday evenings | scope=global | if=- | valid [5, now)
+    stored m5: user.tutoring_schedule = Saturdays at 11am | scope=entity:tutoring session with Chloe | if=- | valid [6, now)
+    stored m6: user.lesson_buffer = 10-minute wrap-up | scope=global | if=- | valid [8, now)
+  ask: "When is my tutoring session with Liam?"
+    chose: ('user', 'tutoring_schedule', 'entity:tutoring session with Liam')  context: {}
+    answer=Wednesdays at 4pm  expected=Wednesdays at 4pm  OK
+  ask: "When is my tutoring session with Chloe?"
+    chose: ('user', 'tutoring_schedule', 'entity:tutoring session with Chloe')  context: {}
+    answer=Saturdays at 11am  expected=Saturdays at 11am  OK
+  (12s)
+== dev-scp-16 (scope_split)
+  write: "Use hierarchical numbered headings like 2.1.3 in technical specifications."
+    decided add (gold: add)
+  write: "Cross-reference figures by number rather than saying below or above."
+    decided add (gold: add)
+  write: "Keep glossary definitions to a single crisp sentence."
+    decided add (gold: add)
+  write: "Use unnumbered descriptive headings in customer guides."
+    decided split(m1) (gold: split)
+  write: "Include a table of contents for documents longer than five pages."
+    decided add (gold: add)
+  write: "Avoid nested bullet lists deeper than two levels."
+    decided add (gold: add)
+    stored m1: user.heading_format = hierarchical numbered headings like 2.1.3 | scope=entity:technical specifications | if=- | valid [1, now)
+    stored m2: user.cross_reference_method = by number | scope=global | if=- | valid [2, now)
+    stored m3: user.glossary_definition_length = single crisp sentence | scope=global | if=- | valid [3, now)
+    stored m4: user.heading_format = unnumbered descriptive headings | scope=entity:customer guides | if=- | valid [5, now)
+    stored m5: user.table_of_contents_policy = documents longer than five pages | scope=global | if=- | valid [7, now)
+    stored m6: user.bullet_list_depth = two levels | scope=global | if=- | valid [9, now)
+  ask: "Which heading numbering style should I use in a technical specification?"
+    chose: ('user', 'heading_format', 'entity:technical specifications')  context: {}
+    answer=hierarchical numbered headings like 2.1.3  expected=hierarchical numbered  OK
+  ask: "Which heading numbering style should I use in a customer guide?"
+    chose: ('user', 'heading_format', 'entity:customer guides')  context: {}
+    answer=unnumbered descriptive headings  expected=unnumbered descriptive  OK
+  (11s)
+== dev-scp-17 (scope_split)
+  write: "The documentation site uses Algolia as its search backend."
+    decided add (gold: add)
+  write: "Static images are served through Fastly."
+    decided add (gold: add)
+  write: "Web session cookies enforce the SameSite Lax attribute."
+    decided add (gold: add)
+  write: "Logged-in user sessions expire after 12 hours of inactivity."
+    decided add (gold: add)
+  write: "The storefront uses OpenSearch as its search backend."
+    decided add (gold: split)
+  write: "External uptime checks are configured in Better Stack."
+    decided add (gold: add)
+    stored m1: documentation site.search_backend = Algolia | scope=global | if=- | valid [1, now)
+    stored m2: user.serve_static_images = Fastly | scope=global | if=- | valid [2, now)
+    stored m3: user.cookie_same_site_attribute = Lax | scope=global | if=- | valid [3, now)
+    stored m4: user.session_expiration = 12 hours of inactivity | scope=global | if=- | valid [4, now)
+    stored m5: storefront.search_backend = OpenSearch | scope=global | if=- | valid [6, now)
+    stored m6: user.external_uptime_checks = Better Stack | scope=global | if=- | valid [8, now)
+  ask: "Which search backend does the documentation site use?"
+    chose: ('documentation site', 'search_backend', 'global')  context: {}
+    answer=Algolia  expected=Algolia  OK
+  ask: "Which search backend does the storefront use?"
+    chose: ('storefront', 'search_backend', 'global')  context: {}
+    answer=OpenSearch  expected=OpenSearch  OK
+  (8s)
+== dev-scp-18 (scope_split)
+  write: "Hannah prefers basil pesto on her pasta."
+    decided add (gold: add)
+  write: "We always cook pasta al dente."
+    decided add (gold: add)
+  write: "We keep garlic bulbs inside a ventilated ceramic keeper."
+    decided add (gold: add)
+  write: "Lucas prefers spicy marinara on his pasta."
+    decided add (gold: split)
+  write: "We grate fresh Parmigiano-Reggiano over finished dishes."
+    decided add (gold: add)
+  write: "We preheat the oven to 190°C for baked pasta trays."
+    decided add (gold: add)
+    stored m1: Hannah.pasta_topping = basil pesto | scope=global | if=- | valid [2, now)
+    stored m2: user.pasta_rigidity = al dente | scope=global | if=- | valid [3, now)
+    stored m3: user.garlic_storage = ventilated ceramic keeper | scope=global | if=- | valid [4, now)
+    stored m4: Lucas.pasta_topping = spicy marinara | scope=global | if=- | valid [6, now)
+    stored m5: user.cheese_grating = fresh Parmigiano-Reggiano | scope=global | if=- | valid [7, now)
+    stored m6: user.oven_preheat_temperature = 190°C | scope=global | if=- | valid [9, now)
+  ask: "Which pasta sauce should I make for Hannah?"
+    chose: ('Hannah', 'pasta_topping', 'global')  context: {}
+    answer=basil pesto  expected=basil pesto  OK
+  ask: "Which pasta sauce should I make for Lucas?"
+    chose: ('Lucas', 'pasta_topping', 'global')  context: {}
+    answer=spicy marinara  expected=spicy marinara  OK
+  (9s)
+== dev-scp-19 (scope_split)
+  write: "Company all-hands meetings happen on the first Thursday of every month."
+    decided add (gold: add)
+  write: "The mobile squad runs two-week sprints."
+    decided add (gold: add)
+  write: "Group office lunch orders must be submitted before 10:30am."
+    decided add (gold: add)
+  write: "Our annual engineering offsite lasts three days."
+    decided add (gold: add)
+  write: "The platform squad runs three-week sprints."
+    decided add (gold: split)
+  write: "The year-end company gathering is scheduled in December."
+    decided add (gold: add)
+    stored m1: user.meeting_day = first Thursday of every month | scope=global | if=- | valid [1, now)
+    stored m2: mobile squad.sprint_frequency = two-week sprints | scope=global | if=- | valid [2, now)
+    stored m3: user.submit_time = before 10:30am | scope=global | if=- | valid [3, now)
+    stored m4: user.offsite_duration = three days | scope=global | if=- | valid [4, now)
+    stored m5: platform squad.sprint_frequency = three-week sprints | scope=global | if=- | valid [6, now)
+    stored m6: user.event_date = December | scope=global | if=- | valid [8, now)
+  ask: "How long are the mobile squad's sprints?"
+    chose: ('mobile squad', 'sprint_frequency', 'global')  context: {}
+    answer=two-week sprints  expected=two weeks  WRONG
+  ask: "How long are the platform squad's sprints?"
+    chose: ('platform squad', 'sprint_frequency', 'global')  context: {}
+    answer=three-week sprints  expected=three weeks  WRONG
+  (8s)
+== dev-scp-20 (scope_split)
+  write: "Articles in the research journal format author bylines with initials, surname, and institutional affiliation."
+    decided add (gold: add)
+  write: "Crop featured article banner images to a 16:9 landscape aspect ratio."
+    decided add (gold: add)
+  write: "Review submitted reader comments within 24 hours before publishing."
+    decided add (gold: add)
+  write: "Track upcoming article assignments inside Asana."
+    decided add (gold: add)
+  write: "Posts on the company blog format author bylines with first name, surname, and role title."
+    decided split(m1) (gold: split)
+  write: "Configure the RSS feed to emit summary excerpts instead of full text."
+    decided add (gold: add)
+  write: "Set print footnote body text to 8.5 points."
+    decided add (gold: add)
+    stored m1: research journal format.author_byline = initials, surname, and institutional affiliation | scope=entity:research journal | if=- | valid [1, now)
+    stored m2: user.banner_image_aspect_ratio = 16:9 landscape | scope=global | if=- | valid [2, now)
+    stored m3: user.review_comments = within 24 hours before publishing | scope=global | if=- | valid [3, now)
+    stored m4: user.track_assignments = Asana | scope=global | if=- | valid [4, now)
+    stored m5: research journal format.author_byline = first name, surname, and role title | scope=entity:company blog | if=- | valid [6, now)
+    stored m6: user.rss_feed_format = summary excerpts | scope=global | if=- | valid [8, now)
+    stored m7: user.print_footnote_body_text_size = 8.5 points | scope=global | if=- | valid [9, now)
+  ask: "How should author bylines be formatted in the research journal?"
+    chose: ('research journal format', 'author_byline', 'entity:research journal')  context: {}
+    answer=initials, surname, and institutional affiliation  expected=initials, surname, and affiliation  OK
+  ask: "How should author bylines be formatted on the company blog?"
+    chose: ('research journal format', 'author_byline', 'entity:company blog')  context: {}
+    answer=first name, surname, and role title  expected=first name, surname, and role  OK
+  (13s)
+
+scenario          type          result
+dev-scp-11        scope_split   PASS (2/2)
+dev-scp-12        scope_split   FAIL (1/2)
+dev-scp-13        scope_split   PASS (2/2)
+dev-scp-14        scope_split   PASS (2/2)
+dev-scp-15        scope_split   PASS (2/2)
+dev-scp-16        scope_split   PASS (2/2)
+dev-scp-17        scope_split   PASS (2/2)
+dev-scp-18        scope_split   PASS (2/2)
+dev-scp-19        scope_split   FAIL (0/2)
+dev-scp-20        scope_split   PASS (2/2)
+
+Queries correct: 17/20
+Scenarios passed: 8/10
+By type: scope_split 8/10

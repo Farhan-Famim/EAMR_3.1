@@ -1,0 +1,227 @@
+[
+ {
+  "scenario": "dev-exc-11",
+  "type": "exception",
+  "query": "Where are my tutoring office hours during a regular teaching week?",
+  "role": "default",
+  "expected": "room 304",
+  "got": "room 304",
+  "ok": true
+ },
+ {
+  "scenario": "dev-exc-11",
+  "type": "exception",
+  "query": "Where are my tutoring office hours during exam week when the campus network is working?",
+  "role": "exception",
+  "expected": "Zoom",
+  "got": "Zoom",
+  "ok": true
+ },
+ {
+  "scenario": "dev-exc-11",
+  "type": "exception",
+  "query": "Where are my tutoring office hours during exam week when the campus network is down?",
+  "role": "exception",
+  "expected": "north library lounge",
+  "got": "north library lounge",
+  "ok": true
+ },
+ {
+  "scenario": "dev-exc-12",
+  "type": "exception",
+  "query": "How should I write the number four inside a blog paragraph?",
+  "role": "default",
+  "expected": "words",
+  "got": "under ten",
+  "ok": false
+ },
+ {
+  "scenario": "dev-exc-12",
+  "type": "exception",
+  "query": "How should I write the number four inside a chart label?",
+  "role": "exception",
+  "expected": "numerals",
+  "got": "numerals",
+  "ok": true
+ },
+ {
+  "scenario": "dev-exc-13",
+  "type": "exception",
+  "query": "Which deployment strategy should we use for a routine API release?",
+  "role": "default",
+  "expected": "rolling update",
+  "got": "rolling update",
+  "ok": true
+ },
+ {
+  "scenario": "dev-exc-13",
+  "type": "exception",
+  "query": "Which deployment strategy should we use for a database schema-breaking release?",
+  "role": "exception",
+  "expected": "blue-green deployment",
+  "got": "blue-green deployment",
+  "ok": true
+ },
+ {
+  "scenario": "dev-exc-14",
+  "type": "exception",
+  "query": "What should I drink during a 45-minute workout?",
+  "role": "default",
+  "expected": "plain water",
+  "got": "plain water",
+  "ok": true
+ },
+ {
+  "scenario": "dev-exc-14",
+  "type": "exception",
+  "query": "What should I drink during a 2-hour workout in cool weather?",
+  "role": "exception",
+  "expected": "electrolyte mix",
+  "got": "electrolyte mix",
+  "ok": true
+ },
+ {
+  "scenario": "dev-exc-14",
+  "type": "exception",
+  "query": "What should I drink during a 2-hour workout in hot weather?",
+  "role": "exception",
+  "expected": "salted carb mix",
+  "got": "salted carb mix",
+  "ok": true
+ },
+ {
+  "scenario": "dev-exc-15",
+  "type": "exception",
+  "query": "When should I leave for the train station on a clear workday morning?",
+  "role": "default",
+  "expected": "7:50am",
+  "got": "7:50am",
+  "ok": true
+ },
+ {
+  "scenario": "dev-exc-15",
+  "type": "exception",
+  "query": "When should I leave for the train station on a rainy morning with my usual backpack?",
+  "role": "exception",
+  "expected": "7:30am",
+  "got": "7:30am",
+  "ok": true
+ },
+ {
+  "scenario": "dev-exc-15",
+  "type": "exception",
+  "query": "When should I leave for the train station on a rainy morning when I am carrying heavy camera gear?",
+  "role": "exception",
+  "expected": "7:15am",
+  "got": "7:15am",
+  "ok": true
+ },
+ {
+  "scenario": "dev-exc-16",
+  "type": "exception",
+  "query": "Should I use technical jargon in a marketing landing page?",
+  "role": "default",
+  "expected": "avoid",
+  "got": null,
+  "ok": false
+ },
+ {
+  "scenario": "dev-exc-16",
+  "type": "exception",
+  "query": "Should I use technical jargon in a developer SDK reference page?",
+  "role": "exception",
+  "expected": "allow",
+  "got": "standard technical jargon",
+  "ok": false
+ },
+ {
+  "scenario": "dev-exc-17",
+  "type": "exception",
+  "query": "How many items per page should a standard listing endpoint return?",
+  "role": "default",
+  "expected": "25 items",
+  "got": "25",
+  "ok": true
+ },
+ {
+  "scenario": "dev-exc-17",
+  "type": "exception",
+  "query": "How many items per page should a CSV export endpoint return for a regular user?",
+  "role": "exception",
+  "expected": "500 items",
+  "got": "25",
+  "ok": false
+ },
+ {
+  "scenario": "dev-exc-17",
+  "type": "exception",
+  "query": "How many items per page should an admin audit CSV export endpoint return?",
+  "role": "exception",
+  "expected": "2000 items",
+  "got": "2000",
+  "ok": true
+ },
+ {
+  "scenario": "dev-exc-18",
+  "type": "exception",
+  "query": "Should I take an afternoon nap after a normal night of sleep?",
+  "role": "default",
+  "expected": "none",
+  "got": "avoid",
+  "ok": false
+ },
+ {
+  "scenario": "dev-exc-18",
+  "type": "exception",
+  "query": "What kind of afternoon nap do I take after sleeping under five hours?",
+  "role": "exception",
+  "expected": "20-minute power nap",
+  "got": "20-minute power nap in the afternoon",
+  "ok": true
+ },
+ {
+  "scenario": "dev-exc-19",
+  "type": "exception",
+  "query": "How should I respond to a routine meeting invite from a peer with no agenda?",
+  "role": "default",
+  "expected": "auto-decline",
+  "got": "without agenda",
+  "ok": false
+ },
+ {
+  "scenario": "dev-exc-19",
+  "type": "exception",
+  "query": "How should I respond to a non-urgent agenda-free invite from my department director?",
+  "role": "exception",
+  "expected": "tentative",
+  "got": "tentative",
+  "ok": true
+ },
+ {
+  "scenario": "dev-exc-19",
+  "type": "exception",
+  "query": "How should I respond to an urgent agenda-free invite from my department director?",
+  "role": "exception",
+  "expected": "accept",
+  "got": "right away",
+  "ok": false
+ },
+ {
+  "scenario": "dev-exc-20",
+  "type": "exception",
+  "query": "How should I write twelve percent inside an editorial narrative paragraph?",
+  "role": "default",
+  "expected": "spell out percent",
+  "got": "percent",
+  "ok": true
+ },
+ {
+  "scenario": "dev-exc-20",
+  "type": "exception",
+  "query": "How should I write twelve percent inside a financial table cell?",
+  "role": "exception",
+  "expected": "% symbol",
+  "got": "% symbol",
+  "ok": true
+ }
+]

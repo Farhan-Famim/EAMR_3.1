@@ -1,0 +1,182 @@
+[
+ {
+  "scenario": "dev-scp-11",
+  "type": "scope_split",
+  "query": "Which day is the marketing department's mandatory in-office day?",
+  "role": null,
+  "expected": "Tuesdays",
+  "got": "Tuesdays",
+  "ok": true
+ },
+ {
+  "scenario": "dev-scp-11",
+  "type": "scope_split",
+  "query": "Which day is the finance department's mandatory in-office day?",
+  "role": null,
+  "expected": "Thursdays",
+  "got": "Thursdays",
+  "ok": true
+ },
+ {
+  "scenario": "dev-scp-12",
+  "type": "scope_split",
+  "query": "What is the emoji policy for FinLedger social posts?",
+  "role": null,
+  "expected": "none",
+  "got": "never include emojis",
+  "ok": false
+ },
+ {
+  "scenario": "dev-scp-12",
+  "type": "scope_split",
+  "query": "What is the emoji policy for HappyPaws social posts?",
+  "role": null,
+  "expected": "one or two playful emojis",
+  "got": "one or two playful emojis",
+  "ok": true
+ },
+ {
+  "scenario": "dev-scp-13",
+  "type": "scope_split",
+  "query": "Which authentication mechanism does the partner portal use?",
+  "role": null,
+  "expected": "OAuth 2.0",
+  "got": "OAuth 2.0",
+  "ok": true
+ },
+ {
+  "scenario": "dev-scp-13",
+  "type": "scope_split",
+  "query": "Which authentication mechanism does the internal admin console use?",
+  "role": null,
+  "expected": "SAML SSO",
+  "got": "SAML SSO",
+  "ok": true
+ },
+ {
+  "scenario": "dev-scp-14",
+  "type": "scope_split",
+  "query": "Which salad dressing should I prepare for Owen?",
+  "role": null,
+  "expected": "balsamic vinaigrette",
+  "got": "balsamic vinaigrette",
+  "ok": true
+ },
+ {
+  "scenario": "dev-scp-14",
+  "type": "scope_split",
+  "query": "Which salad dressing should I prepare for Meera?",
+  "role": null,
+  "expected": "tahini lemon dressing",
+  "got": "tahini lemon dressing",
+  "ok": true
+ },
+ {
+  "scenario": "dev-scp-15",
+  "type": "scope_split",
+  "query": "When is my tutoring session with Liam?",
+  "role": null,
+  "expected": "Wednesdays at 4pm",
+  "got": "Wednesdays at 4pm",
+  "ok": true
+ },
+ {
+  "scenario": "dev-scp-15",
+  "type": "scope_split",
+  "query": "When is my tutoring session with Chloe?",
+  "role": null,
+  "expected": "Saturdays at 11am",
+  "got": "Saturdays at 11am",
+  "ok": true
+ },
+ {
+  "scenario": "dev-scp-16",
+  "type": "scope_split",
+  "query": "Which heading numbering style should I use in a technical specification?",
+  "role": null,
+  "expected": "hierarchical numbered",
+  "got": "hierarchical numbered headings like 2.1.3",
+  "ok": true
+ },
+ {
+  "scenario": "dev-scp-16",
+  "type": "scope_split",
+  "query": "Which heading numbering style should I use in a customer guide?",
+  "role": null,
+  "expected": "unnumbered descriptive",
+  "got": "unnumbered descriptive headings",
+  "ok": true
+ },
+ {
+  "scenario": "dev-scp-17",
+  "type": "scope_split",
+  "query": "Which search backend does the documentation site use?",
+  "role": null,
+  "expected": "Algolia",
+  "got": "Algolia",
+  "ok": true
+ },
+ {
+  "scenario": "dev-scp-17",
+  "type": "scope_split",
+  "query": "Which search backend does the storefront use?",
+  "role": null,
+  "expected": "OpenSearch",
+  "got": "OpenSearch",
+  "ok": true
+ },
+ {
+  "scenario": "dev-scp-18",
+  "type": "scope_split",
+  "query": "Which pasta sauce should I make for Hannah?",
+  "role": null,
+  "expected": "basil pesto",
+  "got": "basil pesto",
+  "ok": true
+ },
+ {
+  "scenario": "dev-scp-18",
+  "type": "scope_split",
+  "query": "Which pasta sauce should I make for Lucas?",
+  "role": null,
+  "expected": "spicy marinara",
+  "got": "spicy marinara",
+  "ok": true
+ },
+ {
+  "scenario": "dev-scp-19",
+  "type": "scope_split",
+  "query": "How long are the mobile squad's sprints?",
+  "role": null,
+  "expected": "two weeks",
+  "got": "two-week sprints",
+  "ok": false
+ },
+ {
+  "scenario": "dev-scp-19",
+  "type": "scope_split",
+  "query": "How long are the platform squad's sprints?",
+  "role": null,
+  "expected": "three weeks",
+  "got": "three-week sprints",
+  "ok": false
+ },
+ {
+  "scenario": "dev-scp-20",
+  "type": "scope_split",
+  "query": "How should author bylines be formatted in the research journal?",
+  "role": null,
+  "expected": "initials, surname, and affiliation",
+  "got": "initials, surname, and institutional affiliation",
+  "ok": true
+ },
+ {
+  "scenario": "dev-scp-20",
+  "type": "scope_split",
+  "query": "How should author bylines be formatted on the company blog?",
+  "role": null,
+  "expected": "first name, surname, and role",
+  "got": "first name, surname, and role title",
+  "ok": true
+ }
+]

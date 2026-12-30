@@ -1,0 +1,182 @@
+[
+ {
+  "scenario": "dev-sup-11",
+  "type": "supersession",
+  "query": "Which web framework does our payments API use now?",
+  "role": null,
+  "expected": "FastAPI",
+  "got": null,
+  "ok": false
+ },
+ {
+  "scenario": "dev-sup-11",
+  "type": "supersession",
+  "query": "Which web framework did our payments API use before the migration?",
+  "role": null,
+  "expected": "Flask",
+  "got": null,
+  "ok": false
+ },
+ {
+  "scenario": "dev-sup-12",
+  "type": "supersession",
+  "query": "Which protein powder do I use in my smoothies now?",
+  "role": null,
+  "expected": "vanilla pea",
+  "got": "vanilla pea protein powder",
+  "ok": true
+ },
+ {
+  "scenario": "dev-sup-12",
+  "type": "supersession",
+  "query": "Which protein powder did I use before I switched?",
+  "role": null,
+  "expected": "unflavored whey",
+  "got": "unflavored whey protein powder",
+  "ok": true
+ },
+ {
+  "scenario": "dev-sup-13",
+  "type": "supersession",
+  "query": "When is my weekly shift at the community library now?",
+  "role": null,
+  "expected": "Sundays from 2pm to 5pm",
+  "got": "Sundays from 2pm to 5pm",
+  "ok": true
+ },
+ {
+  "scenario": "dev-sup-13",
+  "type": "supersession",
+  "query": "When was my weekly shift at the community library before I moved it?",
+  "role": null,
+  "expected": "Saturdays from 10am to 1pm",
+  "got": null,
+  "ok": false
+ },
+ {
+  "scenario": "dev-sup-14",
+  "type": "supersession",
+  "query": "Which point of view do we use in our onboarding guides now?",
+  "role": null,
+  "expected": "second person",
+  "got": "reader",
+  "ok": false
+ },
+ {
+  "scenario": "dev-sup-14",
+  "type": "supersession",
+  "query": "Which point of view did we use in our onboarding guides before the switch?",
+  "role": null,
+  "expected": "third person",
+  "got": "administrator",
+  "ok": false
+ },
+ {
+  "scenario": "dev-sup-15",
+  "type": "supersession",
+  "query": "Which library does our web dashboard use for client state now?",
+  "role": null,
+  "expected": "Zustand",
+  "got": "Apache ECharts",
+  "ok": false
+ },
+ {
+  "scenario": "dev-sup-15",
+  "type": "supersession",
+  "query": "Which library did our web dashboard use for client state before the migration?",
+  "role": null,
+  "expected": "Redux",
+  "got": "Apache ECharts",
+  "ok": false
+ },
+ {
+  "scenario": "dev-sup-16",
+  "type": "supersession",
+  "query": "What type of toothbrush do I use now?",
+  "role": null,
+  "expected": "oscillating electric",
+  "got": "oscillating electric toothbrush",
+  "ok": true
+ },
+ {
+  "scenario": "dev-sup-16",
+  "type": "supersession",
+  "query": "What type of toothbrush did I use before I switched?",
+  "role": null,
+  "expected": "manual soft-bristle",
+  "got": "manual soft-bristle toothbrush",
+  "ok": true
+ },
+ {
+  "scenario": "dev-sup-17",
+  "type": "supersession",
+  "query": "When is my weekly piano lesson now?",
+  "role": null,
+  "expected": "Saturdays at 10am",
+  "got": "Saturdays at 10am",
+  "ok": true
+ },
+ {
+  "scenario": "dev-sup-17",
+  "type": "supersession",
+  "query": "When was my weekly piano lesson before I moved it?",
+  "role": null,
+  "expected": "Wednesdays at 6pm",
+  "got": "Wednesdays at 6pm",
+  "ok": true
+ },
+ {
+  "scenario": "dev-sup-18",
+  "type": "supersession",
+  "query": "When do we record our weekly podcast now?",
+  "role": null,
+  "expected": "Sunday mornings at 10am",
+  "got": "Sunday mornings at 10am",
+  "ok": true
+ },
+ {
+  "scenario": "dev-sup-18",
+  "type": "supersession",
+  "query": "When did we record our weekly podcast before we moved it?",
+  "role": null,
+  "expected": "Tuesday evenings at 7pm",
+  "got": "Tuesday evenings at 7pm",
+  "ok": true
+ },
+ {
+  "scenario": "dev-sup-19",
+  "type": "supersession",
+  "query": "Which workflow orchestrator does our data engineering pipeline use now?",
+  "role": null,
+  "expected": "Dagster",
+  "got": null,
+  "ok": false
+ },
+ {
+  "scenario": "dev-sup-19",
+  "type": "supersession",
+  "query": "Which workflow orchestrator did our data engineering pipeline use before the migration?",
+  "role": null,
+  "expected": "Apache Airflow",
+  "got": null,
+  "ok": false
+ },
+ {
+  "scenario": "dev-sup-20",
+  "type": "supersession",
+  "query": "Which sweetener do I use in my homemade baking recipes now?",
+  "role": null,
+  "expected": "coconut sugar",
+  "got": "coconut sugar",
+  "ok": true
+ },
+ {
+  "scenario": "dev-sup-20",
+  "type": "supersession",
+  "query": "Which sweetener did I use in my homemade baking recipes before I switched?",
+  "role": null,
+  "expected": "brown sugar",
+  "got": "brown sugar",
+  "ok": true
+ }
+]

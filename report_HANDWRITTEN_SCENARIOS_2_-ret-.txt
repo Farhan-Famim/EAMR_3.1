@@ -1,0 +1,237 @@
+== dev-ret-11 (retraction)
+  write: "My passport stays valid until May 2031."
+    decided add (gold: add)
+  write: "My outbound flight to Singapore departs at 7:15am from Terminal 2."
+    decided add (gold: add)
+  write: "I prefer an aisle seat on flights longer than three hours."
+    decided add (gold: add)
+  write: "Ignore that—my flight was never booked for 7:15am from Terminal 2; I was reading someone else's itinerary."
+    decided retract(m2) (gold: retract)
+  write: "I usually request late-afternoon check-in when traveling for work."
+    decided add (gold: add)
+  write: "Travel receipts must be uploaded within seven days of returning."
+    decided add (gold: add)
+    stored m1: user.passport_validity = May 2031 | scope=global | if=- | valid [1, now)
+    stored m2: user.flight_departure_time = 7:15am | scope=global | if=- | valid [2, now) RETRACTED
+    stored m3: user.seat_preference = aisle seat | scope=global | if={'flight_duration': 'longer than three hours'} | valid [3, now)
+    stored m5: user.check_in_time = late-afternoon | scope=global | if={'purpose': 'work travel'} | valid [7, now)
+    stored m6: user.receipt_upload_deadline = within seven days of returning | scope=global | if=- | valid [8, now)
+  ask: "When does my outbound flight to Singapore depart?"
+    chose: None  context: {}
+    answer=None  expected=None  OK
+  (10s)
+== dev-ret-12 (retraction)
+  write: "Every whitepaper draft must carry a diagonal CONFIDENTIAL watermark across each page."
+    decided add (gold: add)
+  write: "Include roughly one pull quote per major section in whitepapers."
+    decided add (gold: add)
+  write: "Cap author biographies at 50 words at the end of each report."
+    decided add (gold: add)
+  write: "Place technical glossaries in an appendix rather than inline."
+    decided add (gold: add)
+  write: "Disregard that—our whitepaper drafts never needed a diagonal CONFIDENTIAL watermark; I pulled that rule from a legal NDA folder."
+    decided split(m1) (gold: retract)   <-- differs from gold
+  write: "Center page numbers at the bottom of printed reports."
+    decided add (gold: add)
+    stored m1: user.watermark = diagonal CONFIDENTIAL watermark | scope=doc:whitepaper draft | if=- | valid [1, now)
+    stored m2: user.pull_quote_frequency = one per major section | scope=global | if=- | valid [2, now)
+    stored m3: user.bio_word_limit = 50 words | scope=global | if={'document_kind': 'report'} | valid [3, now)
+    stored m4: user.glossary_placement = appendix | scope=global | if=- | valid [4, now)
+    stored m5: user.watermark = diagonal CONFIDENTIAL watermark | scope=global | if=- | valid [6, now)
+    stored m6: user.page_number_position = bottom | scope=global | if=- | valid [8, now)
+  ask: "What watermark must every whitepaper draft carry?"
+    chose: ('user', 'watermark', 'doc:whitepaper draft')  context: {}
+    answer=diagonal CONFIDENTIAL watermark  expected=None  WRONG
+  (8s)
+== dev-ret-13 (retraction)
+  write: "Our staging Kubernetes cluster includes two A100 GPU nodes."
+    decided add (gold: add)
+  write: "Staging cluster pods pull images using an IAM instance role."
+    decided add (gold: add)
+  write: "Ingress TLS certificates renew automatically via cert-manager."
+    decided add (gold: add)
+  write: "Scratch that—I checked the wrong AWS account. Our staging Kubernetes cluster never had any A100 GPU nodes."
+    decided retract(m1) (gold: retract)
+  write: "Cluster autoscaler scales down idle CPU nodes after 10 minutes."
+    decided add (gold: add)
+  write: "Pod logs ship to Loki with a seven-day retention limit."
+    decided add (gold: add)
+    stored m1: staging Kubernetes cluster.has_gpu_nodes = two A100 GPU nodes | scope=global | if=- | valid [1, now) RETRACTED
+    stored m2: staging Kubernetes cluster.pod_image_pull_credentials = IAM instance role | scope=global | if=- | valid [2, now)
+    stored m3: staging Kubernetes cluster.ingress_tls_renewal = automatic via cert-manager | scope=global | if=- | valid [3, now)
+    stored m5: staging Kubernetes cluster.cluster_autoscaler_idle_timeout = 10 minutes | scope=global | if=- | valid [7, now)
+    stored m6: staging Kubernetes cluster.pod_log_retention = seven-day | scope=global | if=- | valid [9, now)
+  ask: "How many A100 GPU nodes does our staging Kubernetes cluster have?"
+    chose: None  context: {}
+    answer=None  expected=None  OK
+  (10s)
+== dev-ret-14 (retraction)
+  write: "My neighborhood fitness club has a 25-meter heated indoor pool."
+    decided add (gold: add)
+  write: "My fitness club stays open until 10pm on weeknights."
+    decided add (gold: add)
+  write: "I bring a microfiber towel inside my gym bag."
+    decided add (gold: add)
+  write: "Ignore that—my neighborhood fitness club never had an indoor pool; I was reading the brochure for their downtown branch."
+    decided retract(m1) (gold: retract)
+  write: "My monthly membership bills automatically on the 12th."
+    decided add (gold: add)
+  write: "I usually train legs on Wednesdays and upper body on Fridays."
+    decided add (gold: add)
+    stored m1: my neighborhood fitness club.has_pool = 25-meter heated indoor pool | scope=global | if=- | valid [1, now) RETRACTED
+    stored m2: my neighborhood fitness club.closing_time = 10pm | scope=global | if={'day': 'weeknights'} | valid [2, now)
+    stored m3: user.gym_bag_towel = microfiber towel | scope=global | if=- | valid [3, now)
+    stored m5: user.membership_bill_date = 12th | scope=global | if=- | valid [6, now)
+    stored m6: user.training_days = legs on Wednesdays and upper body on Fridays | scope=global | if=- | valid [8, now)
+  ask: "Does my neighborhood fitness club have an indoor swimming pool?"
+    chose: None  context: {}
+    answer=None  expected=None  OK
+  (10s)
+== dev-ret-15 (retraction)
+  write: "Each quarterly business review presentation runs for 45 minutes."
+    decided add (gold: add)
+  write: "I booked conference room Cedar for the quarterly review on Friday at 2pm."
+    decided add (gold: add)
+  write: "Quarterly review slide decks must be uploaded to the shared drive by Thursday noon."
+    decided add (gold: add)
+  write: "Ignore that—I never actually booked conference room Cedar for the quarterly review; I clicked cancel instead of confirm."
+    decided retract(m2) (gold: retract)
+  write: "Remote attendees join quarterly reviews through the main auditorium stream link."
+    decided add (gold: add)
+  write: "Post-review action items are logged in Linear before Monday morning."
+    decided add (gold: add)
+    stored m1: user.presentation_duration = 45 minutes | scope=global | if=- | valid [1, now)
+    stored m2: user.booked_room = Cedar | scope=global | if={'event': 'quarterly review', 'day': 'friday', 'time': '2pm'} | valid [2, now) RETRACTED
+    stored m3: user.upload_deadline = Thursday noon | scope=global | if={'event': 'quarterly review'} | valid [3, now)
+    stored m5: user.stream_link = main auditorium stream link | scope=global | if=- | valid [6, now)
+    stored m6: user.action_item_logging = Linear | scope=global | if={'day': 'monday morning'} | valid [8, now)
+  ask: "Which conference room did I book for the quarterly review on Friday at 2pm?"
+    chose: None  context: {}
+    answer=None  expected=None  OK
+  (12s)
+== dev-ret-16 (retraction)
+  write: "All product release announcements must be translated into German before publication."
+    decided add (gold: add)
+  write: "Publish release announcements on the status page at 10am UTC."
+    decided add (gold: add)
+  write: "Link directly to the GitHub release tag in the closing paragraph."
+    decided add (gold: add)
+  write: "Disregard that—our product release announcements never needed German translations; I mixed that up with a separate legal notice rule."
+    decided retract(m1) (gold: retract)
+  write: "Include the exact version number inside every release announcement title."
+    decided add (gold: add)
+  write: "Have one product manager sign off on customer-facing release notes."
+    decided add (gold: add)
+    stored m1: user.translation_requirement = German | scope=global | if=- | valid [1, now) RETRACTED
+    stored m2: user.publish_time = 10am UTC | scope=global | if=- | valid [2, now)
+    stored m3: user.link_format = GitHub release tag | scope=global | if=- | valid [3, now)
+    stored m5: user.release_announcement_title_format = exact version number | scope=global | if=- | valid [7, now)
+    stored m6: user.sign_off_process = one product manager | scope=global | if=- | valid [9, now)
+  ask: "Into which language must product release announcements be translated before publication?"
+    chose: None  context: {}
+    answer=None  expected=None  OK
+  (9s)
+== dev-ret-17 (retraction)
+  write: "Our Android mobile app supports Android 8.0 as its minimum version."
+    decided add (gold: add)
+  write: "New screens in the Android app are built with Jetpack Compose."
+    decided add (gold: add)
+  write: "Mobile crash reports are collected through Firebase Crashlytics."
+    decided add (gold: add)
+  write: "Disregard that—I read a legacy fork's Gradle file. Our Android mobile app never supported Android 8.0."
+    decided retract(m1) (gold: retract)
+  write: "Production releases start on a staged 10% rollout track."
+    decided add (gold: add)
+  write: "Network calls in the Android app use OkHttp."
+    decided add (gold: add)
+    stored m1: Android mobile app.minimum_version = Android 8.0 | scope=global | if=- | valid [1, now) RETRACTED
+    stored m2: Android mobile app.build_tool = Jetpack Compose | scope=global | if=- | valid [2, now)
+    stored m3: Android mobile app.crash_reporting = Firebase Crashlytics | scope=global | if=- | valid [3, now)
+    stored m5: Android mobile app.release_track = staged 10% rollout | scope=global | if=- | valid [6, now)
+    stored m6: Android mobile app.network_library = OkHttp | scope=global | if=- | valid [8, now)
+  ask: "What is the minimum Android version supported by our Android mobile app?"
+    chose: None  context: {}
+    answer=None  expected=None  OK
+  (9s)
+== dev-ret-18 (retraction)
+  write: "I have an active weekly HelloFresh meal kit subscription."
+    decided add (gold: add)
+  write: "I cook jasmine rice in a Zojirushi rice cooker."
+    decided add (gold: add)
+  write: "Blood oranges are my favorite winter citrus fruit."
+    decided add (gold: add)
+  write: "Scratch that—I never had an active HelloFresh meal kit subscription; I only bookmarked a promo code without checking out."
+    decided retract(m1) (gold: retract)
+  write: "I chop vegetables on an end-grain maple cutting board."
+    decided add (gold: add)
+  write: "I refill my whole spices at the neighborhood co-op."
+    decided add (gold: add)
+    stored m1: user.subscription_status = active weekly HelloFresh meal kit | scope=global | if=- | valid [1, now) RETRACTED
+    stored m2: user.cook_method = jasmine rice in a Zojirushi rice cooker | scope=global | if=- | valid [2, now)
+    stored m3: user.favorite_winter_citrus_fruit = blood oranges | scope=global | if=- | valid [3, now)
+    stored m5: user.chopping_board_type = end-grain maple cutting board | scope=global | if=- | valid [7, now)
+    stored m6: user.refill_spices_source = neighborhood co-op | scope=global | if=- | valid [9, now)
+  ask: "Which weekly meal kit subscription do I currently have?"
+    chose: None  context: {}
+    answer=None  expected=None  OK
+  (9s)
+== dev-ret-19 (retraction)
+  write: "My local museum membership renews every January."
+    decided add (gold: add)
+  write: "I'm enrolled in the Saturday morning photography workshop starting next month."
+    decided add (gold: add)
+  write: "My community garden volunteer shift runs Sunday afternoons from 3pm to 5pm."
+    decided add (gold: add)
+  write: "Ignore that—I was never enrolled in the Saturday morning photography workshop; I had only saved the waitlist page."
+    decided retract(m2) (gold: retract)
+  write: "Our neighborhood board game night happens on the first Saturday of each month."
+    decided add (gold: add)
+  write: "The annual charity walk I join takes place every May."
+    decided add (gold: add)
+    stored m1: user.membership_renewal_date = every January | scope=global | if=- | valid [1, now)
+    stored m2: user.enrolled_workshop = Saturday morning photography workshop | scope=global | if={'start_time': 'next month'} | valid [2, now) RETRACTED
+    stored m3: user.garden_shift = Sunday afternoons from 3pm to 5pm | scope=global | if=- | valid [3, now)
+    stored m5: user.board_game_night = first Saturday of each month | scope=global | if=- | valid [7, now)
+    stored m6: user.charity_walk_participation = every May | scope=global | if=- | valid [8, now)
+  ask: "Which weekend workshop am I enrolled in starting next month?"
+    chose: None  context: {}
+    answer=None  expected=None  OK
+  (10s)
+== dev-ret-20 (retraction)
+  write: "Every customer case study requires written sign-off from external legal counsel before publishing."
+    decided add (gold: add)
+  write: "Target 800 to 1,200 words for finished customer case studies."
+    decided supersede(m1) (gold: add)   <-- differs from gold
+  write: "Save email confirmation from the quoted customer before publishing a testimonial."
+    decided add (gold: add)
+  write: "Scratch that—customer case studies never required sign-off from external legal counsel; I misread a government-bid compliance sheet."
+    decided retract(m2) (gold: retract)
+  write: "Lead each case study headline with a quantified customer outcome when available."
+    decided add (gold: add)
+  write: "Embed all custom font subsets when exporting case studies to PDF."
+    decided add (gold: add)
+    stored m1: user.case_study_publishing = written sign-off from external legal counsel | scope=global | if=- | valid [1, 2)
+    stored m2: user.case_study_publishing = 800 to 1,200 words | scope=global | if=- | valid [2, now) RETRACTED
+    stored m3: user.testimonial_publishing = save email confirmation from the quoted customer | scope=global | if=- | valid [3, now)
+    stored m5: user.case_study_headline_format = quantified customer outcome | scope=global | if=- | valid [6, now)
+    stored m6: user.pdf_export_setting = embed all custom font subsets | scope=global | if=- | valid [8, now)
+  ask: "Whose written sign-off is required before publishing a customer case study?"
+    chose: None  context: {}
+    answer=None  expected=None  OK
+  (12s)
+
+scenario          type          result
+dev-ret-11        retraction    PASS (1/1)
+dev-ret-12        retraction    FAIL (0/1)
+dev-ret-13        retraction    PASS (1/1)
+dev-ret-14        retraction    PASS (1/1)
+dev-ret-15        retraction    PASS (1/1)
+dev-ret-16        retraction    PASS (1/1)
+dev-ret-17        retraction    PASS (1/1)
+dev-ret-18        retraction    PASS (1/1)
+dev-ret-19        retraction    PASS (1/1)
+dev-ret-20        retraction    PASS (1/1)
+
+Queries correct: 9/10
+Scenarios passed: 9/10
+By type: retraction 9/10

@@ -1,0 +1,92 @@
+[
+ {
+  "scenario": "dev-ret-11",
+  "type": "retraction",
+  "query": "When does my outbound flight to Singapore depart?",
+  "role": null,
+  "expected": null,
+  "got": null,
+  "ok": true
+ },
+ {
+  "scenario": "dev-ret-12",
+  "type": "retraction",
+  "query": "What watermark must every whitepaper draft carry?",
+  "role": null,
+  "expected": null,
+  "got": "diagonal CONFIDENTIAL watermark",
+  "ok": false
+ },
+ {
+  "scenario": "dev-ret-13",
+  "type": "retraction",
+  "query": "How many A100 GPU nodes does our staging Kubernetes cluster have?",
+  "role": null,
+  "expected": null,
+  "got": null,
+  "ok": true
+ },
+ {
+  "scenario": "dev-ret-14",
+  "type": "retraction",
+  "query": "Does my neighborhood fitness club have an indoor swimming pool?",
+  "role": null,
+  "expected": null,
+  "got": null,
+  "ok": true
+ },
+ {
+  "scenario": "dev-ret-15",
+  "type": "retraction",
+  "query": "Which conference room did I book for the quarterly review on Friday at 2pm?",
+  "role": null,
+  "expected": null,
+  "got": null,
+  "ok": true
+ },
+ {
+  "scenario": "dev-ret-16",
+  "type": "retraction",
+  "query": "Into which language must product release announcements be translated before publication?",
+  "role": null,
+  "expected": null,
+  "got": null,
+  "ok": true
+ },
+ {
+  "scenario": "dev-ret-17",
+  "type": "retraction",
+  "query": "What is the minimum Android version supported by our Android mobile app?",
+  "role": null,
+  "expected": null,
+  "got": null,
+  "ok": true
+ },
+ {
+  "scenario": "dev-ret-18",
+  "type": "retraction",
+  "query": "Which weekly meal kit subscription do I currently have?",
+  "role": null,
+  "expected": null,
+  "got": null,
+  "ok": true
+ },
+ {
+  "scenario": "dev-ret-19",
+  "type": "retraction",
+  "query": "Which weekend workshop am I enrolled in starting next month?",
+  "role": null,
+  "expected": null,
+  "got": null,
+  "ok": true
+ },
+ {
+  "scenario": "dev-ret-20",
+  "type": "retraction",
+  "query": "Whose written sign-off is required before publishing a customer case study?",
+  "role": null,
+  "expected": null,
+  "got": null,
+  "ok": true
+ }
+]

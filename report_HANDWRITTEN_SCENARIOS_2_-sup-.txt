@@ -1,0 +1,285 @@
+== dev-sup-11 (supersession)
+  write: "Our payments API is built with Flask."
+    decided add (gold: add)
+  write: "The payments API stores currency exchange rates to four decimal places."
+    decided add (gold: add)
+  write: "Idempotency keys in the payments API expire after 24 hours."
+    decided add (gold: add)
+  write: "We run database schema migrations with Alembic."
+    decided add (gold: add)
+  write: "We migrated our payments API from Flask to FastAPI."
+    decided retract(m1) (gold: supersede)   <-- differs from gold
+  write: "Load balancers poll the /healthz endpoint to check liveness."
+    decided add (gold: add)
+  write: "Service configuration values are injected exclusively via environment variables."
+    decided add (gold: add)
+    stored m1: payments API.technology = Flask | scope=global | if=- | valid [1, now) RETRACTED
+    stored m2: payments API.store_decimal_places = four | scope=global | if=- | valid [2, now)
+    stored m3: payments API.idempotency_key_expiration = 24 hours | scope=global | if=- | valid [3, now)
+    stored m4: payments API.migration_tool = Alembic | scope=global | if=- | valid [4, now)
+    stored m6: user.check_liveness = healthz endpoint | scope=global | if=- | valid [8, now)
+    stored m7: user.config_injection_method = environment variables | scope=global | if=- | valid [9, now)
+  ask: "Which web framework does our payments API use now?"
+    chose: None  context: {}
+    answer=None  expected=FastAPI  WRONG
+  ask: "Which web framework did our payments API use before the migration?"
+    chose: None  context: {}
+    answer=None  expected=Flask  WRONG
+  (11s)
+== dev-sup-12 (supersession)
+  write: "I use unflavored whey protein powder in my smoothies."
+    decided add (gold: add)
+  write: "I blend my smoothies in a NutriBullet Pro."
+    decided add (gold: add)
+  write: "I try to eat a small serving of kimchi with lunch."
+    decided add (gold: add)
+  write: "I've switched from whey protein to vanilla pea protein powder for my smoothies."
+    decided supersede(m1) (gold: supersede)
+  write: "I floss every night right before bed."
+    decided add (gold: add)
+  write: "I log a home blood pressure reading on the first Monday of each month."
+    decided add (gold: add)
+    stored m1: user.protein_source = unflavored whey protein powder | scope=global | if=- | valid [1, 5)
+    stored m2: user.smoothie_tool = NutriBullet Pro | scope=global | if=- | valid [2, now)
+    stored m3: user.lunch_accompaniment = kimchi | scope=global | if=- | valid [3, now)
+    stored m4: user.protein_source = vanilla pea protein powder | scope=global | if=- | valid [5, now)
+    stored m5: user.flossing_time = every night right before bed | scope=global | if=- | valid [7, now)
+    stored m6: user.blood_pressure_reading_schedule = first Monday of each month | scope=global | if=- | valid [9, now)
+  ask: "Which protein powder do I use in my smoothies now?"
+    chose: ('user', 'protein_source', 'global')  context: {}
+    answer=vanilla pea protein powder  expected=vanilla pea  OK
+  ask: "Which protein powder did I use before I switched?"
+    chose: ('user', 'protein_source', 'global')  context: {}
+    answer=unflavored whey protein powder  expected=unflavored whey  OK
+  (11s)
+== dev-sup-13 (supersession)
+  write: "My weekly shift at the community library is on Saturdays from 10am to 1pm."
+    decided add (gold: add)
+  write: "My annual car registration renews every September."
+    decided add (gold: add)
+  write: "I pay my apartment utilities on the 5th of each month."
+    decided add (gold: add)
+  write: "My driving license renewal appointment is booked for next spring."
+    decided add (gold: add)
+  write: "I moved my weekly shift at the community library to Sundays from 2pm to 5pm."
+    decided supersede(m1) (gold: supersede)
+  write: "I call my parents every Wednesday evening at 8pm."
+    decided add (gold: add)
+  write: "My book club meets on the last Friday of each month."
+    decided add (gold: add)
+    stored m1: user.shift_schedule = Saturdays from 10am to 1pm | scope=global | if=- | valid [1, 6)
+    stored m2: user.car_registration_renewal = September | scope=global | if=- | valid [2, now)
+    stored m3: user.pay_utilities_date = 5th of each month | scope=global | if=- | valid [3, now)
+    stored m4: user.license_renewal_appointment = next spring | scope=global | if=- | valid [4, now)
+    stored m5: user.shift_schedule = Sundays from 2pm to 5pm | scope=global | if=- | valid [6, now)
+    stored m6: user.call_parents_schedule = every Wednesday evening at 8pm | scope=global | if=- | valid [8, now)
+    stored m7: user.book_club_meetings = last Friday of each month | scope=global | if=- | valid [9, now)
+  ask: "When is my weekly shift at the community library now?"
+    chose: ('user', 'shift_schedule', 'global')  context: {}
+    answer=Sundays from 2pm to 5pm  expected=Sundays from 2pm to 5pm  OK
+  ask: "When was my weekly shift at the community library before I moved it?"
+    chose: None  context: {}
+    answer=None  expected=Saturdays from 10am to 1pm  WRONG
+  (13s)
+== dev-sup-14 (supersession)
+  write: "Write our onboarding guides in the third person, referring to users as the administrator."
+    decided add (gold: add)
+  write: "Link glossary terms to their definitions only on first occurrence in a page."
+    decided add (gold: add)
+  write: "Highlight keyboard shortcuts using inline kbd formatting."
+    decided add (gold: add)
+  write: "We switched to writing all onboarding guides in the second person, addressing readers directly as you."
+    decided supersede(m1) (gold: supersede)
+  write: "Use PNG screenshots captured at 2x Retina resolution."
+    decided add (gold: add)
+  write: "Label troubleshooting steps with bold symptom headers."
+    decided add (gold: add)
+    stored m1: user.onboarding_guide_perspective = administrator | scope=global | if=- | valid [1, 5)
+    stored m2: user.link_glossary_terms = only on first occurrence in a page | scope=global | if=- | valid [2, now)
+    stored m3: user.highlight_format = inline kbd formatting | scope=global | if=- | valid [3, now)
+    stored m4: user.onboarding_guide_perspective = reader | scope=global | if=- | valid [5, now)
+    stored m5: user.screenshot_quality = PNG screenshots captured at 2x Retina resolution | scope=global | if=- | valid [7, now)
+    stored m6: user.label_format = bold symptom headers | scope=global | if=- | valid [9, now)
+  ask: "Which point of view do we use in our onboarding guides now?"
+    chose: ('user', 'onboarding_guide_perspective', 'global')  context: {}
+    answer=reader  expected=second person  WRONG
+  ask: "Which point of view did we use in our onboarding guides before the switch?"
+    chose: ('user', 'onboarding_guide_perspective', 'global')  context: {}
+    answer=administrator  expected=third person  WRONG
+  (11s)
+== dev-sup-15 (supersession)
+  write: "Our web dashboard manages client state with Redux."
+    decided add (gold: add)
+  write: "Dashboard charts are rendered using Apache ECharts."
+    decided add (gold: add)
+  write: "Accessibility audits run automatically via axe-core in CI."
+    decided add (gold: add)
+  write: "Dashboard localization strings are managed in Crowdin."
+    decided add (gold: add)
+  write: "We migrated our web dashboard from Redux to Zustand for client state management."
+    decided retract(m1) (gold: supersede)   <-- differs from gold
+  write: "Visual regression snapshots are reviewed in Chromatic."
+    decided add (gold: add)
+  write: "Storybook hosts isolated UI component previews for design review."
+    decided add (gold: add)
+    stored m1: web dashboard.state_management = Redux | scope=global | if=- | valid [1, now) RETRACTED
+    stored m2: web dashboard.chart_library = Apache ECharts | scope=global | if=- | valid [2, now)
+    stored m3: user.accessibility_audit_tool = axe-core | scope=global | if=- | valid [3, now)
+    stored m4: web dashboard.localization_tool = Crowdin | scope=global | if=- | valid [4, now)
+    stored m6: user.visual_regression_tool = Chromatic | scope=global | if=- | valid [8, now)
+    stored m7: user.ui_preview_tool = Storybook | scope=global | if=- | valid [9, now)
+  ask: "Which library does our web dashboard use for client state now?"
+    chose: ('web dashboard', 'chart_library', 'global')  context: {}
+    answer=Apache ECharts  expected=Zustand  WRONG
+  ask: "Which library did our web dashboard use for client state before the migration?"
+    chose: ('web dashboard', 'chart_library', 'global')  context: {}
+    answer=Apache ECharts  expected=Redux  WRONG
+  (11s)
+== dev-sup-16 (supersession)
+  write: "I brush my teeth with a manual soft-bristle toothbrush."
+    decided add (gold: add)
+  write: "I use fragrance-free moisturizer after washing my face."
+    decided add (gold: add)
+  write: "I cook dry lentils in an Instant Pot pressure cooker."
+    decided add (gold: add)
+  write: "I switched to an oscillating electric toothbrush."
+    decided supersede(m1) (gold: supersede)
+  write: "I buy unsweetened almond butter from the bulk aisle."
+    decided add (gold: add)
+  write: "I keep my bedroom thermostat set to 20°C at night."
+    decided add (gold: add)
+    stored m1: user.toothbrush_type = manual soft-bristle toothbrush | scope=global | if=- | valid [1, 5)
+    stored m2: user.moisturizer_type = fragrance-free | scope=global | if=- | valid [2, now)
+    stored m3: user.cook_method = dry lentils in an Instant Pot pressure cooker | scope=global | if=- | valid [3, now)
+    stored m4: user.toothbrush_type = oscillating electric toothbrush | scope=global | if=- | valid [5, now)
+    stored m5: user.butter_type = unsweetened almond butter | scope=global | if=- | valid [7, now)
+    stored m6: user.bedroom_temperature = 20°C | scope=global | if=- | valid [9, now)
+  ask: "What type of toothbrush do I use now?"
+    chose: ('user', 'toothbrush_type', 'global')  context: {}
+    answer=oscillating electric toothbrush  expected=oscillating electric  OK
+  ask: "What type of toothbrush did I use before I switched?"
+    chose: ('user', 'toothbrush_type', 'global')  context: {}
+    answer=manual soft-bristle toothbrush  expected=manual soft-bristle  OK
+  (12s)
+== dev-sup-17 (supersession)
+  write: "My weekly piano lesson is on Wednesdays at 6pm."
+    decided add (gold: add)
+  write: "I schedule a haircut every six weeks."
+    decided add (gold: add)
+  write: "Curbside trash pickup in my neighborhood happens on Tuesday mornings."
+    decided add (gold: add)
+  write: "I moved my weekly piano lesson to Saturdays at 10am."
+    decided supersede(m1) (gold: supersede)
+  write: "Our apartment cleaning service comes biweekly on Thursdays."
+    decided add (gold: add)
+  write: "I book routine vehicle servicing every August."
+    decided add (gold: add)
+    stored m1: user.piano_lesson_day = Wednesdays at 6pm | scope=global | if=- | valid [1, 5)
+    stored m2: user.haircut_schedule = every six weeks | scope=global | if=- | valid [2, now)
+    stored m3: user.curbside_trash_pickup_day = Tuesday mornings | scope=global | if=- | valid [3, now)
+    stored m4: user.piano_lesson_day = Saturdays at 10am | scope=global | if=- | valid [5, now)
+    stored m5: user.apartment_cleaning_schedule = biweekly on Thursdays | scope=global | if=- | valid [7, now)
+    stored m6: user.vehicle_servicing_schedule = every August | scope=global | if=- | valid [9, now)
+  ask: "When is my weekly piano lesson now?"
+    chose: ('user', 'piano_lesson_day', 'global')  context: {}
+    answer=Saturdays at 10am  expected=Saturdays at 10am  OK
+  ask: "When was my weekly piano lesson before I moved it?"
+    chose: ('user', 'piano_lesson_day', 'global')  context: {}
+    answer=Wednesdays at 6pm  expected=Wednesdays at 6pm  OK
+  (11s)
+== dev-sup-18 (supersession)
+  write: "We record our weekly podcast on Tuesday evenings at 7pm."
+    decided add (gold: add)
+  write: "Guests receive a calendar reminder 48 hours before their scheduled slot."
+    decided add (gold: add)
+  write: "New podcast episodes are published every Friday at 8am."
+    decided split(m1) (gold: add)   <-- differs from gold
+  write: "We moved our weekly podcast recording to Sunday mornings at 10am."
+    decided supersede(m1) (gold: supersede)
+  write: "Sponsor ad-read scripts are locked three business days before recording."
+    decided add (gold: add)
+  write: "Our team takes a two-week publishing break at the end of July."
+    decided add (gold: add)
+    stored m1: user.podcast_schedule = Tuesday evenings at 7pm | scope=entity:weekly podcast | if=- | valid [1, 6)
+    stored m2: user.reminder_schedule = 48 hours before scheduled slot | scope=global | if=- | valid [2, now)
+    stored m3: user.podcast_schedule = Friday at 8am | scope=entity:podcast episodes | if=- | valid [4, now)
+    stored m4: user.podcast_schedule = Sunday mornings at 10am | scope=entity:weekly podcast | if=- | valid [6, now)
+    stored m5: user.ad_script_lock_date = three business days before recording | scope=global | if=- | valid [7, now)
+    stored m6: user.publishing_break = two-week | scope=global | if={'time': 'end of july'} | valid [9, now)
+  ask: "When do we record our weekly podcast now?"
+    chose: ('user', 'podcast_schedule', 'entity:weekly podcast')  context: {}
+    answer=Sunday mornings at 10am  expected=Sunday mornings at 10am  OK
+  ask: "When did we record our weekly podcast before we moved it?"
+    chose: ('user', 'podcast_schedule', 'entity:weekly podcast')  context: {}
+    answer=Tuesday evenings at 7pm  expected=Tuesday evenings at 7pm  OK
+  (15s)
+== dev-sup-19 (supersession)
+  write: "Our data engineering pipeline schedules ETL jobs with Apache Airflow."
+    decided add (gold: add)
+  write: "Analytical warehouse tables are hosted inside Snowflake."
+    decided add (gold: add)
+  write: "Source-freshness checks warn when upstream tables lag by more than six hours."
+    decided add (gold: add)
+  write: "SaaS database replication runs through Airbyte connectors."
+    decided add (gold: add)
+  write: "We migrated our data engineering pipeline from Apache Airflow to Dagster."
+    decided retract(m1) (gold: supersede)   <-- differs from gold
+  write: "Fact tables are partitioned daily on the event_date column."
+    decided add (gold: add)
+  write: "Internal business stakeholders explore reports in Metabase."
+    decided add (gold: add)
+    stored m1: user.etl_scheduling_tool = Apache Airflow | scope=global | if=- | valid [1, now) RETRACTED
+    stored m2: analytical warehouse tables.hosted_in = Snowflake | scope=global | if=- | valid [2, now)
+    stored m3: user.source_freshness_check = warn when upstream tables lag by more than six hours | scope=global | if=- | valid [3, now)
+    stored m4: SaaS database replication.replication_tool = Airbyte connectors | scope=global | if=- | valid [4, now)
+    stored m6: analytical warehouse tables.partitioned_on = event_date | scope=global | if=- | valid [8, now)
+    stored m7: user.report_tool = Metabase | scope=global | if=- | valid [9, now)
+  ask: "Which workflow orchestrator does our data engineering pipeline use now?"
+    chose: None  context: {}
+    answer=None  expected=Dagster  WRONG
+  ask: "Which workflow orchestrator did our data engineering pipeline use before the migration?"
+    chose: None  context: {}
+    answer=None  expected=Apache Airflow  WRONG
+  (11s)
+== dev-sup-20 (supersession)
+  write: "I sweeten my homemade baking recipes with brown sugar."
+    decided add (gold: add)
+  write: "I store bread and pastry flours in airtight glass jars on the top shelf."
+    decided add (gold: add)
+  write: "My digital kitchen scale defaults to grams for ingredient measurements."
+    decided add (gold: add)
+  write: "I've switched to sweetening my homemade baking recipes with coconut sugar."
+    decided supersede(m1) (gold: supersede)
+  write: "I line sheet pans with unbleached parchment paper before baking."
+    decided add (gold: add)
+  write: "I book my annual preventive checkup every February."
+    decided add (gold: add)
+    stored m1: user.sweetener = brown sugar | scope=global | if=- | valid [1, 5)
+    stored m2: user.storage_method = airtight glass jars | scope=global | if={'item': 'bread and pastry flours', 'location': 'top shelf'} | valid [2, now)
+    stored m3: user.measurement_unit = grams | scope=global | if=- | valid [3, now)
+    stored m4: user.sweetener = coconut sugar | scope=global | if=- | valid [5, now)
+    stored m5: user.baking_parchment = unbleached parchment paper | scope=global | if=- | valid [7, now)
+    stored m6: user.checkup_time = every February | scope=global | if=- | valid [9, now)
+  ask: "Which sweetener do I use in my homemade baking recipes now?"
+    chose: ('user', 'sweetener', 'global')  context: {}
+    answer=coconut sugar  expected=coconut sugar  OK
+  ask: "Which sweetener did I use in my homemade baking recipes before I switched?"
+    chose: ('user', 'sweetener', 'global')  context: {}
+    answer=brown sugar  expected=brown sugar  OK
+  (12s)
+
+scenario          type          result
+dev-sup-11        supersession  FAIL (0/2)
+dev-sup-12        supersession  PASS (2/2)
+dev-sup-13        supersession  FAIL (1/2)
+dev-sup-14        supersession  FAIL (0/2)
+dev-sup-15        supersession  FAIL (0/2)
+dev-sup-16        supersession  PASS (2/2)
+dev-sup-17        supersession  PASS (2/2)
+dev-sup-18        supersession  PASS (2/2)
+dev-sup-19        supersession  FAIL (0/2)
+dev-sup-20        supersession  PASS (2/2)
+
+Queries correct: 11/20
+Scenarios passed: 5/10
+By type: supersession 5/10
