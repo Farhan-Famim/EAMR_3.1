@@ -1,3 +1,5 @@
+import re
+
 from dataclasses import dataclass
 
 from memory import Memory
@@ -57,6 +59,31 @@ def pick_retraction_target(candidates: list[Memory], new: Memory) -> Memory:
     return max(matching or candidates, key=lambda m: m.recorded_at)
 
 
+STOPWORDS = {
+    "a", "an", "the", "of", "to", "in", "on", "at", "for", "from", "by", "with",
+    "and", "or", "every", "each", "never", "no", "not", "is", "are", "was", "were",
+    "be", "been", "as", "it", "my", "our", "your", "their", "its", "this", "that",
+    "i", "we", "you", "only", "all", "any",
+}
+
+
+def content_words(text: str) -> set[str]:
+    tokens = re.findall(r"[a-z0-9]+", text.lower())
+    return {
+        t[:-1] if len(t) > 3 and t.endswith("s") else t
+        for t in tokens
+        if t not in STOPWORDS
+    }
+
+
+def values_overlap(a: str, b: str) -> bool:
+    """True if two values share more than half of their content words.
+    If either has none, we cannot tell, so we trust the judge (True)."""
+    wa, wb = content_words(a), content_words(b)
+    if not wa or not wb:
+        return True
+    return len(wa & wb) / min(len(wa), len(wb)) > 0.5
+
 def decide(store: MemoryStore, new: Memory, text: str) -> Decision:
     """Choose the operator for a new memory, following the paper's write path."""
     t = new.valid_from
@@ -79,7 +106,11 @@ def decide(store: MemoryStore, new: Memory, text: str) -> Decision:
     #    a correction ("ignore that, I never ...") must not be mistaken for a
     #    passing remark.
     if is_retraction(latest.claim, text):
-        return Decision("retract", pick_retraction_target(same_scope, new).id)
+        target = pick_retraction_target(same_scope, new)
+        # A real correction repeats the value it takes back. A sentence that names
+        # a different value ("migrated from A to B") is a replacement: fall through.
+        if values_overlap(target.value, new.value):
+            return Decision("retract", target.id)
 
     # 3. Transient check (model)
     if is_transient(text):
